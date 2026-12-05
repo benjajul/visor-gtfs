@@ -1,0 +1,55 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "0 · Instalar entorno (.venv)",
+      "type": "shell",
+      "command": ".\\instalar.bat",
+      "problemMatcher": []
+    },
+    {
+      "label": "1 · Generar datos",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\python -m pipeline.build --gtfs GTFS_20261114_v2 --out web/data",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "1b · Calcular servicio (horarios, buses, OD)",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\python -m pipeline.servicio",
+      "problemMatcher": []
+    },
+    {
+      "label": "2 · Abrir visor",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\python serve.py",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "3 · Descargar y preparar esquemas",
+      "type": "shell",
+      "command": ".\\esquemas.bat",
+      "problemMatcher": []
+    },
+    {
+      "label": "4 · Regenerar informe de revisión",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\python revision\\generar_informe.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "5 · Descargar edificios (OSM, 300 m)",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\python herramientas\\descargar_edificios.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "6 · Descargar calles con sentido (OSM, 330 m)",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\python herramientas\\descargar_calles.py",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+// Vista de red: mapa con líneas, estaciones (nodos padre) y accesos.
+import * as maplibregl from 'maplibre-gl';
+import { ACC_TXT, esc, fmt } from './estilos.js';
+import { edificiosDe, aGeoJSON } from './edificios.js';
+
+// Mapa base vectorial gratuito y sin API key (OpenFreeMap, datos © OpenStreetMap)
+const ESTILO_BASE = 'https://tiles.openfreemap.org/styles/dark';
+
+const ESTILO_OFFLINE = {
+  version: 8,
+  sources: {},
+  layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#0e141b' } }],
+};
+
+async function cargarEstilo() {
+  try {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 4000);
+    const r = await fetch(ESTILO_BASE, { signal: ctl.signal });
+    clearTimeout(t);
+    if (!r.ok) throw new Error(r.status);
+    return await r.json();
+  } catch (e) {
+    console.warn('Mapa base no disponible (sin conexión). Se usa fondo liso.', e);
+    return ESTILO_OFFLINE;
+  }
+}
+
+export async function crearMapa(contenedor, red, { onSelect, tiempoDe }) {
+  const estilo = await cargarEstilo();
+  const fuente = (estilo.layers.find(l => l.layout && l.layout['text-font']) || {}).layout?.['text-font'];
+  const map = new maplibregl.Map({
+    container: contenedor, style: estilo, center: [-70.62, -33.46], zoom: 11.2,
+    attributionControl: { compact: true }, maxPitch: 70,
+  });
+  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+  map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
+
+  const colorLinea = Object.fromEntries(red.lineas.map(l => [l.id, l.color]));
+  const fcLineas = {
+    type: 'FeatureCollection',
+    features: red.lineas.map(l => ({ type: 'Feature', properties: { id: l.id, color: l.color }, geometry: { type: 'LineString', coordinates: l.coords } })),
+  };
+  const fcEst = {
+    type: 'FeatureCollection',
+    features: red.estaciones.map(e => ({
+      type: 'Feature', id: red.estaciones.indexOf(e),
+      properties: {
+        id: e.id, nombre: e.nombre, n: e.lineas.length,
+        color: e.lineas.length > 1 ? '#ffffff' : (colorLinea[e.lineas[0]] || '#ccc'),
+        acc: e.metricas.accesibilidad, nodos: e.metricas.nodos,
+      },
+      geometry: { type: 'Point', coordinates: [e.geo[1], e.geo[0]] },
+    })),
+  };
+  const fcAcc = { type: 'FeatureCollection', features: [] };
+  const fcConn = { type: 'FeatureCollection', features: [] };
+  for (const e of red.estaciones) {
+    for (const a of e.accesos) {
+      fcAcc.features.push({ type: 'Feature', properties: { est: e.id, id: a.id, nombre: a.nombre }, geometry: { type: 'Point', coordinates: [a.geo[1], a.geo[0]] } });
+      fcConn.features.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [[e.geo[1], e.geo[0]], [a.geo[1], a.geo[0]]] } });
+    }
+  }
+
+  await new Promise(res => (map.loaded() ? res() : map.once('load', res)));
+
+  // ---- edificios 3D: solo a 300 m de la estación más cercana, desde zoom 15 ----
+  const zonas = {
+    type: 'FeatureCollection',
+    features: red.estaciones.map(e => {
+      const kx = 111320 * Math.cos((e.geo[0] * Math.PI) / 180), ky = 110540, ring = [];
+      for (let i = 0; i <= 48; i++) { const a = (2 * Math.PI * i) / 48; ring.push([e.geo[1] + (300 * Math.cos(a)) / kx, e.geo[0] + (300 * Math.sin(a)) / ky]); }
+      return { type: 'Feature', properties: { id: e.id }, geometry: { type: 'Polygon', coordinates: [ring] } };
+    }),
+  };
+  map.addSource('radio300', { type: 'geojson', data: zonas });
+  map.addLayer({ id: 'radio300', type: 'line', source: 'radio300', minzoom: 14.5, paint: { 'line-color': '#4fc3f7', 'line-width': 1, 'line-opacity': 0.35, 'line-dasharray': [3, 3] } });
+  const edif = { type: 'FeatureCollection', features: [] };
+  const cargadas = new Set();
+  map.addSource('edificios', { type: 'geojson', data: edif });
+  map.addLayer({
+    id: 'edificios-3d', type: 'fill-extrusion', source: 'edificios', minzoom: 14.5,
+    paint: {
+      'fill-extrusion-color': '#8da2b8', 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-base': ['get', 'm'],
+      'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 14.5, 0, 15.5, 0.6],
+    },
+  });
+  async function edificiosCercanos() {
+    if (map.getZoom() < 14.5) return;
+    const c = map.getCenter();
+    const kx = 111320 * Math.cos((c.lat * Math.PI) / 180);
+    const cerca = red.estaciones
+      .map(e => ({ e, d: Math.hypot((e.geo[1] - c.lng) * kx, (e.geo[0] - c.lat) * 110540) }))
+      .filter(x => x.d < 900 && !cargadas.has(x.e.id)).sort((a, b) => a.d - b.d).slice(0, 3);
+    for (const { e } of cerca) {
+      cargadas.add(e.id);
+      const lista = await edificiosDe(e.id, e.geo[0], e.geo[1]);
+      if (!lista) { cargadas.delete(e.id); continue; }
+      edif.features.push(...aGeoJSON(lista).features);
+      map.getSource('edificios').setData(edif);
+    }
+  }
+  map.on('moveend', edificiosCercanos);
+
+  map.addSource('lineas', { type: 'geojson', data: fcLineas });
+  map.addSource('est', { type: 'geojson', data: fcEst });
+  map.addSource('acc', { type: 'geojson', data: fcAcc });
+  map.addSource('conn', { type: 'geojson', data: fcConn });
+
+  map.addLayer({ id: 'lineas-glow', type: 'line', source: 'lineas', paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 6, 15, 16], 'line-opacity': 0.18, 'line-blur': 4 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
+  map.addLayer({ id: 'lineas', type: 'line', source: 'lineas', paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 2.2, 15, 6] }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
+  map.addLayer({ id: 'conn', type: 'line', source: 'conn', minzoom: 14.5, paint: { 'line-color': '#2ecc71', 'line-width': 1, 'line-dasharray': [2, 2], 'line-opacity': 0.7 } });
+  map.addLayer({ id: 'acc', type: 'circle', source: 'acc', minzoom: 14.5, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 14.5, 3, 18, 7], 'circle-color': '#2ecc71', 'circle-stroke-color': '#0b0f14', 'circle-stroke-width': 1.5 } });
+  map.addLayer({
+    id: 'est', type: 'circle', source: 'est',
+    paint: {
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, ['case', ['>', ['get', 'n'], 1], 5, 3.5], 15, ['case', ['>', ['get', 'n'], 1], 13, 9]],
+      'circle-color': ['case',
+        ['boolean', ['feature-state', 'hover'], false], '#4fc3f7',
+        ['boolean', ['feature-state', 'origen'], false], '#ffffff',
+        ['>=', ['coalesce', ['feature-state', 't'], -2], 0],
+        ['interpolate', ['linear'], ['feature-state', 't'], 0, '#2ecc71', 900, '#f1c40f', 1800, '#e67e22', 3600, '#c0392b'],
+        ['==', ['coalesce', ['feature-state', 't'], -2], -1], '#3a3f47',
+        '#0b0f14'],
+      'circle-stroke-color': ['get', 'color'],
+      'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 10, 2, 15, 4],
+    },
+  });
+  if (fuente && estilo !== ESTILO_OFFLINE) {
+    map.addLayer({
+      id: 'est-lbl', type: 'symbol', source: 'est', minzoom: 12.2,
+      layout: { 'text-field': ['get', 'nombre'], 'text-font': fuente, 'text-size': ['interpolate', ['linear'], ['zoom'], 12, 10.5, 16, 14], 'text-offset': [0, 1.3], 'text-anchor': 'top', 'text-optional': true },
+      paint: { 'text-color': '#e6edf3', 'text-halo-color': '#0b0f14', 'text-halo-width': 1.6 },
+    });
+    map.addLayer({
+      id: 'acc-lbl', type: 'symbol', source: 'acc', minzoom: 16.3,
+      layout: { 'text-field': ['get', 'nombre'], 'text-font': fuente, 'text-size': 11, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-optional': true },
+      paint: { 'text-color': '#7ee2a8', 'text-halo-color': '#0b0f14', 'text-halo-width': 1.4 },
+    });
+  }
+
+  // ---- interacción ----
+  const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 12, maxWidth: '280px' });
+  let hovered = null;
+  const byId = Object.fromEntries(red.estaciones.map(e => [e.id, e]));
+  map.on('mousemove', 'est', ev => {
+    const f = ev.features[0];
+    map.getCanvas().style.cursor = 'pointer';
+    if (hovered !== null) map.setFeatureState({ source: 'est', id: hovered }, { hover: false });
+    hovered = f.id;
+    map.setFeatureState({ source: 'est', id: hovered }, { hover: true });
+    const e = byId[f.properties.id];
+    const m = e.metricas;
+    popup.setLngLat(f.geometry.coordinates).setHTML(`
+      <div class="pop"><h4>${esc(e.nombre)}</h4>
+        <div class="grid">
+          <span>Líneas</span><b>${e.lineas.join(' · ')}</b>
+          <span>Niveles</span><b>${m.niveles}</b>
+          <span>Cotas</span><b>${fmt.n(m.profundidad_m)} a +${fmt.n(m.altura_m)} m</b>
+          <span>Nodos / arcos</span><b>${m.nodos} / ${m.arcos}</b>
+          <span>Accesos</span><b>${m.accesos}</b>
+          <span>Ascensores</span><b>${m.ascensores}</b>
+          <span>Críticos ♿</span><b>${m.criticos ?? 0} sin respaldo</b>
+          ${tiempoDe ? (t => t === undefined ? '' : `<span>Tiempo de viaje</span><b>${t === null ? 'sin ruta' : Math.round(t / 60) + ' min'}</b>`)(tiempoDe(e.id)) : ''}
+          <span>Accesibilidad</span><b>${ACC_TXT[m.accesibilidad] || m.accesibilidad}</b>
+        </div>
+        <div class="cta">Clic para abrir el modelo 3D →</div>
+      </div>`).addTo(map);
+  });
+  map.on('mouseleave', 'est', () => {
+    map.getCanvas().style.cursor = '';
+    if (hovered !== null) map.setFeatureState({ source: 'est', id: hovered }, { hover: false });
+    hovered = null;
+    popup.remove();
+  });
+  map.on('click', 'est', ev => onSelect(ev.features[0].properties.id));
+  map.on('click', 'acc', ev => onSelect(ev.features[0].properties.est));
+
+  return {
+    map,
+    volarA(id) {
+      const e = byId[id];
+      if (e) map.flyTo({ center: [e.geo[1], e.geo[0]], zoom: 16.2, pitch: 55, speed: 1.6 });
+    },
+    isocronas(tiempos, origen) {
+      red.estaciones.forEach((e, i) => {
+        const t = tiempos ? tiempos[e.id] : undefined;
+        map.setFeatureState({ source: 'est', id: i }, { t: t === undefined ? -2 : t === null ? -1 : t, origen: !!tiempos && e.id === origen });
+      });
+      if (tiempos && origen) { const e = byId[origen]; map.easeTo({ center: [e.geo[1], e.geo[0]], zoom: Math.min(map.getZoom(), 11.2), pitch: 0 }); }
+    },
+    filtrar(ids) {
+      const f = ids ? ['in', ['get', 'id'], ['literal', [...ids]]] : null;
+      for (const l of ['est', 'est-lbl']) if (map.getLayer(l)) map.setFilter(l, f);
+    },
+    redimensionar() { map.resize(); },
+  };
+}

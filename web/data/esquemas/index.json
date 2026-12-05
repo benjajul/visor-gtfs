@@ -1,0 +1,860 @@
+{
+ "AG": {
+  "archivo": "AG.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "AG.pdf"
+ },
+ "AH": {
+  "archivo": "AH.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "AH.pdf"
+ },
+ "AL": {
+  "archivo": "AL.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "AL.pdf"
+ },
+ "AN": {
+  "archivo": "AN.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "AN.pdf"
+ },
+ "AV": {
+  "archivo": "AV.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "AV.pdf"
+ },
+ "BA": {
+  "archivo": "BA.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "BA.pdf"
+ },
+ "BE": {
+  "archivo": "BE.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "BE.pdf"
+ },
+ "BIL": {
+  "archivo": "BIL.png",
+  "ancho": 2571,
+  "alto": 2390,
+  "pdf": "BIL.pdf"
+ },
+ "BIO": {
+  "archivo": "BIO.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "BIO.pdf"
+ },
+ "BL": {
+  "archivo": "BL.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "BL.pdf"
+ },
+ "BQ": {
+  "archivo": "BQ.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "BQ.pdf"
+ },
+ "BR": {
+  "archivo": "BR.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "BR.pdf"
+ },
+ "CA": {
+  "archivo": "CA.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "CA.pdf"
+ },
+ "CAR": {
+  "archivo": "CAR.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "CAR.pdf"
+ },
+ "CB": {
+  "archivo": "CB.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "CB.pdf"
+ },
+ "CCH": {
+  "archivo": "CCH.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "CCH.pdf"
+ },
+ "CE": {
+  "archivo": "CE.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "CE.pdf"
+ },
+ "CER": {
+  "archivo": "CER.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "CER.pdf"
+ },
+ "CH": {
+  "archivo": "CH.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "CH.pdf"
+ },
+ "CM": {
+  "archivo": "CM.png",
+  "ancho": 2233,
+  "alto": 2467,
+  "pdf": "CM.pdf"
+ },
+ "CN": {
+  "archivo": "CN.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "CN.pdf"
+ },
+ "COL": {
+  "archivo": "COL.png",
+  "ancho": 2571,
+  "alto": 2390,
+  "pdf": "COL.pdf"
+ },
+ "CV": {
+  "archivo": "CV.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "CV.pdf"
+ },
+ "DE": {
+  "archivo": "DE.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "DE.pdf"
+ },
+ "DO": {
+  "archivo": "DO.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "DO.pdf"
+ },
+ "DS": {
+  "archivo": "DS.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "DS.pdf"
+ },
+ "EB": {
+  "archivo": "EB.png",
+  "ancho": 2233,
+  "alto": 2467,
+  "pdf": "EB.pdf"
+ },
+ "EC": {
+  "archivo": "EC.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "EC.pdf"
+ },
+ "ECO": {
+  "archivo": "ECO.png",
+  "ancho": 2570,
+  "alto": 2392,
+  "pdf": "ECO.pdf"
+ },
+ "EI": {
+  "archivo": "EI.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "EI.pdf"
+ },
+ "EL": {
+  "archivo": "EL.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "EL.pdf"
+ },
+ "EM": {
+  "archivo": "EM.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "EM.pdf"
+ },
+ "EP": {
+  "archivo": "EP.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "EP.pdf"
+ },
+ "ESN": {
+  "archivo": "ESN.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "ESN.pdf"
+ },
+ "ESP": {
+  "archivo": "ESP.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "ESP.pdf"
+ },
+ "FCV": {
+  "archivo": "FCV.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "FCV.pdf"
+ },
+ "FER": {
+  "archivo": "FER.png",
+  "ancho": 2022,
+  "alto": 1365,
+  "pdf": "FER.pdf"
+ },
+ "FR": {
+  "archivo": "FR.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "FR.pdf"
+ },
+ "FRA": {
+  "archivo": "FRA.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "FRA.pdf"
+ },
+ "GL": {
+  "archivo": "GL.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "GL.pdf"
+ },
+ "GO": {
+  "archivo": "GO.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "GO.pdf"
+ },
+ "HE": {
+  "archivo": "HE.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "HE.pdf"
+ },
+ "HM": {
+  "archivo": "HM.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "HM.pdf"
+ },
+ "HOS": {
+  "archivo": "HOS.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "HOS.pdf"
+ },
+ "HSR": {
+  "archivo": "HSR.png",
+  "ancho": 2570,
+  "alto": 2392,
+  "pdf": "HSR.pdf"
+ },
+ "IR": {
+  "archivo": "IR.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "IR.pdf"
+ },
+ "IRA": {
+  "archivo": "IRA.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "IRA.pdf"
+ },
+ "ISU": {
+  "archivo": "ISU.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "ISU.pdf"
+ },
+ "LA": {
+  "archivo": "LA.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "LA.pdf"
+ },
+ "LC": {
+  "archivo": "LC.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "LC.pdf"
+ },
+ "LCI": {
+  "archivo": "LCI.png",
+  "ancho": 2576,
+  "alto": 2381,
+  "pdf": "LCI.pdf"
+ },
+ "LCR": {
+  "archivo": "LCR.png",
+  "ancho": 2022,
+  "alto": 1365,
+  "pdf": "LCR.pdf"
+ },
+ "LD": {
+  "archivo": "LD.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "LD.pdf"
+ },
+ "LE": {
+  "archivo": "LE.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "LE.pdf"
+ },
+ "LEN": {
+  "archivo": "LEN.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "LEN.pdf"
+ },
+ "LF": {
+  "archivo": "LF.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "LF.pdf"
+ },
+ "LGR": {
+  "archivo": "LGR.png",
+  "ancho": 2576,
+  "alto": 2381,
+  "pdf": "LGR.pdf"
+ },
+ "LH": {
+  "archivo": "LH.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "LH.pdf"
+ },
+ "LIB": {
+  "archivo": "LIB.png",
+  "ancho": 2102,
+  "alto": 2474,
+  "pdf": "LIB.pdf"
+ },
+ "LL": {
+  "archivo": "LL.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "LL.pdf"
+ },
+ "LM": {
+  "archivo": "LM.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "LM.pdf"
+ },
+ "LME": {
+  "archivo": "LME.png",
+  "ancho": 2570,
+  "alto": 2392,
+  "pdf": "LME.pdf"
+ },
+ "LO": {
+  "archivo": "LO.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "LO.pdf"
+ },
+ "LOR": {
+  "archivo": "LOR.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "LOR.pdf"
+ },
+ "LP": {
+  "archivo": "LP.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "LP.pdf"
+ },
+ "LPR": {
+  "archivo": "LPR.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "LPR.pdf"
+ },
+ "LQU": {
+  "archivo": "LQU.png",
+  "ancho": 2570,
+  "alto": 2392,
+  "pdf": "LQU.pdf"
+ },
+ "LR": {
+  "archivo": "LR.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "LR.pdf"
+ },
+ "LS": {
+  "archivo": "LS.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "LS.pdf"
+ },
+ "LTO": {
+  "archivo": "LTO.png",
+  "ancho": 2570,
+  "alto": 2392,
+  "pdf": "LTO.pdf"
+ },
+ "LV": {
+  "archivo": "LV.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "LV.pdf"
+ },
+ "LVA": {
+  "archivo": "LVA.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "LVA.pdf"
+ },
+ "MA": {
+  "archivo": "MA.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "MA.pdf"
+ },
+ "MAC": {
+  "archivo": "MAC.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "MAC.pdf"
+ },
+ "MAT": {
+  "archivo": "MAT.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "MAT.pdf"
+ },
+ "MEY": {
+  "archivo": "MEY.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "MEY.pdf"
+ },
+ "MM": {
+  "archivo": "MM.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "MM.pdf"
+ },
+ "MQ": {
+  "archivo": "MQ.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "MQ.pdf"
+ },
+ "MT": {
+  "archivo": "MT.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "MT.pdf"
+ },
+ "NA": {
+  "archivo": "NA.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "NA.pdf"
+ },
+ "NP": {
+  "archivo": "NP.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "NP.pdf"
+ },
+ "NU": {
+  "archivo": "NU.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "NU.pdf"
+ },
+ "NUB": {
+  "archivo": "NUB.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "NUB.pdf"
+ },
+ "NUN": {
+  "archivo": "NUN.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "NUN.pdf"
+ },
+ "NUO": {
+  "archivo": "NUO.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "NUO.pdf"
+ },
+ "OB": {
+  "archivo": "OB.png",
+  "ancho": 2233,
+  "alto": 2467,
+  "pdf": "OB.pdf"
+ },
+ "PAC": {
+  "archivo": "PAC.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "PAC.pdf"
+ },
+ "PAL": {
+  "archivo": "PAL.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "PAL.pdf"
+ },
+ "PB": {
+  "archivo": "PB.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "PB.pdf"
+ },
+ "PCA": {
+  "archivo": "PCA.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "PCA.pdf"
+ },
+ "PDG": {
+  "archivo": "PDG.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "PDG.pdf"
+ },
+ "PE": {
+  "archivo": "PE.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "PE.pdf"
+ },
+ "PEG": {
+  "archivo": "PEG.png",
+  "ancho": 2570,
+  "alto": 2392,
+  "pdf": "PEG.pdf"
+ },
+ "PI": {
+  "archivo": "PI.png",
+  "ancho": 2233,
+  "alto": 2467,
+  "pdf": "PI.pdf"
+ },
+ "PIN": {
+  "archivo": "PIN.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "PIN.pdf"
+ },
+ "PJ": {
+  "archivo": "PJ.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "PJ.pdf"
+ },
+ "PM": {
+  "archivo": "PM.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "PM.pdf"
+ },
+ "PPA": {
+  "archivo": "PPA.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "PPA.pdf"
+ },
+ "PQ": {
+  "archivo": "PQ.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "PQ.pdf"
+ },
+ "PQU": {
+  "archivo": "PQU.png",
+  "ancho": 2022,
+  "alto": 1365,
+  "pdf": "PQU.pdf"
+ },
+ "PR": {
+  "archivo": "PR.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "PR.pdf"
+ },
+ "PT": {
+  "archivo": "PT.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "PT.pdf"
+ },
+ "PU": {
+  "archivo": "PU.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "PU.pdf"
+ },
+ "PV": {
+  "archivo": "PV.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "PV.pdf"
+ },
+ "PZ": {
+  "archivo": "PZ.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "PZ.pdf"
+ },
+ "PZA": {
+  "archivo": "PZA.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "PZA.pdf"
+ },
+ "PZC": {
+  "archivo": "PZC.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "PZC.pdf"
+ },
+ "PZE": {
+  "archivo": "PZE.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "PZE.pdf"
+ },
+ "QN": {
+  "archivo": "QN.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "QN.pdf"
+ },
+ "RA": {
+  "archivo": "RA.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "RA.pdf"
+ },
+ "RC": {
+  "archivo": "RC.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "RC.pdf"
+ },
+ "RGR": {
+  "archivo": "RGR.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "RGR.pdf"
+ },
+ "RMA": {
+  "archivo": "RMA.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "RMA.pdf"
+ },
+ "RO": {
+  "archivo": "RO.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "RO.pdf"
+ },
+ "RP": {
+  "archivo": "RP.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "RP.pdf"
+ },
+ "RQU": {
+  "archivo": "RQU.png",
+  "ancho": 2570,
+  "alto": 2392,
+  "pdf": "RQU.pdf"
+ },
+ "SA": {
+  "archivo": "SA.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "SA.pdf"
+ },
+ "SB": {
+  "archivo": "SB.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "SB.pdf"
+ },
+ "SBO": {
+  "archivo": "SBO.png",
+  "ancho": 2570,
+  "alto": 2389,
+  "pdf": "SBO.pdf"
+ },
+ "SI": {
+  "archivo": "SI.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "SI.pdf"
+ },
+ "SJ": {
+  "archivo": "SJ.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "SJ.pdf"
+ },
+ "SJE": {
+  "archivo": "SJE.png",
+  "ancho": 2570,
+  "alto": 2392,
+  "pdf": "SJE.pdf"
+ },
+ "SJU": {
+  "archivo": "SJU.png",
+  "ancho": 2576,
+  "alto": 2381,
+  "pdf": "SJU.pdf"
+ },
+ "SL": {
+  "archivo": "SL.png",
+  "ancho": 2570,
+  "alto": 2392,
+  "pdf": "SL.pdf"
+ },
+ "SM": {
+  "archivo": "SM.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "SM.pdf"
+ },
+ "SO": {
+  "archivo": "SO.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "SO.pdf"
+ },
+ "SP": {
+  "archivo": "SP.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "SP.pdf"
+ },
+ "SRA": {
+  "archivo": "SRA.png",
+  "ancho": 2576,
+  "alto": 2381,
+  "pdf": "SRA.pdf"
+ },
+ "SRO": {
+  "archivo": "SRO.png",
+  "ancho": 2576,
+  "alto": 2381,
+  "pdf": "SRO.pdf"
+ },
+ "TB": {
+  "archivo": "TB.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "TB.pdf"
+ },
+ "TO": {
+  "archivo": "TO.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "TO.pdf"
+ },
+ "TOB": {
+  "archivo": "TOB.png",
+  "ancho": 2571,
+  "alto": 2391,
+  "pdf": "TOB.pdf"
+ },
+ "TRI": {
+  "archivo": "TRI.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "TRI.pdf"
+ },
+ "UC": {
+  "archivo": "UC.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "UC.pdf"
+ },
+ "UCH": {
+  "archivo": "UCH.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "UCH.pdf"
+ },
+ "US": {
+  "archivo": "US.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "US.pdf"
+ },
+ "VFR": {
+  "archivo": "VFR.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "VFR.pdf"
+ },
+ "VIM": {
+  "archivo": "VIM.png",
+  "ancho": 2576,
+  "alto": 2381,
+  "pdf": "VIM.pdf"
+ },
+ "VIV": {
+  "archivo": "VIV.png",
+  "ancho": 2102,
+  "alto": 2473,
+  "pdf": "VIV.pdf"
+ },
+ "VMA": {
+  "archivo": "VMA.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "VMA.pdf"
+ },
+ "VV": {
+  "archivo": "VV.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "VV.pdf"
+ },
+ "VVA": {
+  "archivo": "VVA.png",
+  "ancho": 2571,
+  "alto": 2392,
+  "pdf": "VVA.pdf"
+ },
+ "ZA": {
+  "archivo": "ZA.png",
+  "ancho": 2570,
+  "alto": 2391,
+  "pdf": "ZA.pdf"
+ }
+}

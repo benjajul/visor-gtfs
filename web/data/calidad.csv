@@ -1,0 +1,300 @@
+﻿estacion,nombre,severidad,mensaje,ref
+AG,Camino Agrícola,info,"Niveles sobre la calle según level_index (estación elevada o numeración invertida): AG:L1, AG:L2",
+AG,Camino Agrícola,aviso,Extremos TOP/BOT invertidos respecto de los niveles en AG:PAS_134A,AG:PAS_134A
+AG,Camino Agrícola,aviso,Extremos TOP/BOT invertidos respecto de los niveles en AG:ASC02,AG:ASC02
+AG,Camino Agrícola,aviso,Extremos TOP/BOT invertidos respecto de los niveles en AG:ASC03,AG:ASC03
+AG,Camino Agrícola,aviso,Extremos TOP/BOT invertidos respecto de los niveles en AG:ESCN01,AG:ESCN01
+AG,Camino Agrícola,aviso,Extremos TOP/BOT invertidos respecto de los niveles en AG:ESCN02,AG:ESCN02
+AG,Camino Agrícola,aviso,Extremos TOP/BOT invertidos respecto de los niveles en AG:ESCN_V1,AG:ESCN_V1
+AG,Camino Agrícola,aviso,Extremos TOP/BOT invertidos respecto de los niveles en AG:ESCN_V2,AG:ESCN_V2
+AG,Camino Agrícola,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+AL,Alcántara,aviso,Batería BU sin puerta PMR de entrada (afecta la ruta accesible),
+AN-NA,Santa Ana,aviso,Batería BP sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+AV,Vespucio Norte,aviso,Extremos TOP/BOT invertidos respecto de los niveles en AV:PAS_A6,AV:PAS_A6
+AV,Vespucio Norte,info,AV:ASC03: el nodo AV:ASC03_INT1 no termina en _TOP/_BOT/_INT,AV:ASC03
+AV,Vespucio Norte,info,AV:ASC04: el nodo AV:ASC04_INT1 no termina en _TOP/_BOT/_INT,AV:ASC04
+AV,Vespucio Norte,info,AV:ASC03_1: el nodo AV:ASC03_INT1 no termina en _TOP/_BOT/_INT,AV:ASC03_1
+AV,Vespucio Norte,info,AV:ASC04_1: el nodo AV:ASC04_INT1 no termina en _TOP/_BOT/_INT,AV:ASC04_1
+BA-BQ,Baquedano,info,Arco BA-BQ:ESCN_015 sin length ni traversal_time,BA-BQ:ESCN_015
+BA-BQ,Baquedano,info,Puertas PMR codificadas fuera de la batería (p. ej. ASCxx-PMRE); la guía las asocia a la batería.,
+BE,Bellas Artes,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+BIO,Bío Bío,info,BIO:ASC02_MID_TO_BOT: el nodo BIO:ASC02_MID no termina en _TOP/_BOT/_INT,BIO:ASC02_MID_TO_BOT
+BIO,Bío Bío,info,BIO:ASC02_TOP_TO_MID: el nodo BIO:ASC02_MID no termina en _TOP/_BOT/_INT,BIO:ASC02_TOP_TO_MID
+BL,Blanqueado,aviso,Batería BATERIA sin puerta PMR de entrada (afecta la ruta accesible),
+BL,Blanqueado,aviso,Batería BU sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+BR,Barrancas,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+CA-PCA,Puente Cal y Canto,info,PCA:ASC04_01: el nodo PCA:ASC04_INT1 no termina en _TOP/_BOT/_INT,PCA:ASC04_01
+CA-PCA,Puente Cal y Canto,info,PCA:ASC02_01: el nodo PCA:ASC02_INT1 no termina en _TOP/_BOT/_INT,PCA:ASC02_01
+CA-PCA,Puente Cal y Canto,info,PCA:ASC05_01: el nodo PCA:ASC05_INT1 no termina en _TOP/_BOT/_INT,PCA:ASC05_01
+CA-PCA,Puente Cal y Canto,info,PCA:ASC05_02: el nodo PCA:ASC05_INT1 no termina en _TOP/_BOT/_INT,PCA:ASC05_02
+CA-PCA,Puente Cal y Canto,info,PCA:ASC02_02: el nodo PCA:ASC02_INT1 no termina en _TOP/_BOT/_INT,PCA:ASC02_02
+CA-PCA,Puente Cal y Canto,info,PCA:ASC04_02: el nodo PCA:ASC04_INT1 no termina en _TOP/_BOT/_INT,PCA:ASC04_02
+CA-PCA,Puente Cal y Canto,aviso,Batería BNP sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+CA-PCA,Puente Cal y Canto,aviso,Batería BSP sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+CAR,Cardenal Caro,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+CB,Cerro Blanco,aviso,Batería BN sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+CB,Cerro Blanco,aviso,Batería BS sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+CCH,Conchalí,info,Puertas PMR codificadas fuera de la batería (p. ej. ASCxx-PMRE); la guía las asocia a la batería.,
+CE,Cementerios,aviso,Extremos TOP/BOT invertidos respecto de los niveles en CE:PAS_16,CE:PAS_16
+CH-UCH,Universidad de Chile,info,Puertas PMR codificadas fuera de la batería (p. ej. ASCxx-PMRE); la guía las asocia a la batería.,
+CN,Ciudad del Niño,info,level_id 'CN_L-2' no sigue el formato <EST>:L<índice> de la guía,
+CV,Carlos Valdovinos,info,"Niveles sobre la calle según level_index (estación elevada o numeración invertida): CV:L1, CV:L2",
+CV,Carlos Valdovinos,aviso,Extremos TOP/BOT invertidos respecto de los niveles en CV:ASC01,CV:ASC01
+CV,Carlos Valdovinos,aviso,Extremos TOP/BOT invertidos respecto de los niveles en CV:ASC02,CV:ASC02
+CV,Carlos Valdovinos,aviso,Extremos TOP/BOT invertidos respecto de los niveles en CV:ASC03,CV:ASC03
+CV,Carlos Valdovinos,aviso,Extremos TOP/BOT invertidos respecto de los niveles en CV:ESCN01,CV:ESCN01
+CV,Carlos Valdovinos,aviso,Extremos TOP/BOT invertidos respecto de los niveles en CV:ESCN02,CV:ESCN02
+CV,Carlos Valdovinos,aviso,Extremos TOP/BOT invertidos respecto de los niveles en CV:ESCN_V1,CV:ESCN_V1
+CV,Carlos Valdovinos,aviso,Extremos TOP/BOT invertidos respecto de los niveles en CV:ESCN_V2,CV:ESCN_V2
+CV,Carlos Valdovinos,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+DS,Del Sol,aviso,Batería BU sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+ECO,Elisa Correa,info,"Niveles sobre la calle según level_index (estación elevada o numeración invertida): ECO:L1, ECO:L2",
+EI,Einstein,info,level_id 'EI_L-2' no sigue el formato <EST>:L<índice> de la guía,
+EL,Estación Central,aviso,Batería BU sin puerta PMR de entrada (afecta la ruta accesible),
+EL,Estación Central,info,level_id 'EL:-1.5' no sigue el formato <EST>:L<índice> de la guía,
+EM,Escuela Militar,aviso,Batería BO sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+EM,Escuela Militar,aviso,Batería BPN sin puerta PMR de entrada (afecta la ruta accesible),
+EM,Escuela Militar,aviso,Batería BPS sin puerta PMR de entrada (afecta la ruta accesible),
+EM,Escuela Militar,info,level_id 'EM:SUBCENTRO' no sigue el formato <EST>:L<índice> de la guía,
+ESN,Estadio Nacional,aviso,Extremos TOP/BOT invertidos respecto de los niveles en ESN:ASC04,ESN:ASC04
+ESN,Estadio Nacional,info,ESN:PDS_01: el nodo ESN:ZP_02 no termina en _TOP/_BOT/_INT,ESN:PDS_01
+ESN,Estadio Nacional,info,ESN:PDS_01: el nodo ESN:ZNP_04 no termina en _TOP/_BOT/_INT,ESN:PDS_01
+ESP,Chile España,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+FER,Ferrocarril,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+FRA-FR,Franklin,info,FRA:ASC03: el nodo FRA:ASC03_INT1 no termina en _TOP/_BOT/_INT,FRA:ASC03
+FRA-FR,Franklin,info,FRA:ASC04: el nodo FRA:ASC04_INT1 no termina en _TOP/_BOT/_INT,FRA:ASC04
+FRA-FR,Franklin,info,FRA:ASC03_01: el nodo FRA:ASC03_INT1 no termina en _TOP/_BOT/_INT,FRA:ASC03_01
+FRA-FR,Franklin,info,FRA:ASC03_01: el nodo FRA:ASC03_INT2 no termina en _TOP/_BOT/_INT,FRA:ASC03_01
+FRA-FR,Franklin,info,FRA:ASC03_02: el nodo FRA:ASC03_INT2 no termina en _TOP/_BOT/_INT,FRA:ASC03_02
+FRA-FR,Franklin,info,FRA:ASC04_01: el nodo FRA:ASC04_INT1 no termina en _TOP/_BOT/_INT,FRA:ASC04_01
+FRA-FR,Franklin,info,FRA:ASC04_01: el nodo FRA:ASC04_INT2 no termina en _TOP/_BOT/_INT,FRA:ASC04_01
+FRA-FR,Franklin,info,FRA:ASC04_02: el nodo FRA:ASC04_INT2 no termina en _TOP/_BOT/_INT,FRA:ASC04_02
+GL,Gruta de Lourdes,info,Puertas PMR codificadas fuera de la batería (p. ej. ASCxx-PMRE); la guía las asocia a la batería.,
+GL,Gruta de Lourdes,aviso,La estación no tiene puerta PMR de salida (afecta la ruta accesible),
+HM,Hernando de Magallanes,aviso,Batería BU sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+HOS,Hospitales,info,HOS:ASC02_01: el nodo HOS:ASC02_V2_MID no termina en _TOP/_BOT/_INT,HOS:ASC02_01
+HOS,Hospitales,info,HOS:ASC04_V2: el nodo HOS:ASC02_V2_MID no termina en _TOP/_BOT/_INT,HOS:ASC04_V2
+HOS,Hospitales,info,HOS:PATHWAY_00: el nodo HOS:ESC02_A1_MID no termina en _TOP/_BOT/_INT,HOS:PATHWAY_00
+HOS,Hospitales,info,HOS:PATHWAY_01: el nodo HOS:ESC02_A1_MID no termina en _TOP/_BOT/_INT,HOS:PATHWAY_01
+HOS,Hospitales,info,HOS:PATHWAY_02: el nodo HOS:ESC02_A1_MID no termina en _TOP/_BOT/_INT,HOS:PATHWAY_02
+HOS,Hospitales,info,HOS:PATHWAY_03: el nodo HOS:ESC02_A1_MID no termina en _TOP/_BOT/_INT,HOS:PATHWAY_03
+HOS,Hospitales,info,HOS:PATHWAY_04: el nodo HOS:ESC07_A1_MID no termina en _TOP/_BOT/_INT,HOS:PATHWAY_04
+HOS,Hospitales,info,HOS:PATHWAY_05: el nodo HOS:ESC07_A1_MID no termina en _TOP/_BOT/_INT,HOS:PATHWAY_05
+HOS,Hospitales,info,HOS:PATHWAY_06: el nodo HOS:ESC07_A1_MID no termina en _TOP/_BOT/_INT,HOS:PATHWAY_06
+HOS,Hospitales,info,HOS:PATHWAY_07: el nodo HOS:ESC07_A1_MID no termina en _TOP/_BOT/_INT,HOS:PATHWAY_07
+HOS,Hospitales,aviso,Batería BO sin puerta PMR de entrada (afecta la ruta accesible),
+HOS,Hospitales,aviso,Batería BU sin puerta PMR de salida (afecta la ruta accesible),
+HSR,Hospital Sótero del Río,info,"Niveles sobre la calle según level_index (estación elevada o numeración invertida): HSR:L1, HSR:L2",
+HSR,Hospital Sótero del Río,aviso,Extremos TOP/BOT invertidos respecto de los niveles en HSR:ESCN_02,HSR:ESCN_02
+HSR,Hospital Sótero del Río,aviso,Extremos TOP/BOT invertidos respecto de los niveles en HSR:ESCN_01,HSR:ESCN_01
+IRA-IR,Irarrázaval,info,IRA:ASC_03og: el nodo IRA:ASC03og_TOP no termina en _TOP/_BOT/_INT,IRA:ASC_03og
+IRA-IR,Irarrázaval,info,IRA:ASC_03og: el nodo IRA:ASC03og_BOT no termina en _TOP/_BOT/_INT,IRA:ASC_03og
+IRA-IR,Irarrázaval,info,IRA:ASC_04og: el nodo IRA:ASC04og_TOP no termina en _TOP/_BOT/_INT,IRA:ASC_04og
+IRA-IR,Irarrázaval,info,IRA:ASC_04og: el nodo IRA:ASC04og_BOT no termina en _TOP/_BOT/_INT,IRA:ASC_04og
+IRA-IR,Irarrázaval,info,IRA:ASC05og: el nodo IRA:ASC05og_TOP no termina en _TOP/_BOT/_INT,IRA:ASC05og
+IRA-IR,Irarrázaval,info,IRA:ASC05og: el nodo IRA:ASC05og_BOT no termina en _TOP/_BOT/_INT,IRA:ASC05og
+IRA-IR,Irarrázaval,info,IRA:ASC02_T2: el nodo IRA:ASC02_INT-2 no termina en _TOP/_BOT/_INT,IRA:ASC02_T2
+IRA-IR,Irarrázaval,info,IRA:ASC02_T1: el nodo IRA:ASC02_INT-2 no termina en _TOP/_BOT/_INT,IRA:ASC02_T1
+IRA-IR,Irarrázaval,info,Puertas PMR codificadas fuera de la batería (p. ej. ASCxx-PMRE); la guía las asocia a la batería.,
+LA,Unión Latinoamericana,aviso,Batería BU sin puerta PMR de entrada (afecta la ruta accesible),
+LC-LCI,La Cisterna,info,LC:ASC03: el nodo LC:ASC03_INT1 no termina en _TOP/_BOT/_INT,LC:ASC03
+LC-LCI,La Cisterna,info,LC:ASC03_01: el nodo LC:ASC03_INT1 no termina en _TOP/_BOT/_INT,LC:ASC03_01
+LC-LCI,La Cisterna,info,Puertas PMR codificadas fuera de la batería (p. ej. ASCxx-PMRE); la guía las asocia a la batería.,
+LCR,Lo Cruzat,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+LD,Los Dominicos,aviso,Batería BO sin puerta PMR de entrada (afecta la ruta accesible),
+LD,Los Dominicos,aviso,Batería BP sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+LE-LEN,Los Leones,info,Arco LEN:ESC02 sin length ni traversal_time,LEN:ESC02
+LE-LEN,Los Leones,info,LEN:ASC01-N_TOP_TO_INT: el nodo LEN:ASC01-N-INT no termina en _TOP/_BOT/_INT,LEN:ASC01-N_TOP_TO_INT
+LE-LEN,Los Leones,info,LEN:ASC01-N_INT_TO_BOT: el nodo LEN:ASC01-N-INT no termina en _TOP/_BOT/_INT,LEN:ASC01-N_INT_TO_BOT
+LE-LEN,Los Leones,info,level_id 'LE:-1' no sigue el formato <EST>:L<índice> de la guía,
+LF,Bellavista de La Florida,info,Puertas PMR codificadas fuera de la batería (p. ej. ASCxx-PMRE); la guía las asocia a la batería.,
+LGR,La Granja,info,Niveles sobre la calle según level_index (estación elevada o numeración invertida): LGR:L1,
+LIB,Los Libertadores,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+LM,La Moneda,aviso,Batería BO sin puerta PMR de entrada (afecta la ruta accesible),
+LM,La Moneda,aviso,Batería BP sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+LO,Lo Ovalle,aviso,Batería BN sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+LP,Las Parcelas,info,El nivel de acceso (LP:L1) tiene level_index=1; la especificación GTFS sugiere 0 para la superficie.,
+LP,Las Parcelas,info,"Niveles sobre la calle según level_index (estación elevada o numeración invertida): LP:L2, LP:L3, LP:L4",
+LP,Las Parcelas,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+LPR,Los Presidentes,info,Niveles sobre la calle según level_index (estación elevada o numeración invertida): LPR:L1,
+LQU,Los Quillayes,info,"Niveles sobre la calle según level_index (estación elevada o numeración invertida): LQU:L1, LQU:L2",
+LQU,Los Quillayes,info,Puertas PMR codificadas fuera de la batería (p. ej. ASCxx-PMRE); la guía las asocia a la batería.,
+LS,Laguna Sur,info,El nivel de acceso (LS:L1) tiene level_index=1; la especificación GTFS sugiere 0 para la superficie.,
+LS,Laguna Sur,info,"Niveles sobre la calle según level_index (estación elevada o numeración invertida): LS:L2, LS:L3, LS:L4",
+LS,Laguna Sur,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+LTO,Las Torres,info,Niveles sobre la calle según level_index (estación elevada o numeración invertida): LTO:L1,
+MA,Mirador,info,"Niveles sobre la calle según level_index (estación elevada o numeración invertida): MA:L1, MA:L2",
+MA,Mirador,aviso,Extremos TOP/BOT invertidos respecto de los niveles en MA:PAS_134A,MA:PAS_134A
+MA,Mirador,aviso,Extremos TOP/BOT invertidos respecto de los niveles en MA:ASC02,MA:ASC02
+MA,Mirador,aviso,Extremos TOP/BOT invertidos respecto de los niveles en MA:ASC03,MA:ASC03
+MA,Mirador,aviso,Extremos TOP/BOT invertidos respecto de los niveles en MA:ESCN01,MA:ESCN01
+MA,Mirador,aviso,Extremos TOP/BOT invertidos respecto de los niveles en MA:ESCN02,MA:ESCN02
+MA,Mirador,aviso,Extremos TOP/BOT invertidos respecto de los niveles en MA:ESCN_V1,MA:ESCN_V1
+MA,Mirador,aviso,Extremos TOP/BOT invertidos respecto de los niveles en MA:ESCN_V2,MA:ESCN_V2
+MA,Mirador,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+MAC,Macul,info,"Niveles sobre la calle según level_index (estación elevada o numeración invertida): MAC:L1, MAC:L2",
+MAC,Macul,info,Arco MAC:BN-PMRE_01 sin length ni traversal_time,MAC:BN-PMRE_01
+MAC,Macul,info,MAC:ESCN_01-N: el nodo MAC:ESCN_01_BOT-N no termina en _TOP/_BOT/_INT,MAC:ESCN_01-N
+MAC,Macul,info,MAC:ESCN_01-N: el nodo MAC:ESCN_01_TOP-N no termina en _TOP/_BOT/_INT,MAC:ESCN_01-N
+MAC,Macul,info,MAC:ESCN_02-N: el nodo MAC:ESCN_02_BOT-N no termina en _TOP/_BOT/_INT,MAC:ESCN_02-N
+MAC,Macul,info,MAC:ESCN_02-N: el nodo MAC:ESCN_02_TOP-N no termina en _TOP/_BOT/_INT,MAC:ESCN_02-N
+MAC,Macul,info,MAC:ESCN_03-N: el nodo MAC:ESCN_03_TOP-N no termina en _TOP/_BOT/_INT,MAC:ESCN_03-N
+MAC,Macul,info,MAC:ESCN_03-N: el nodo MAC:ESCN_03_BOT-N no termina en _TOP/_BOT/_INT,MAC:ESCN_03-N
+MAC,Macul,info,MAC:ESCN_04-N: el nodo MAC:ESCN_04_TOP-N no termina en _TOP/_BOT/_INT,MAC:ESCN_04-N
+MAC,Macul,info,MAC:ESCN_04-N: el nodo MAC:ESCN_04_BOT-N no termina en _TOP/_BOT/_INT,MAC:ESCN_04-N
+MAC,Macul,info,MAC:ESCN_01-S: el nodo MAC:ESCN_01_BOT-S no termina en _TOP/_BOT/_INT,MAC:ESCN_01-S
+MAC,Macul,info,MAC:ESCN_01-S: el nodo MAC:ESCN_01_TOP-S no termina en _TOP/_BOT/_INT,MAC:ESCN_01-S
+MAC,Macul,info,MAC:ESCN_02-S: el nodo MAC:ESCN_02_BOT-S no termina en _TOP/_BOT/_INT,MAC:ESCN_02-S
+MAC,Macul,info,MAC:ESCN_02-S: el nodo MAC:ESCN_02_TOP-S no termina en _TOP/_BOT/_INT,MAC:ESCN_02-S
+MAC,Macul,info,MAC:ESCN_03-S: el nodo MAC:ESCN_03_TOP-S no termina en _TOP/_BOT/_INT,MAC:ESCN_03-S
+MAC,Macul,info,MAC:ESCN_03-S: el nodo MAC:ESCN_03_BOT-S no termina en _TOP/_BOT/_INT,MAC:ESCN_03-S
+MAC,Macul,info,MAC:ESCN_04-S: el nodo MAC:ESCN_04_TOP-S no termina en _TOP/_BOT/_INT,MAC:ESCN_04-S
+MAC,Macul,info,MAC:ESCN_04-S: el nodo MAC:ESCN_04_BOT-S no termina en _TOP/_BOT/_INT,MAC:ESCN_04-S
+MAT,Matta,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+MEY,Monseñor Eyzaguirre,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+MQ,Manquehue,aviso,Batería BN sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+MQ,Manquehue,aviso,Batería BO sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+MQ,Manquehue,aviso,Batería BP sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+MQ,Manquehue,aviso,Batería BS sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+MT,Monte Tabor,info,El nivel de acceso (MT:L1) tiene level_index=1; la especificación GTFS sugiere 0 para la superficie.,
+MT,Monte Tabor,info,"Niveles sobre la calle según level_index (estación elevada o numeración invertida): MT:L2, MT:L3, MT:L4",
+MT,Monte Tabor,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+NP,Neptuno,aviso,Batería BU sin puerta PMR de entrada (afecta la ruta accesible),
+NU-NUB,Ñuble,info,"Niveles sobre la calle según level_index (estación elevada o numeración invertida): NU-NUB:L1, NU:L2",
+NU-NUB,Ñuble,aviso,Extremos TOP/BOT invertidos respecto de los niveles en NUB:ESC03,NUB:ESC03
+NU-NUB,Ñuble,aviso,Extremos TOP/BOT invertidos respecto de los niveles en NUB:ESC04,NUB:ESC04
+NU-NUB,Ñuble,aviso,Extremos TOP/BOT invertidos respecto de los niveles en NUB:ESC02,NUB:ESC02
+NU-NUB,Ñuble,aviso,Extremos TOP/BOT invertidos respecto de los niveles en NUB:ESC01,NUB:ESC01
+NU-NUB,Ñuble,aviso,Extremos TOP/BOT invertidos respecto de los niveles en NUB:ESC11,NUB:ESC11
+NU-NUB,Ñuble,aviso,Extremos TOP/BOT invertidos respecto de los niveles en NUB:ESC10,NUB:ESC10
+NU-NUB,Ñuble,aviso,Extremos TOP/BOT invertidos respecto de los niveles en NU-NUB:ESCN_08,NU-NUB:ESCN_08
+NU-NUB,Ñuble,aviso,Extremos TOP/BOT invertidos respecto de los niveles en NU-NUB:ESCN_09,NU-NUB:ESCN_09
+NU-NUB,Ñuble,aviso,Extremos TOP/BOT invertidos respecto de los niveles en NUB:ASC02,NUB:ASC02
+NUN-NUO,Ñuñoa,info,NUO:ASC02_T3: el nodo NUO:ASC02_INT-4 no termina en _TOP/_BOT/_INT,NUO:ASC02_T3
+NUN-NUO,Ñuñoa,info,NUO:ASC02_T1: el nodo NUO:ASC02_INT-2 no termina en _TOP/_BOT/_INT,NUO:ASC02_T1
+NUN-NUO,Ñuñoa,info,NUO:ASC02_T2: el nodo NUO:ASC02_INT-2 no termina en _TOP/_BOT/_INT,NUO:ASC02_T2
+NUN-NUO,Ñuñoa,info,NUO:ASC02_T2: el nodo NUO:ASC02_INT-4 no termina en _TOP/_BOT/_INT,NUO:ASC02_T2
+NUN-NUO,Ñuñoa,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+PAL,Parque Almagro,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+PE,Pedrero,info,"Niveles sobre la calle según level_index (estación elevada o numeración invertida): PE:L1, PE:L2",
+PE,Pedrero,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PE:ASC01,PE:ASC01
+PE,Pedrero,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PE:ASC02,PE:ASC02
+PE,Pedrero,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PE:ASC03,PE:ASC03
+PE,Pedrero,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PE:ESCN01,PE:ESCN01
+PE,Pedrero,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PE:ESCN02,PE:ESCN02
+PE,Pedrero,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PE:ESCN_V1,PE:ESCN_V1
+PE,Pedrero,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PE:ESCN_V2,PE:ESCN_V2
+PE,Pedrero,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+PEG-PZE,Plaza Egaña,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PEG-PZE:ESCN_11,PEG-PZE:ESCN_11
+PEG-PZE,Plaza Egaña,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PEG:ASC01,PEG:ASC01
+PEG-PZE,Plaza Egaña,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZE:ESC12,PZE:ESC12
+PEG-PZE,Plaza Egaña,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZE:ESC11,PZE:ESC11
+PEG-PZE,Plaza Egaña,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PEG-PZE:ESCN_12,PEG-PZE:ESCN_12
+PEG-PZE,Plaza Egaña,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZE:ESC04,PZE:ESC04
+PEG-PZE,Plaza Egaña,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZE:ESC07,PZE:ESC07
+PEG-PZE,Plaza Egaña,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZE:ESC06,PZE:ESC06
+PEG-PZE,Plaza Egaña,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PEG-PZE:ESCN_A1,PEG-PZE:ESCN_A1
+PEG-PZE,Plaza Egaña,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZE:ESC01,PZE:ESC01
+PEG-PZE,Plaza Egaña,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PEG:ASC02,PEG:ASC02
+PEG-PZE,Plaza Egaña,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PEG-PZE:ESCN_14,PEG-PZE:ESCN_14
+PEG-PZE,Plaza Egaña,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PEG-PZE:ESCN_16,PEG-PZE:ESCN_16
+PEG-PZE,Plaza Egaña,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PEG-PZE:ESCN_B1,PEG-PZE:ESCN_B1
+PEG-PZE,Plaza Egaña,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PEG-PZE:ESCN_01,PEG-PZE:ESCN_01
+PEG-PZE,Plaza Egaña,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PEG-PZE:ESCN_02,PEG-PZE:ESCN_02
+PEG-PZE,Plaza Egaña,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PEG-PZE:ESCN_03,PEG-PZE:ESCN_03
+PEG-PZE,Plaza Egaña,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PEG-PZE:ESCN_04,PEG-PZE:ESCN_04
+PEG-PZE,Plaza Egaña,info,PZE:ASC02_3: el nodo PZE:ASC02_INT-3 no termina en _TOP/_BOT/_INT,PZE:ASC02_3
+PEG-PZE,Plaza Egaña,info,PZE:ASC02_3: el nodo PZE:ASC02_INT-4 no termina en _TOP/_BOT/_INT,PZE:ASC02_3
+PEG-PZE,Plaza Egaña,info,PZE:ASC02_1: el nodo PZE:ASC02_INT-2 no termina en _TOP/_BOT/_INT,PZE:ASC02_1
+PEG-PZE,Plaza Egaña,info,PZE:ASC02_2: el nodo PZE:ASC02_INT-3 no termina en _TOP/_BOT/_INT,PZE:ASC02_2
+PEG-PZE,Plaza Egaña,info,PZE:ASC02_2: el nodo PZE:ASC02_INT-2 no termina en _TOP/_BOT/_INT,PZE:ASC02_2
+PEG-PZE,Plaza Egaña,info,PZE:ASC02_4: el nodo PZE:ASC02_INT-4 no termina en _TOP/_BOT/_INT,PZE:ASC02_4
+PI,Hospital El Pino,aviso,Batería BN sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+PIN,Protectora de la Infancia,info,"Niveles sobre la calle según level_index (estación elevada o numeración invertida): PIN:L1, PIN:L2",
+PJ,Pajaritos,aviso,Batería BO sin puerta PMR de entrada (afecta la ruta accesible),
+PJ,Pajaritos,aviso,Batería BPN sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+PJ,Pajaritos,aviso,Batería BPS sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+PM,Plaza de Maipú,aviso,Batería BATERIA sin puerta PMR de entrada (afecta la ruta accesible),
+PPA,Plaza de Puente Alto,aviso,Batería BN sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+PQ,Parque O'Higgins,info,"Niveles sobre la calle según level_index (estación elevada o numeración invertida): PQ:L1, PQ:L2",
+PQ,Parque O'Higgins,aviso,Batería BU sin puerta PMR de salida (afecta la ruta accesible),
+PQU,Plaza Quilicura,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+PR,Lo Prado,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PR:ESC02,PR:ESC02
+PR,Lo Prado,aviso,Batería BATERIA sin puerta PMR de entrada (afecta la ruta accesible),
+PU,Pudahuel,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PU:ESC02,PU:ESC02
+PU,Pudahuel,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PU:ESC04,PU:ESC04
+PU,Pudahuel,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PU:ESC05,PU:ESC05
+PU,Pudahuel,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+PV,Pedro de Valdivia,aviso,Batería BU sin puerta PMR de entrada (afecta la ruta accesible),
+PZ-PZA,Plaza de Armas,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZ-PZA:ESCN_14,PZ-PZA:ESCN_14
+PZ-PZA,Plaza de Armas,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZ-PZA:ESCN_13,PZ-PZA:ESCN_13
+PZ-PZA,Plaza de Armas,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZA:ASC04,PZA:ASC04
+PZ-PZA,Plaza de Armas,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZ-PZA:ESCN_12,PZ-PZA:ESCN_12
+PZ-PZA,Plaza de Armas,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZ-PZA:ESCN_11,PZ-PZA:ESCN_11
+PZ-PZA,Plaza de Armas,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZ:ASC03,PZ:ASC03
+PZ-PZA,Plaza de Armas,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZA:ESC08,PZA:ESC08
+PZ-PZA,Plaza de Armas,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZA:ESC07,PZA:ESC07
+PZ-PZA,Plaza de Armas,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZA:ESC12,PZA:ESC12
+PZ-PZA,Plaza de Armas,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZA:ESC11,PZA:ESC11
+PZ-PZA,Plaza de Armas,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZA:ESC04,PZA:ESC04
+PZ-PZA,Plaza de Armas,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZA:ESC03,PZA:ESC03
+PZ-PZA,Plaza de Armas,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZ:ASC02,PZ:ASC02
+PZ-PZA,Plaza de Armas,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZ:ASC01,PZ:ASC01
+PZ-PZA,Plaza de Armas,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZ-PZA:ESCN_B1,PZ-PZA:ESCN_B1
+PZ-PZA,Plaza de Armas,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZ-PZA:ESCN_C1,PZ-PZA:ESCN_C1
+PZ-PZA,Plaza de Armas,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZ-PZA:ESCN_D1,PZ-PZA:ESCN_D1
+PZ-PZA,Plaza de Armas,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZ-PZA:ESCN_A1,PZ-PZA:ESCN_A1
+PZ-PZA,Plaza de Armas,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZ-PZA:ESCN_A2,PZ-PZA:ESCN_A2
+PZ-PZA,Plaza de Armas,aviso,Extremos TOP/BOT invertidos respecto de los niveles en PZA:ESC13,PZA:ESC13
+PZ-PZA,Plaza de Armas,info,PZA:ASC01D: el nodo PZA:ASC01_INT-3 no termina en _TOP/_BOT/_INT,PZA:ASC01D
+PZ-PZA,Plaza de Armas,info,PZA:ASC01A: el nodo PZA:ASC01_INT-1 no termina en _TOP/_BOT/_INT,PZA:ASC01A
+PZ-PZA,Plaza de Armas,info,PZA:ASC01B: el nodo PZA:ASC01_INT-1 no termina en _TOP/_BOT/_INT,PZA:ASC01B
+PZ-PZA,Plaza de Armas,info,PZA:ASC01B: el nodo PZA:ASC01_INT-2 no termina en _TOP/_BOT/_INT,PZA:ASC01B
+PZ-PZA,Plaza de Armas,info,PZA:ASC01C: el nodo PZA:ASC01_INT-2 no termina en _TOP/_BOT/_INT,PZA:ASC01C
+PZ-PZA,Plaza de Armas,info,PZA:ASC01C: el nodo PZA:ASC01_INT-3 no termina en _TOP/_BOT/_INT,PZA:ASC01C
+PZC,Plaza Chacabuco,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+RA,Rodrigo de Araya,info,"Niveles sobre la calle según level_index (estación elevada o numeración invertida): RA:L1, RA:L2",
+RA,Rodrigo de Araya,aviso,Extremos TOP/BOT invertidos respecto de los niveles en RA:PAS_134A,RA:PAS_134A
+RA,Rodrigo de Araya,aviso,Extremos TOP/BOT invertidos respecto de los niveles en RA:ASC02,RA:ASC02
+RA,Rodrigo de Araya,aviso,Extremos TOP/BOT invertidos respecto de los niveles en RA:ASC03,RA:ASC03
+RA,Rodrigo de Araya,aviso,Extremos TOP/BOT invertidos respecto de los niveles en RA:ESCN01,RA:ESCN01
+RA,Rodrigo de Araya,aviso,Extremos TOP/BOT invertidos respecto de los niveles en RA:ESCN02,RA:ESCN02
+RA,Rodrigo de Araya,aviso,Extremos TOP/BOT invertidos respecto de los niveles en RA:ESCN_V1,RA:ESCN_V1
+RA,Rodrigo de Araya,aviso,Extremos TOP/BOT invertidos respecto de los niveles en RA:ESCN_V2,RA:ESCN_V2
+RA,Rodrigo de Araya,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+RC,Cumming,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+RMA,Rojas Magallanes,info,"Niveles sobre la calle según level_index (estación elevada o numeración invertida): RMA:L1, RMA:L2",
+RP,República,aviso,Batería BU sin puerta PMR de entrada (afecta la ruta accesible),
+SA,Salvador,info,Arco SA: BU sin length ni traversal_time,SA: BU
+SA,Salvador,aviso,Batería BU sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+SA,Salvador,aviso,pathway_id con espacios: 'SA: BU',SA: BU
+SB,Santiago Bueras,aviso,Batería BATERIA sin puerta PMR de entrada (afecta la ruta accesible),
+SJ,San Joaquín,info,"Niveles sobre la calle según level_index (estación elevada o numeración invertida): SJ:L1, SJ:L2, SJ:L3",
+SJ,San Joaquín,aviso,Extremos TOP/BOT invertidos respecto de los niveles en SJ:ESCN01,SJ:ESCN01
+SJ,San Joaquín,aviso,Extremos TOP/BOT invertidos respecto de los niveles en SJ:ESCN02,SJ:ESCN02
+SJ,San Joaquín,aviso,Extremos TOP/BOT invertidos respecto de los niveles en SJ:ESCN03,SJ:ESCN03
+SJ,San Joaquín,aviso,Extremos TOP/BOT invertidos respecto de los niveles en SJ:ESCN04,SJ:ESCN04
+SJ,San Joaquín,aviso,Extremos TOP/BOT invertidos respecto de los niveles en SJ:ESCN05,SJ:ESCN05
+SJ,San Joaquín,aviso,Extremos TOP/BOT invertidos respecto de los niveles en SJ:ESCN07,SJ:ESCN07
+SJ,San Joaquín,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+SJE,San José de la Estrella,info,"Niveles sobre la calle según level_index (estación elevada o numeración invertida): SJE:L1, SJE:L2",
+SJU,Santa Julia,info,Niveles sobre la calle según level_index (estación elevada o numeración invertida): SJU:L1,
+SL,Santa Lucía,aviso,Batería BU sin puerta PMR de entrada (afecta la ruta accesible),
+SP-SO,San Pablo,info,Arco SP-SO:BU-L1 sin length ni traversal_time,SP-SO:BU-L1
+SP-SO,San Pablo,info,Arco SP-SO:BU-L5-PMRE_01 sin length ni traversal_time,SP-SO:BU-L5-PMRE_01
+SP-SO,San Pablo,info,Arco SP-SO:BU-L1-PMRE_01 sin length ni traversal_time,SP-SO:BU-L1-PMRE_01
+SRA,San Ramón,info,Niveles sobre la calle según level_index (estación elevada o numeración invertida): SRA:L1,
+TB-TOB,Tobalaba,info,Puertas PMR codificadas fuera de la batería (p. ej. ASCxx-PMRE); la guía las asocia a la batería.,
+TRI,Trinidad,info,"Niveles sobre la calle según level_index (estación elevada o numeración invertida): TRI:L1, TRI:L2",
+TRI,Trinidad,info,Puertas PMR codificadas fuera de la batería (p. ej. ASCxx-PMRE); la guía las asocia a la batería.,
+UC,Universidad Católica,aviso,Batería BU sin puerta PMR de entrada (afecta la ruta accesible),
+US,Universidad de Santiago,aviso,Batería BU sin puerta PMR de entrada (afecta la ruta accesible),
+VFR,Villa Frei,aviso,Batería BATERIA sin puerta PMR de entrada ni salida (afecta la ruta accesible),
+VIV,Vivaceta,aviso,Batería BO sin puerta PMR de entrada (afecta la ruta accesible),
+VIV,Vivaceta,aviso,Batería BU sin puerta PMR de salida (afecta la ruta accesible),
+VMA-VIM,Vicuña Mackenna,info,Arco VMA-VIM:BU_01 sin length ni traversal_time,VMA-VIM:BU_01
+VMA-VIM,Vicuña Mackenna,info,Arco VMA-VIM:BU-PMRE_01 sin length ni traversal_time,VMA-VIM:BU-PMRE_01
+VVA-VV,Vicente Valdés,info,Arco VVA-VV:BP_01 sin length ni traversal_time,VVA-VV:BP_01
+VVA-VV,Vicente Valdés,info,Arco VVA-VV:BO_01 sin length ni traversal_time,VVA-VV:BO_01
+VVA-VV,Vicente Valdés,aviso,Batería BO sin puerta PMR de entrada (afecta la ruta accesible),
+VVA-VV,Vicente Valdés,aviso,Batería BP sin puerta PMR de entrada (afecta la ruta accesible),

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230b0f14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%279%27 fill=%27none%27 stroke=%27%234fc3f7%27 stroke-width=%274%27/%3E%3C/svg%3E">
+  <title>Metro de Santiago · Pathways 3D</title>
+  <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/": "./vendor/three/addons/",
+      "maplibre-gl": "./vendor/maplibre/maplibre-gl.mjs"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Pathways 3D</h1>
+        <p id="feed-info">Metro de Santiago · GTFS</p>
+      </div>
+    </div>
+    <div class="search">
+      <input id="buscar" type="search" placeholder="Buscar estación…" autocomplete="off" aria-label="Buscar estación">
+      <ul id="buscar-res" class="search-res" hidden></ul>
+    </div>
+    <nav class="crumbs" id="crumbs"></nav>
+  </header>
+
+  <!-- ===================== VISTA RED ===================== -->
+  <main id="vista-red" class="vista">
+    <aside class="panel panel-left">
+      <section class="kpis" id="kpis-red"></section>
+      <section class="block" id="bloque-od">
+        <div class="block-h">
+          <h2>Tiempos de viaje</h2>
+          <button class="btn sm" id="od-limpiar" hidden>Quitar</button>
+        </div>
+        <p class="muted" id="od-ayuda">Elige una estación de origen para ver cuánto se demora en llegar a todas las demás, puerta a puerta (caminata en estaciones + espera + viaje + combinaciones).</p>
+        <select id="od-origen" aria-label="Estación de origen"><option value="">Estación de origen…</option></select>
+        <div class="viaje-ctrl">
+          <select id="od-periodo" aria-label="Período"></select>
+          <label class="check"><input type="checkbox" id="od-acc"> Sin escaleras ♿</label>
+        </div>
+        <div id="od-res"></div>
+      </section>
+      <section class="block">
+        <div class="block-h">
+          <h2>Estaciones</h2>
+          <select id="filtro-linea" aria-label="Filtrar por línea"><option value="">Todas las líneas</option></select>
+        </div>
+        <div class="chips" id="filtro-acc">
+          <button class="chip on" data-v="">Todas</button>
+          <button class="chip" data-v="completa">Accesible</button>
+          <button class="chip" data-v="parcial">Parcial</button>
+          <button class="chip" data-v="problemas">Con observaciones</button>
+        </div>
+        <div class="sort">
+          Ordenar:
+          <select id="orden">
+            <option value="nombre">Nombre</option>
+            <option value="nodos">N° nodos</option>
+            <option value="profundidad">Profundidad</option>
+            <option value="niveles">N° niveles</option>
+            <option value="problemas">Observaciones</option>
+            <option value="criticos">Equipos críticos (accesibilidad)</option>
+          </select>
+        </div>
+        <ul class="lista" id="lista-est"></ul>
+      </section>
+    </aside>
+    <div id="mapa" class="mapa"></div>
+    <div class="map-legend" id="map-legend"></div>
+  </main>
+
+  <!-- ===================== VISTA ESTACIÓN ===================== -->
+  <main id="vista-est" class="vista" hidden>
+    <aside class="panel panel-left">
+      <section class="est-head" id="est-head"></section>
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-tab="capas">Capas</button>
+        <button class="tab" data-tab="ruta">Rutas</button>
+        <button class="tab" data-tab="calidad">Calidad <span id="qa-badge" class="badge"></span></button>
+        <button class="tab" data-tab="viaje">Viaje</button>
+        <button class="tab" data-tab="esquema">Esquema</button>
+      </div>
+      <section class="tabpane" data-pane="capas">
+        <h3>Niveles</h3>
+        <ul class="niveles" id="niveles"></ul>
+        <h3>Elementos</h3>
+        <div class="toggles" id="toggles-modo"></div>
+        <h3>Vista</h3>
+        <label class="slider">Separación vertical <input type="range" id="vexag" min="1" max="8" step="0.5" value="4"><output id="vexag-o">4×</output></label>
+        <label class="check"><input type="checkbox" id="chk-etiquetas" checked> Etiquetas de accesos y andenes</label>
+        <label class="check"><input type="checkbox" id="chk-flujo" checked> Animar sentido de circulación</label>
+        <label class="check"><input type="checkbox" id="chk-mapa" checked> Mapa en superficie</label>
+        <label class="check"><input type="checkbox" id="chk-losas" checked> Losas de nivel</label>
+        <label class="check"><input type="checkbox" id="chk-criticos"> Equipos críticos para la accesibilidad</label>
+        <label class="check"><input type="checkbox" id="chk-edificios" checked> Edificios en 300 m (OpenStreetMap)</label>
+        <label class="check"><input type="checkbox" id="chk-buses" checked> Paraderos de bus (150 m de los accesos)</label>
+        <label class="check" title="Ilustrativo: autos según el sentido de las calles (OpenStreetMap) y micros según el trazado y la frecuencia del GTFS"><input type="checkbox" id="chk-transito" checked> Tránsito simulado (autos y micros)</label>
+        <div class="btnrow">
+          <button class="btn" id="btn-encuadre">Encuadrar</button>
+          <button class="btn" id="btn-planta">Planta</button>
+          <button class="btn" id="btn-corte">Corte</button>
+          <button class="btn" id="btn-png">PNG</button>
+        </div>
+      </section>
+      <section class="tabpane" data-pane="ruta" hidden>
+        <p class="muted">Calcula el recorrido más rápido según <code>traversal_time</code>, respetando el sentido de cada arco (<code>is_bidirectional</code>).</p>
+        <label class="field">Origen <select id="ruta-o"></select></label>
+        <label class="field">Destino <select id="ruta-d"></select></label>
+        <label class="check"><input type="checkbox" id="ruta-acc"> Ruta accesible (sin escaleras fijas ni mecánicas)</label>
+        <div class="btnrow">
+          <button class="btn primary" id="btn-ruta">Calcular</button>
+          <button class="btn" id="btn-ruta-inv">⇅ Invertir</button>
+          <button class="btn" id="btn-ruta-x">Limpiar</button>
+        </div>
+        <div id="ruta-res" class="ruta-res"></div>
+        <h3>Matriz de accesibilidad</h3>
+        <div id="acc-matriz"></div>
+        <h3>Equipos críticos <span class="muted" style="font-weight:400">· sin respaldo</span></h3>
+        <p class="muted">Si uno de estos equipos falla, el andén indicado se queda sin ruta sin escaleras (entrada, salida o ambas). Clic para ubicarlo.</p>
+        <ul class="crit" id="acc-criticos"></ul>
+      </section>
+      <section class="tabpane" data-pane="viaje" hidden>
+        <div class="viaje-ctrl">
+          <select id="v-periodo" aria-label="Período"></select>
+          <label class="check"><input type="checkbox" id="v-acc"> Sin escaleras ♿</label>
+        </div>
+        <h3>Tiempo hasta el tren</h3>
+        <p class="muted">Caminata desde el acceso hasta el andén (pathways) + espera media del tren en el período (horario del GTFS, día laboral).</p>
+        <div id="v-puerta"></div>
+        <h3>Combinaciones <span class="muted" style="font-weight:400">· tiempos simulados</span></h3>
+        <div id="v-transb"></div>
+        <h3>Buses a 150 m de los accesos</h3>
+        <div id="v-buses"></div>
+        <button class="btn" id="v-ver-mapa" style="margin-top:10px">Ver en el mapa los tiempos desde esta estación →</button>
+      </section>
+      <section class="tabpane" data-pane="esquema" hidden>
+        <p class="muted">Esquema oficial publicado por Metro (afiche de estación). En combinaciones hay un esquema por línea. Se muestra junto al modelo 3D para comparar.</p>
+        <div class="chips" id="esq-codigos"></div>
+        <label class="check"><input type="checkbox" id="chk-esq"> Mostrar junto al modelo</label>
+        <p class="muted" id="esq-vacio" hidden>No hay esquema para esta estación. Descárgalo con <code>python herramientas/descargar_esquemas.py ID</code> y luego ejecuta <code>python herramientas/preparar_esquemas.py</code>.</p>
+      </section>
+      <section class="tabpane" data-pane="calidad" hidden>
+        <p class="muted">Observaciones detectadas automáticamente al construir el modelo. Haz clic para ubicar el elemento.</p>
+        <ul class="qa" id="qa-lista"></ul>
+      </section>
+    </aside>
+    <div id="escena" class="escena">
+      <div class="hud-tip" id="tip" hidden></div>
+      <div class="hud-help">Arrastrar: orbitar · Clic der.: desplazar · Rueda: zoom · Clic: inspeccionar · Esc: volver · Calles © OpenStreetMap</div>
+      <div class="legend3d" id="legend3d"></div>
+      <div class="esq-panel" id="esq-panel" hidden>
+        <div class="esq-bar"><span id="esq-titulo">Esquema</span><span class="muted">Rueda: zoom · Arrastrar: mover · Doble clic: ajustar</span><button class="close" id="esq-x" aria-label="Cerrar">×</button></div>
+        <div class="esq-view" id="esq-view"><img id="esq-img" alt="Esquema de estación" draggable="false"></div>
+      </div>
+    </div>
+    <aside class="panel panel-right" id="inspector" hidden>
+      <button class="close" id="insp-x" aria-label="Cerrar">×</button>
+      <div id="insp-body"></div>
+    </aside>
+  </main>
+
+  <div id="loading" class="loading" hidden><div class="spinner"></div><span>Cargando…</span></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

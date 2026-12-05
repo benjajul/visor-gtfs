@@ -1,0 +1,352 @@
+﻿estacion;nombre;linea_esquema;esquema;estado;tema;detalle
+AH;San Alberto Hurtado;L1;AH;ok;General;Niveles, accesos A-B, 3 ascensores (1 calle, 2 andén), 2+4 escaleras y batería con 2 puertas PMR coinciden.
+AL;Alcántara;L1;AL;diferencia;Puerta PMR en un solo sentido;"El esquema muestra una puerta PMR en la batería; el GTFS solo modela la salida (BU-PMRS_01). Falta BU-PMRE_01."
+AL;Alcántara;L1;AL;ok;General;Niveles, accesos A-B, 3 ascensores y escaleras (A, B, 4 a andén) coinciden.
+BA-BQ;Baquedano;L1;BA;ok;General;"Hoja L1: Calle/Boletería -1/Andén -2 coincide con BA-BQ:L0/L-1/L-2; accesos A-C, ascensor de calle en A, 2 ascensores boletería→andén L1 y escaleras por andén coinciden en lo esencial."
+BA-BQ;Baquedano;L1;BA;verificar;Control de acceso;"El GTFS modela dos baterías (BU-L1, BU-L5) y codifica las puertas PMR como ASC03-PMRE/PMRS, fuera de la nomenclatura de la guía. La hoja L1 muestra una batería con 2 puertas PMR; la segunda se revisará con la hoja L5."
+CH-UCH;Universidad de Chile;L1;CH;ok;General;"Calle/Intermedio -1/Boletería -2/Andén -3 coincide; accesos A-E y acceso aislado de ascensor (X) en Paseo Serrano; 2 ascensores a andén L1 y 2 de combinación a L3."
+CH-UCH;Universidad de Chile;L1;CH;verificar;Ascensor de calle;"El esquema dibuja el ascensor de calle también en el nivel Intermedio -1; el GTFS lo modela directo L0→L-2 (ASC03) sin parada intermedia."
+CH-UCH;Universidad de Chile;L1;CH;diferencia;Nomenclatura PMR;Las puertas PMR están codificadas como ASC01-PMRE/ASC02-PMRE en vez de asociarse a la batería (BNO, BNP, BSO, BSP, BS). Funcionalmente existen.
+EC;Ecuador;L1;EC;ok;General;Niveles, accesos A-C, 3 ascensores, escaleras (A-B unida, C, 4 a andén) y 2 puertas PMR coinciden.
+EL;Estación Central;L1;EL;ok;General;Accesos A-C y salida a Estación Alameda EFE (X), ascensor de calle, 4 escaleras a andén y pasarela PMR con ascensores en ambos andenes coinciden. El nivel -1,5 del GTFS corresponde a la pasarela dibujada sobre las vías.
+EL;Estación Central;L1;EL;diferencia;Puerta PMR en un solo sentido;"El esquema muestra una puerta PMR en la batería; el GTFS solo modela la salida (BU_PMRS_01). Falta la entrada PMRE."
+EL;Estación Central;L1;EL;verificar;Escaleras mecánicas;"El GTFS tiene 4 escaleras fijas + 2 mecánicas (ESC01, ESC02) boletería→andén; el esquema dibuja 4 tramos."
+EM;Escuela Militar;L1;EM;criterio;Descansos intermedios;"El esquema muestra 2 ascensores en calle (junto a salida A y en Américo Vespucio/Apoquindo). El GTFS no tiene ascensor calle→boletería; los ascensores ASCX1/ASCX2 conectan nodos del mismo nivel SUBCENTRO."
+EM;Escuela Militar;L1;EM;diferencia;Puerta PMR en un solo sentido;"El esquema muestra una puerta PMR en cada una de las 2 baterías; el GTFS solo modela salidas (BPN-PMRS, BPS-PMRS) y la batería BO no tiene PMR."
+EM;Escuela Militar;L1;EM;ok;General;Niveles, accesos A-D, 2 ascensores a andén y 8 escaleras a andén coinciden. Los 6 accesos del Subcentro (X*) no aparecen en el esquema de Metro.
+GO;El Golf;L1;GO;ok;General;Niveles, accesos A-B, 3 ascensores, escaleras y puerta PMR (modelada como PMRE+PMRS) coinciden.
+HM;Hernando de Magallanes;L1;HM;verificar;Puerta PMR del esquema;"El esquema muestra puertas PMR a ambos lados de la batería; el GTFS solo tiene BU_01 y PDS_01, sin PMRE/PMRS."
+HM;Hernando de Magallanes;L1;HM;ok;General;Acceso A, ascensor de calle, 2 ascensores a andén y una escalera por andén coinciden.
+LA;Unión Latinoamericana;L1;LA;diferencia;Puerta PMR en un solo sentido;"El esquema muestra una puerta PMR; el GTFS solo modela la salida (BU-PMRS_01). Falta BU-PMRE_01."
+LA;Unión Latinoamericana;L1;LA;ok;General;Niveles, accesos A-C, 3 ascensores y escaleras (A-B unida, C, 4 a andén) coinciden.
+LD;Los Dominicos;L1;LD;diferencia;Puerta PMR en un solo sentido;"El esquema muestra una puerta PMR en cada batería (BO y BP); el GTFS solo tiene BO-PMRS_01. Faltan BO-PMRE y las puertas PMR de BP."
+LD;Los Dominicos;L1;LD;ok;General;"Calle/Intermedio -1/Boletería -2/Andén -3 coincide; accesos A-C, ascensor de calle (ASC03) a boletería, 2 ascensores y 6 escaleras a andén."
+LE-LEN;Los Leones;L1;LE;verificar;Accesos;"En el esquema el acceso D es ""Salida Av. Suecia""; en el GTFS LE-LEN:D se llama ""General Adolfo Holley (D)"", igual que E."
+LE-LEN;Los Leones;L1;LE;verificar;Puerta PMR del esquema;"La batería de la boletería L1 tiene puerta PMR en el esquema; el GTFS modela BU-L1_01 sin PMRE/PMRS."
+LE-LEN;Los Leones;L1;LE;diferencia;Nomenclatura de niveles;"El nivel de boletería L1 tiene level_id ""LE:-1"" (falta la ""L""; la guía usa <EST>:L-1)."
+LE-LEN;Los Leones;L1;LE;ok;General;"Accesos A-E, 2 ascensores de calle (D y C) y ascensores de combinación en andén L1 coinciden. El esquema no dibuja ascensor boletería L1→andén L1: el acceso accesible pasa por L6, consistente con la accesibilidad ""parcial""."
+LM;La Moneda;L1;LM;diferencia;Puerta PMR en un solo sentido;"Ambas baterías (oriente y poniente) muestran puerta PMR; el GTFS solo tiene BO-PMRS_01. Faltan BO-PMRE y las de BP."
+LM;La Moneda;L1;LM;ok;General;Accesos A-E, ascensor de calle (D), 2 ascensores y 8 escaleras a andén coinciden.
+LR;Las Rejas;L1;LR;ok;General;Accesos A-D, 2 ascensores de calle (B y D), 2 a andén, escaleras y puerta PMR coinciden.
+MM;Manuel Montt;L1;MM;verificar;Accesos;"El esquema muestra escalera ""Hacia salida C"" desde la boletería; en el GTFS el acceso C se une a ZNP_05 solo con un pasillo (PAS_C1), sin escalera ESCN_C1."
+MM;Manuel Montt;L1;MM;ok;General;Accesos A-D, ascensor de calle (D), 2 ascensores y 4 escaleras a andén y puerta PMR coinciden.
+MQ;Manquehue;L1;MQ;verificar;Puerta PMR del esquema;"El esquema muestra puertas PMR en las baterías; el GTFS no modela ninguna PMRE/PMRS (BN, BO, BP, BS)."
+MQ;Manquehue;L1;MQ;ok;General;Accesos A-F, 2 ascensores de calle (vereda norte y sur de Apoquindo), 2 ascensores y 6 escaleras a andén coinciden.
+NP;Neptuno;L1;NP;criterio;Descansos intermedios;"Las escaleras de acceso ESCN_A1/ESCN_B1 tienen ambos extremos en NP:L-1; el extremo superior debería estar en NP:L0 (calle), donde están los accesos."
+NP;Neptuno;L1;NP;diferencia;Puerta PMR en un solo sentido;"El esquema muestra 2 puertas PMR en la batería; el GTFS solo modela la salida (BU-PMRS_01)."
+NP;Neptuno;L1;NP;ok;General;Accesos A-B (edificio sobre Av. Dorsal, sin ascensor de calle), 2 ascensores y 4 escaleras a andén coinciden.
+PJ;Pajaritos;L1;PJ;verificar;Niveles;"El esquema muestra Calle 1 / Boletería -1 / Andén -2; el GTFS usa PJ:L0_ST (0), PJ:L0_MZ ""Nivel 0 – Boletería"" (0) y PJ:L-1 Andenes (-1)."
+PJ;Pajaritos;L1;PJ;diferencia;Puerta PMR en un solo sentido;"La batería principal muestra puerta PMR; el GTFS solo modela BO-PMRS_01 (falta la entrada)."
+PJ;Pajaritos;L1;PJ;ok;General;Accesos A-C e Intermodal Pajaritos (X, Y), 2 ascensores y 4 escaleras a andén coinciden.
+PV;Pedro de Valdivia;L1;PV;diferencia;Puerta PMR en un solo sentido;"El esquema muestra 2 puertas PMR en la batería; el GTFS solo modela la salida (BU-PMRS_01)."
+PV;Pedro de Valdivia;L1;PV;ok;General;Accesos A-D, ascensor de acceso en Providencia/Marchant Pereira, 2 ascensores y 4 escaleras a andén coinciden.
+RP;República;L1;RP;diferencia;Puerta PMR en un solo sentido;"El esquema muestra una puerta PMR; el GTFS solo modela la salida (BU-PMRS_01)."
+RP;República;L1;RP;ok;General;Accesos A-C (B y C comparten escalera en el esquema), ascensor de calle, 2 ascensores y 4 escaleras a andén coinciden.
+SA;Salvador;L1;SA;criterio;Descansos intermedios;El esquema muestra 2 ascensores en calle (junto a B y junto a E). El GTFS tiene ASC03 L0→L-1 y ASC04 con ambos extremos en SA:L-1.
+SA;Salvador;L1;SA;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR; el GTFS no la modela. La única salida desde zona pagada pasa por escaleras (PDS_01/02), por eso la estación sale con accesibilidad parcial."
+SA;Salvador;L1;SA;diferencia;Nomenclatura;"El arco de torniquetes tiene pathway_id ""SA: BU"" (con espacio y sin número). El nivel -1 se llama ""Servicios"" en el GTFS y ""Boletería"" en el esquema."
+SA;Salvador;L1;SA;ok;General;Accesos A-E, 2 ascensores y 4 escaleras a andén coinciden.
+SL;Santa Lucía;L1;SL;diferencia;Puerta PMR en un solo sentido;"El esquema muestra una puerta PMR; el GTFS solo modela la salida (BU-PMRS_01)."
+SL;Santa Lucía;L1;SL;ok;General;Accesos A-B, ascensor de calle (A), 2 ascensores y 4 escaleras a andén coinciden.
+SP-SO;San Pablo;L1;SP;ok;General;Hoja L1: accesos C-D, 2 ascensores boletería→andén L1, ascensores de combinación a L5, escaleras y 2 puertas PMR (BU-L1-PMRE/S) coinciden. El ascensor de calle se revisará con la hoja L5.
+SP-SO;San Pablo;L1;SP;diferencia;Nomenclatura;"El torniquete ""BU-L1"" no lleva número (la guía usa BU_01)."
+TB-TOB;Tobalaba;L1;TB;ok;General;Accesos A-D (E-F pertenecen a MUT), 2 ascensores de calle (B y C), escaleras y alas de combinación con ascensores coinciden. El andén L1 no tiene ascensor propio: la ruta accesible pasa por el ala de combinación L4, tanto en el esquema como en el GTFS.
+TB-TOB;Tobalaba;L1;TB;diferencia;Nomenclatura PMR;Las puertas PMR están codificadas como ASC03_PMRE/ASC06_PMRE en vez de asociarse a las baterías (BN, BO, BP, BS). Funcionalmente existen.
+UC;Universidad Católica;L1;UC;diferencia;Puerta PMR en un solo sentido;"El esquema muestra una puerta PMR; el GTFS solo modela la salida (BU-PMRS_01)."
+UC;Universidad Católica;L1;UC;ok;General;Accesos A-B, ascensor de calle (B), 2 ascensores y 4 escaleras a andén coinciden.
+US;Universidad de Santiago;L1;US;diferencia;Puerta PMR en un solo sentido;"El esquema muestra una puerta PMR; el GTFS solo modela la salida (BU-PMRS_01)."
+US;Universidad de Santiago;L1;US;ok;General;Accesos A-C y salida Terminal Alameda (X), ascensor de calle (C), 2 ascensores y 4 escaleras a andén coinciden.
+LH-HE;Los Héroes;L1;LH;ok;General;"Hoja L1: Calle/Boletería -1/Andén -2 coincide con LH:L0/L-1/L-2; accesos A, B, D, E, ascensor de calle en D, batería con puerta PMR, 4 ascensores de combinación."
+LH-HE;Los Héroes;L2;HE;verificar;Niveles;"Hoja L2: Boletería -1 y Andén -2; el GTFS usa HE:L0 ""Mesanina L2"" (0) y HE:L-1 ""Andenes L2"" (-1)."
+LH-HE;Los Héroes;L2;HE;verificar;Profundidad de andenes;"Ambas hojas indican ""Andén -2""; el GTFS ubica el andén L2 sobre el andén L1. Confirmar con planos."
+LH-HE;Los Héroes;L2;HE;verificar;Control de acceso;"El hall de salida C (L2) muestra puerta PMR en su muro; el GTFS no modela control de acceso propio allí."
+AG;Camino Agrícola;L5;AG;ok;Niveles;"Esquema: Calle 1 / Boletería 2 / Andén 3 con pilar de viaducto. Estación elevada; level_index positivo correcto."
+AG;Camino Agrícola;L5;AG;diferencia;TOP/BOT;En los 7 elementos verticales el nodo _TOP está en el nivel inferior (mismo patrón en CV, MA, PE, RA, SJ).
+AG;Camino Agrícola;L5;AG;diferencia;Puerta PMR en un solo sentido;"El esquema muestra puerta PMR en la batería; el GTFS solo tiene BATERIA_01 y PDS. Causa la accesibilidad ""parcial""."
+AG;Camino Agrícola;L5;AG;diferencia;Nomenclatura;Ascensores codificados como PATHWAY_00/PATHWAY_01 en vez de ASCxx.
+PZ-PZA;Plaza de Armas;L3;PZA;ok;Niveles;"Los 8 niveles del esquema coinciden con el GTFS (solo cambian nombres: ""Mesanina L3""↔""Conexión L3"", ""Boletería L5""↔""Intermedio L5"")."
+PZ-PZA;Plaza de Armas;L3;PZA;diferencia;TOP/BOT;20 elementos con _TOP en el nivel inferior (ESCN_A1, A2, B1, C1, D1, ESCN_11–14, ESC03/04/07/08/11/12/13, PZ:ASC01–03, PZA:ASC04).
+AN-NA;Santa Ana;L2;AN;verificar;Niveles;"Hoja L2: Boletería -1 y Andén -2; el GTFS usa AN:L0 ""Boleteria Linea 2"" (0) y AN:L-1 ""Anden Linea 2"" (-1). Por eso ESCN_A1 y ESCN_C1 quedan con ambos extremos en índice 0."
+AN-NA;Santa Ana;L2;AN;ok;General;Accesos A-D, ascensor de calle en B (Catedral/SENADIS), baterías con puertas PMR, ascensores de andén y escaleras de combinación a L5 coinciden.
+AV;Vespucio Norte;L2;AV;ok;General;"Calle/Intermedio -1/Boletería -2/Andén -3 coincide (""Descanso"" en el GTFS); accesos A-B, 2 ascensores de calle, 2 a andén, 8 escaleras a andén y puertas PMR coinciden."
+AV;Vespucio Norte;L2;AV;diferencia;Nomenclatura;"Puerta PMR codificada ""BP-PRME_01"" (debería ser BP-PMRE_01)."
+AV;Vespucio Norte;L2;AV;verificar;Accesos;"El esquema rotula una ""Salida Intermodal Vespucio Norte"" junto al acceso A; el GTFS no la tiene como acceso propio."
+CA-PCA;Puente Cal y Canto;L2;CA;ok;General;Hoja L2: accesos A-F, ascensor de calle en D (Paseo Puente), boletería, ascensores de andén y combinación a L3 coinciden. Las puertas PMR están en BNO y BO, igual que en el esquema.
+CB;Cerro Blanco;L2;CB;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR en ambas baterías; el GTFS modela BN y BS sin PMRE/PMRS."
+CB;Cerro Blanco;L2;CB;ok;General;Accesos A-B y acceso al ascensor en Av. Recoleta (X), ascensor de calle, 2 ascensores y 4 escaleras a andén coinciden.
+CE;Cementerios;L2;CE;criterio;Descansos intermedios;"La escalera de acceso ESCN_A1 tiene ambos extremos en CE:L0; el extremo inferior debería estar en la boletería (L-1)."
+CE;Cementerios;L2;CE;ok;General;"Acceso A, ascensor de calle, 2 ascensores y 2 escaleras a andén y puerta PMR coinciden. El nivel -1 se llama ""Mesanina"" en el GTFS y ""Boletería"" en el esquema."
+CM;Copa Lo Martinez;L2;CM;ok;General;Esquema de formato nuevo (distingue escalera fija y mecánica): acceso A con mecánicas y escalera fija, ascensor calle→servicios, 2 ascensores y 4 escaleras a andén, puertas bidireccionales con PMR. Todo coincide.
+CN;Ciudad del Niño;L2;CN;diferencia;Nomenclatura;"level_id ""CN_L-2"" usa guion bajo en vez de dos puntos (CN:L-2); puerta PMR de salida codificada ""BU-PRMS_01"" (debería ser PMRS)."
+CN;Ciudad del Niño;L2;CN;ok;General;Accesos A-B, ascensor de calle (B), 2 ascensores y 4 escaleras a andén, y puerta PMR en la batería coinciden.
+DE;Departamental;L2;DE;diferencia;Nomenclatura;"Andenes codificados DP_L2_V1/V2 mientras la estación es DE; puertas PMR ""BU_PRME_01/BU_PRMS_01"" (deberían ser BU-PMRE_01/BU-PMRS_01)."
+DE;Departamental;L2;DE;ok;General;Accesos A-B, ascensor de calle (B), 2 ascensores y 4 escaleras a andén y puerta PMR coinciden.
+DO;Dorsal;L2;DO;ok;General;Acceso A, ascensor de calle, 2 ascensores y 2 escaleras a andén y puerta PMR coinciden.
+EB;El Bosque;L2;EB;ok;General;Esquema de formato nuevo: acceso A con mecánicas y escalera fija, ascensor calle→servicios, 2 ascensores y 4 escaleras a andén, puertas bidireccionales con PMR. Todo coincide.
+EI;Einstein;L2;EI;diferencia;Nomenclatura;"level_id ""EI_L-2"" usa guion bajo en vez de dos puntos (EI:L-2)."
+EI;Einstein;L2;EI;ok;General;Acceso A, ascensor de calle, 2 ascensores y 2 escaleras a andén y puerta PMR coinciden.
+EP;El Parrón;L2;EP;criterio;Descansos intermedios;"Los accesos A y B se modelan en dos tramos (ESCN_A1/B1 y ESC02/03 con ambos extremos en EP:L0, luego ESCN_A2/B2 a L-1). El esquema muestra un solo tramo; si hay descanso intermedio, debería ser un nivel propio."
+EP;El Parrón;L2;EP;ok;General;Accesos A-B, ascensor de calle (B), 2 ascensores y 2 escaleras a andén y puerta PMR coinciden.
+FRA-FR;Franklin;L2;FR;ok;General;Hoja L2: accesos A-B y salida Intermodal Franklin (X), 2 ascensores de calle, boletería con ascensores y combinación a L6 coinciden.
+FRA-FR;Franklin;L2;FR;diferencia;Nomenclatura de niveles;"El nivel de calle usa el prefijo ""FR-FRA:L0"" mientras la estación es FRA-FR."
+LC-LCI;La Cisterna;L2;LC;diferencia;Nomenclatura;Prefijos cruzados: en Metro LC = La Cisterna L2 y LCI = L4A. El GTFS usa LCI:L-1/L-2/L-3 para los niveles de L2 y LC:L-1/L-2 para L4A, mientras los andenes se llaman LC_L2 y LCI_L4A (sí coinciden con Metro).
+LC-LCI;La Cisterna;L2;LC;verificar;Accesos;"El esquema rotula un ""Acceso Intermodal La Cisterna / Centro Comercial"" en los niveles -1 y -2; el GTFS no lo tiene como acceso propio."
+LC-LCI;La Cisterna;L2;LC;ok;General;Hoja L2: accesos A-G, ascensores de calle y plataformas, Intermedio -1/Boletería -2/Andén -3 y combinación a L4A coinciden.
+LL;El Llano;L2;LL;ok;General;Accesos A-C, ascensor de calle (B), 2 ascensores y 4 escaleras a andén y puerta PMR coinciden.
+LO;Lo Ovalle;L2;LO;ok;General;"Accesos A-B, ascensor de calle, 4 escaleras a andén y puertas PMR (2 pares en BS; BN sin PMR, igual que el esquema) coinciden."
+LO;Lo Ovalle;L2;LO;verificar;Accesos;"El esquema rotula ""Salida Intermodal Lo Ovalle / Persa"" y ""Salida Taxis colectivos / Galería comercial"" como salidas propias; el GTFS solo tiene A y B."
+LV;Lo Vial;L2;LV;diferencia;Nomenclatura;"Puertas PMR codificadas ""BU_PRME_01/BU_PRMS_01"" (deberían ser BU-PMRE_01/BU-PMRS_01)."
+LV;Lo Vial;L2;LV;ok;General;Accesos A-B, ascensor de calle (A), 2 ascensores y 4 escaleras a andén y puerta PMR coinciden.
+OB;Observatorio;L2;OB;ok;General;Esquema de formato nuevo: acceso A con mecánicas y escalera fija, ascensor calle→servicios, 2 ascensores y 4 escaleras fijas a andén, puertas bidireccionales con PMR. Todo coincide.
+PI;Hospital El Pino;L2;PI;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR en los dos grupos de puertas bidireccionales; el GTFS solo modela PMR en BS (BN sin PMRE/PMRS)."
+PI;Hospital El Pino;L2;PI;ok;General;"Servicios -1/Intermedio -2/Andén -3 coincide; accesos A-B, ascensor calle→servicios, servicios→intermedio, 2 a andén y 4 escaleras fijas a andén."
+PQ;Parque O'Higgins;L2;PQ;diferencia;Puerta PMR en un solo sentido;"El esquema muestra 2 puertas PMR; el GTFS solo modela la entrada (BU-PMRE_01). Sin PMRS, la salida desde zona pagada pasa por escaleras: por eso sale ""accesibilidad parcial""."
+PQ;Parque O'Higgins;L2;PQ;verificar;Niveles;El GTFS usa índices positivos (Boletería 1, Andén 2), así que el visor la muestra elevada. El esquema numera Calle 1 / Boletería 2 / Andén 3 sin dibujar viaducto, y la estación está en la trinchera de la Autopista Central (bajo la calle). Probablemente los índices deberían ser -1 y -2.
+PQ;Parque O'Higgins;L2;PQ;ok;General;Accesos A-B, ascensor de calle, 2 ascensores y escaleras a andén coinciden.
+PT;Patronato;L2;PT;diferencia;Nomenclatura;"Puertas PMR codificadas ""BU-PRME_01/BU-PRMS_01"" (deberían ser PMRE/PMRS)."
+PT;Patronato;L2;PT;verificar;Accesos;"El esquema muestra una escalera ""Hacia salida Mall"" desde la boletería; el GTFS solo tiene A y B."
+PT;Patronato;L2;PT;ok;General;Accesos A-B, ascensor de calle (A), 2 ascensores y 2 escaleras a andén y puerta PMR coinciden.
+RO;Rondizzoni;L2;RO;ok;General;"Esquema: Boletería 1 (a nivel de calle) / Andén -1, igual que el GTFS (RO:L0 ""Mesanina Nivel Calle"", RO:L-1). Acceso A, 2 ascensores a andén, escaleras y puerta PMR coinciden."
+SM;San Miguel;L2;SM;ok;General;Accesos A-D, ascensor de calle, 2 ascensores y 4 escaleras a andén y puerta PMR coinciden.
+TO;Toesca;L2;TO;diferencia;Nomenclatura;"Puertas PMR codificadas con ""PRME/PRMS"" (BN-PRMS_01/02, BS-PRME_01/02, BS-PRMS_01/02); deberían ser PMRE/PMRS."
+TO;Toesca;L2;TO;ok;General;Esquema: dos boleterías a nivel de calle (1) y Andén -1, igual que el GTFS. Accesos A-B, 2 baterías con 2 puertas PMR cada una, 2 ascensores y 4 escaleras a andén coinciden.
+ZA;Zapadores;L2;ZA;ok;General;Accesos A-B (escalera común), ascensor de calle (A), 2 ascensores y 2 escaleras a andén y puerta PMR coinciden.
+CA-PCA;Puente Cal y Canto;L3;PCA;ok;General;"Hoja L3: Servicios -1/Andén L2 -2/Conexión -3/Intermedio L3 -4/Andén L3 -5 coincide con el GTFS (con otros nombres: ""Combinación línea 3"" y ""Cambio de andén L3""). Accesos A-F, ascensores de conexión y del andén L3 coinciden."
+CAR;Cardenal Caro;L3;CAR;verificar;Puerta PMR del esquema;"El esquema muestra puerta de entrada y salida PMR en la batería; el GTFS modela BATERIA_01/02 sin PMRE/PMRS."
+CAR;Cardenal Caro;L3;CAR;diferencia;Nomenclatura;Los ascensores servicios→intermedio→andén están codificados PATHWAY_02/03/05 en vez de ASCxx.
+CAR;Cardenal Caro;L3;CAR;ok;General;"Servicios -1/Intermedio -2/Andén -3 coincide; acceso A, ascensor de calle y 4 escaleras a andén coinciden."
+CCH;Conchalí;L3;CCH;diferencia;Nomenclatura;La puerta PMR está codificada como BATERIA_PMRS_01 y PDS_PMRE_01 (la entrada usa el prefijo de puerta de salida). Ascensores codificados PATHWAY_00/01.
+CCH;Conchalí;L3;CCH;ok;General;"Servicios -1/Intermedio -2/Andén -3 coincide; acceso A, ascensor de calle, ascensores a intermedio y andén y escaleras coinciden."
+CH-UCH;Universidad de Chile;L3;UCH;ok;General;"Hoja L3: Calle/Intermedio -1/Servicios -2/Andén L1 -3/Intermedio L3-L1 -4/Andén L3 -5 coincide con los 6 niveles del GTFS; accesos A-E y ascensores de combinación coinciden."
+CH-UCH;Universidad de Chile;L3;UCH;verificar;Accesos;"El esquema rotula una ""Salida Galería Comercial"" desde el Intermedio -1; el GTFS no la tiene como acceso."
+ESP;Chile España;L3;ESP;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR en la batería; el GTFS modela BATERIA_01/02 sin PMRE/PMRS."
+ESP;Chile España;L3;ESP;diferencia;Nomenclatura;Ascensores codificados PATHWAY_00/PATHWAY_01 en vez de ASCxx.
+ESP;Chile España;L3;ESP;ok;General;"Calle/Intermedio -1/Servicios -2/Intermedio -3/Andén -4 coincide; acceso A, ascensor de calle, ascensores a intermedio y andén y escaleras coinciden."
+FCV;Fernando Castillo Velasco;L3;FCV;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR en la batería; el GTFS solo modela TOR_01 y PDS_01, sin PMRE/PMRS."
+FCV;Fernando Castillo Velasco;L3;FCV;ok;General;"Servicios -1/Intermedio -2/Andén -3 coincide (""Mesanina"" en el GTFS); acceso A, ascensor de calle, ascensores y 4 escaleras a andén coinciden."
+FER;Ferrocarril;L3;FER;verificar;Escaleras;"El esquema (formato nuevo) muestra 3 escaleras fijas servicios→andén (2 hacia Plaza Quilicura y 1 hacia Fdo. Castillo Velasco); el GTFS tiene 2 (ESCN02_V1, ESCN03_V2)."
+FER;Ferrocarril;L3;FER;verificar;Puerta PMR del esquema;"El esquema muestra puertas bidireccionales con puerta PMR; el GTFS modela BATERIA_01/02 sin PMRE/PMRS."
+FER;Ferrocarril;L3;FER;ok;General;"Calle/Servicios -1/Andén -2 coincide; acceso A con mecánica y escalera fija, ascensor calle→servicios y 2 ascensores a andén coinciden."
+HOS;Hospitales;L3;HOS;diferencia;Nomenclatura;Las 8 escaleras mecánicas calle→intermedio→servicios están codificadas PATHWAY_00…07 en vez de ESCxx.
+HOS;Hospitales;L3;HOS;ok;General;"Calle/Intermedio -1/Servicios -2/Intermedio -3/Andén -4 coincide; acceso A, ascensor de calle, ascensores a intermedio y andén, 2 escaleras fijas a andén y puerta PMR coinciden."
+IRA-IR;Irarrázaval;L3;IRA;ok;General;"Hoja L3: Calle/Intermedio -1/Andén L5 y Servicios L3 -2/Intermedio L3-L5 -3/Intermedio L3 -4/Andén L3 -5 coincide; accesos A-D y ascensores aislados (E) coinciden."
+IRA-IR;Irarrázaval;L3;IRA;diferencia;Nomenclatura;"IDs fuera de formato: ascensores ""ASC_03og"", ""ASC05og"", ""ASC02_T1/T2""; escaleras codificadas PATHWAY_00/01; puertas PMR ""PMRE_01…03"" sin batería; dos arcos con el mismo pathway_id ""BU""."
+LCR;Lo Cruzat;L3;LCR;verificar;Puerta PMR del esquema;"El esquema (formato nuevo) muestra puerta PMR en las puertas bidireccionales; el GTFS modela BATERIA_01/02 sin PMRE/PMRS."
+LCR;Lo Cruzat;L3;LCR;ok;General;"Calle/Servicios -1/Andén -2 coincide; acceso A con mecánica y escalera fija, ascensor calle→servicios, 2 ascensores y 2 escaleras fijas a andén."
+LIB;Los Libertadores;L3;LIB;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR en las dos baterías; el GTFS modela BATERIA_01/02 sin PMRE/PMRS."
+LIB;Los Libertadores;L3;LIB;diferencia;Nomenclatura;Ascensores servicios→intermedio→andén codificados PATHWAY_00…03.
+LIB;Los Libertadores;L3;LIB;ok;General;"Servicios -1/Intermedio -2/Andén -3 coincide; acceso A y salidas a Intermodal Los Libertadores (B), 2 ascensores de calle y escaleras coinciden."
+MAT;Matta;L3;MAT;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR en la batería; el GTFS modela BATERIA_01/02 sin PMRE/PMRS."
+MAT;Matta;L3;MAT;diferencia;Nomenclatura;Ascensores servicios→intermedio→andén codificados PATHWAY_00…02.
+MAT;Matta;L3;MAT;ok;General;"Servicios -1/Intermedio -2/Andén -3 coincide; acceso A, ascensor de calle, 3 ascensores y escaleras a andén coinciden."
+MEY;Monseñor Eyzaguirre;L3;MEY;diferencia;Modo de arco;"Las 3 escaleras de acceso calle→intermedio→servicios (ESC01_A1, ESC02_A1, ESCN01_A1, con nodos TOP/MID/BOT) están modeladas como pasillos (pathway_mode 1: PAS_103…111), no como escaleras (2) ni mecánicas (4). Una ruta ""sin escaleras"" las usa como si fueran planas."
+MEY;Monseñor Eyzaguirre;L3;MEY;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR en la batería; el GTFS modela BATERIA_01/02 sin PMRE/PMRS."
+MEY;Monseñor Eyzaguirre;L3;MEY;ok;General;"Calle/Intermedio -1/Servicios -2/Intermedio -3/Andén -4 coincide; acceso A, ascensor calle→servicios, ascensores a intermedio y andén coinciden."
+NUN-NUO;Ñuñoa;L3;NUN;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR en la batería; el GTFS modela BATERIA_01 sin PMRE/PMRS."
+NUN-NUO;Ñuñoa;L3;NUN;diferencia;Nomenclatura de niveles;Todos los niveles usan el prefijo NUN aunque incluyen el andén L6 (código NUO).
+NUN-NUO;Ñuñoa;L3;NUN;ok;General;"Servicios -1/Intermedio -2/Andén L6 -3/Intermedio -4/Andén L3 -5 coincide; acceso A, ascensores y escaleras de combinación coinciden."
+PAL;Parque Almagro;L3;PAL;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR en la batería; el GTFS modela BATERIA_01/02 sin PMRE/PMRS."
+PAL;Parque Almagro;L3;PAL;ok;General;"Servicios -1/Intermedio -2/Andén -3 coincide; acceso A, ascensor de calle, ascensores y escaleras coinciden."
+PEG-PZE;Plaza Egaña;L3;PZE;verificar;Accesos;"El esquema muestra accesos A, B y C (Av. Irarrázaval) y una salida al mall; el GTFS solo modela A y B."
+PEG-PZE;Plaza Egaña;L3;PZE;diferencia;TOP/BOT;18 escaleras/ascensores con TOP y BOT invertidos respecto del level_index.
+PEG-PZE;Plaza Egaña;L3;PZE;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR en la batería de servicios; el GTFS solo modela TOR_01-03 y PDS, sin PMRE/PMRS."
+PEG-PZE;Plaza Egaña;L3;PZE;ok;General;Servicios -1/Intermedio -2/Andén L4 -3/Intermedio -4/Andén L3 -5 coincide en lo grueso.
+PQU;Plaza Quilicura;L3;PQU;verificar;Puerta PMR del esquema;"El esquema (formato nuevo) muestra puerta PMR en las puertas bidireccionales; el GTFS modela BATERIA_01 sin PMRE/PMRS."
+PQU;Plaza Quilicura;L3;PQU;ok;General;Accesos A y B con mecánicas y escaleras fijas, 2 ascensores de calle y 2 ascensores a andén coinciden.
+PZC;Plaza Chacabuco;L3;PZC;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR en la batería; el GTFS modela BATERIA_01/02 sin PMRE/PMRS."
+PZC;Plaza Chacabuco;L3;PZC;diferencia;Nomenclatura;Ascensores codificados PATHWAY_xx y una escalera como PATHWAY_03.
+PZC;Plaza Chacabuco;L3;PZC;ok;General;"Calle/Intermedio -1/Servicios -2/Intermedio -3/Andén -4 coincide; acceso A (Santa Laura), ascensor de calle, ascensores y escaleras a andén coinciden."
+VFR;Villa Frei;L3;VFR;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR en la batería; el GTFS modela BATERIA_01/02 sin PMRE/PMRS."
+VFR;Villa Frei;L3;VFR;diferencia;Nomenclatura;Ascensores codificados PATHWAY_xx.
+VFR;Villa Frei;L3;VFR;ok;General;"Calle/Servicios -1/Intermedio -2/Andén -3 coincide; acceso A (Av. Irarrázaval), ascensor de calle, 3 ascensores y escaleras a andén coinciden."
+VIV;Vivaceta;L3;VIV;ok;General;Puertas PMR (BU-PMRE / BO-PMRS), ascensores y escaleras coinciden con el esquema.
+VIV;Vivaceta;L3;VIV;diferencia;Nomenclatura;"Niveles nombrados solo ""Nivel 0/-1/-2/-3"" (sin Servicios/Intermedio/Andén); ascensores con IDs ASC02_01_INT/DOWN fuera de la convención _TOP/_BOT."
+TB-TOB;Tobalaba;L4;TOB;verificar;Accesos;"El GTFS modela los accesos E (Encomenderos) y F (Av. Apoquindo) y un nivel ""Accesos MUT"" -3 con 12 mecánicas y una plataforma; la hoja L4 solo muestra A-D. Probablemente el esquema es anterior al Mercado Urbano Tobalaba."
+TB-TOB;Tobalaba;L4;TOB;criterio;Descansos intermedios;ESCN_09, ESCN_D2 (mesanina) y las 10 mecánicas ESC14-23 (nivel MUT) tienen ambos extremos en el mismo nivel.
+TB-TOB;Tobalaba;L4;TOB;ok;General;"Hoja L4: Calle/Boletería -1/Intermedio -2/Andén L4 -3 coincide; accesos A-D, ascensores de calle (ASC03, ASC06), 4 ascensores y escaleras a andén L4 y puertas PMR por ascensor coinciden."
+COL;Cristóbal Colón;L4;COL;verificar;Mecánicas de andén;"El esquema muestra mecánica + fija en cada andén; en el GTFS solo llegan al andén ESCN_01/02 y los ascensores, y las mecánicas quedan con ambos extremos en la mesanina, conectadas a la zona no pagada."
+BIL;Francisco Bilbao;L4;BIL;verificar;Mecánicas de andén;"El esquema muestra mecánica + fija en cada andén; en el GTFS solo llegan al andén ESCN_01/02 y los ascensores, y las mecánicas quedan con ambos extremos en la mesanina, conectadas a la zona no pagada."
+PDG;Príncipe de Gales;L4;PDG;verificar;Mecánicas de andén;"El esquema muestra mecánica + fija en cada andén; en el GTFS solo llegan al andén ESCN_01/02 y los ascensores, y las mecánicas quedan con ambos extremos en la mesanina, conectadas a la zona no pagada."
+SBO;Simón Bolívar;L4;SBO;verificar;Mecánicas de andén;"El esquema muestra mecánica + fija en cada andén; en el GTFS solo llegan al andén ESCN_01/02 y los ascensores, y las mecánicas quedan con ambos extremos en la mesanina, conectadas a la zona no pagada."
+LME;Las Mercedes;L4;LME;verificar;Mecánicas de andén;"El esquema muestra mecánica + fija en cada andén; en el GTFS solo llegan al andén ESCN_01/02 y los ascensores, y las mecánicas quedan con ambos extremos en la mesanina, conectadas a la zona no pagada."
+LOR;Los Orientales;L4;LOR;verificar;Mecánicas de andén;"El esquema muestra mecánica + fija en cada andén; en el GTFS solo llegan al andén ESCN_01/02 y los ascensores, y las mecánicas quedan con ambos extremos en la mesanina, conectadas a la zona no pagada."
+COL;Cristóbal Colón;L4;COL;diferencia;Nomenclatura;"Escalera a andén codificada ""ESC_N01"" (debería ser ESCN_01); puertas PMR con separador mixto (BU-PMRE_01 / BU_PMRS_01)."
+COL;Cristóbal Colón;L4;COL;ok;General;"Calle/Boletería -1/Andén -2 coincide; accesos A y B, ascensor de calle en B y 2 ascensores a andén coinciden."
+BIL;Francisco Bilbao;L4;BIL;diferencia;Nomenclatura;"""ESC_N01"" en vez de ESCN_01; PMR con separador mixto (BU-PMRE_01 / BU_PMRS_01)."
+BIL;Francisco Bilbao;L4;BIL;ok;General;Calle/Mesanina -1/Andén -2, accesos A y B, ascensor de calle y 2 ascensores a andén coinciden.
+PDG;Príncipe de Gales;L4;PDG;ok;General;"Calle/Boletería -1/Andén -2 coincide; accesos A, B y C, ascensor de calle en B, 2 ascensores a andén y puertas PMR coinciden."
+SBO;Simón Bolívar;L4;SBO;diferencia;Nomenclatura;PMR con separador mixto (BU-PMRE_01 / BU_PMRS_01).
+SBO;Simón Bolívar;L4;SBO;ok;General;Calle/Boletería -1/Andén -2, accesos A y B, ascensor de calle y 2 ascensores a andén coinciden.
+LME;Las Mercedes;L4;LME;verificar;Accesos;"El esquema muestra una ""Salida Centro Comercial"" (junto a B) que el GTFS no modela."
+LME;Las Mercedes;L4;LME;ok;General;Calle/Boletería -1/Andén -2, accesos A y B, ascensor de calle y 2 ascensores a andén coinciden.
+LOR;Los Orientales;L4;LOR;diferencia;Nomenclatura;"""ESC_N01"" en vez de ESCN_01; PMR con separador mixto."
+LOR;Los Orientales;L4;LOR;ok;General;Calle/Mesanina -1/Andén -2, accesos A y B, ascensor de calle y 2 ascensores a andén coinciden.
+ECO;Elisa Correa;L4;ECO;verificar;Plataformas elevadoras;Los 3 ascensores del esquema (calle y 2 a andén) están codificados PLA01-03.
+LQU;Los Quillayes;L4;LQU;verificar;Plataformas elevadoras;Los 3 ascensores del esquema (calle y 2 a andén) están codificados PLA01-03.
+PIN;Protectora de la Infancia;L4;PIN;verificar;Plataformas elevadoras;Los 3 ascensores del esquema (calle y 2 a andén) están codificados PLA01-03.
+RMA;Rojas Magallanes;L4;RMA;verificar;Plataformas elevadoras;Los 3 ascensores del esquema (calle y 2 a andén) están codificados PLA01-03.
+SJE;San José de la Estrella;L4;SJE;verificar;Plataformas elevadoras;Los 3 ascensores del esquema (calle y 2 a andén) están codificados PLA01-03.
+TRI;Trinidad;L4;TRI;verificar;Plataformas elevadoras;Los 3 ascensores del esquema (calle y 2 a andén) están codificados PLA01-03.
+ECO;Elisa Correa;L4;ECO;ok;General;"Estación elevada: Calle/Boletería +1/Andén +2 coincide; accesos A y B (centro comercial), 4 escaleras a andén y puertas PMR coinciden."
+LQU;Los Quillayes;L4;LQU;diferencia;Nomenclatura;"Puertas PMR codificadas ""PMRE_01/PMRS_01"" sin prefijo de batería."
+LQU;Los Quillayes;L4;LQU;ok;General;Elevada: Calle/Boletería +1/Andén +2, acceso A, 4 escaleras a andén coinciden.
+PIN;Protectora de la Infancia;L4;PIN;ok;General;Elevada: Calle/Boletería +1/Andén +2, accesos A y B, 4 escaleras a andén y puertas PMR coinciden.
+RMA;Rojas Magallanes;L4;RMA;ok;General;Elevada: Calle/Boletería +1/Andén +2, acceso A, 4 escaleras a andén y puertas PMR coinciden.
+SJE;San José de la Estrella;L4;SJE;ok;General;Elevada: Calle/Boletería +1/Andén +2, acceso A, 4 escaleras a andén y puertas PMR coinciden.
+TRI;Trinidad;L4;TRI;diferencia;Nomenclatura;"Puertas PMR codificadas ""PMRE_01/PMRS_01"" sin prefijo de batería."
+TRI;Trinidad;L4;TRI;ok;General;Elevada: Calle/Boletería +1/Andén +2, acceso A, 4 escaleras a andén coinciden.
+HSR;Hospital Sótero del Río;L4;HSR;diferencia;TOP/BOT;ESCN_02 tiene TOP y BOT invertidos.
+HSR;Hospital Sótero del Río;L4;HSR;verificar;Escaleras;"El esquema muestra las escaleras del andén llegando al Intermedio +2; en el GTFS ESCN_01/02 van directo del andén a la boletería -1 sin pasar por el intermedio."
+HSR;Hospital Sótero del Río;L4;HSR;diferencia;Nomenclatura de niveles;"Nombre de nivel con error: ""Nivl 1 - Cambio de andén""."
+HSR;Hospital Sótero del Río;L4;HSR;ok;General;"Calle/Boletería -1/Intermedio +1/Andén +2 coincide; accesos A y B con ascensores de calle, ascensores a andén y puertas PMR coinciden."
+LPR;Los Presidentes;L4;LPR;ok;General;"Boletería +1 sobre calle y andén en trinchera a nivel 0 coincide; accesos A y B con ascensor cada uno, 2 ascensores y 4 escaleras a andén, 2 puertas PMR."
+LTO;Las Torres;L4;LTO;diferencia;Nomenclatura de niveles;"El nivel LTO:L0 se llama ""Nivel 1 - Calle y Andén"" (índice 0)."
+LTO;Las Torres;L4;LTO;ok;General;"Boletería +1 y calle/andén 0 coincide; accesos A y B con ascensor cada uno, 2 ascensores y 4 escaleras a andén, 2 puertas PMR."
+MAC;Macul;L4;MAC;criterio;Descansos intermedios;ESCN_A1 tiene ambos extremos en la calle.
+MAC;Macul;L4;MAC;ok;General;"Elevada: Calle/Boletería +1/Andén +2 coincide; dos boleterías (N y S) con puertas PMR, 4 ascensores, 4 mecánicas y 8 escaleras a andén coinciden."
+PPA;Plaza de Puente Alto;L4;PPA;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR en las dos baterías; el GTFS solo la modela en BS (BN sin PMRE/PMRS)."
+PPA;Plaza de Puente Alto;L4;PPA;diferencia;Modo de arco;ESCN_B1 (escalera fija por su ID) está modelada como mecánica (modo 4).
+PPA;Plaza de Puente Alto;L4;PPA;diferencia;Nomenclatura;Ascensor de calle codificado ASC03_TOP_TO_INT / ASC03_INT_TO_BOT.
+PPA;Plaza de Puente Alto;L4;PPA;ok;General;"Calle/Intermedio -1/Boletería -2/Andén -3 coincide (""Nivel galería"" y ""Servicios"" en el GTFS); accesos A-D y ascensor de calle en C coinciden."
+RGR;Grecia;L4;RGR;criterio;Descansos intermedios;"El esquema separa el Nivel Rotonda (bajo la calle) de la Boletería -1; el GTFS los fusiona en L-1, y por eso ASC03 y ESCN_01, ESCN_02, ESCN_A2 y ESCN_D2 tienen ambos extremos en el mismo nivel."
+RGR;Grecia;L4;RGR;ok;General;Accesos A-D, ascensores de calle (B/C), 2 ascensores y 4 escaleras a andén, puertas PMR en BNE y BNO coinciden.
+RQU;Quilín;L4;RQU;criterio;Descansos intermedios;ASC03 tiene ambos extremos en la boletería L-1.
+RQU;Quilín;L4;RQU;ok;General;Calle/Boletería -1/Andén -2, accesos A y B con ascensor, 2 ascensores y 4 escaleras a andén, 2 puertas PMR coinciden.
+VMA-VIM;Vicuña Mackenna;L4;VMA;diferencia;Nomenclatura;Ascensores ASC01_TOP_TO_INT, ASC02_TOP_TOP_MID (con error de tipeo) e *_INT_TO_BOT fuera de la convención.
+VMA-VIM;Vicuña Mackenna;L4;VMA;criterio;Descansos intermedios;ESCN_A1 (calle) y ESCN_03 (andén L4) tienen ambos extremos en el mismo nivel.
+VMA-VIM;Vicuña Mackenna;L4;VMA;ok;General;"Hoja L4: boletería a nivel de calle, andén L4A -1 y L4 -2 coinciden; acceso A y escaleras de combinación coinciden."
+VVA-VV;Vicente Valdés;L4;VVA;diferencia;Puerta PMR en un solo sentido;"BO y BP solo tienen PMRS; falta la entrada PMRE."
+VVA-VV;Vicente Valdés;L4;VVA;criterio;Descansos intermedios;ESCN_08, ESCN_012, ESC05 y ESC06 tienen ambos extremos en el andén L5.
+VVA-VV;Vicente Valdés;L4;VVA;diferencia;Nomenclatura;Numeración con cero extra (ESCN_010…015) y ascensores *_TOP_TO_INT/*_INT_TO_BOT.
+VVA-VV;Vicente Valdés;L4;VVA;ok;General;Hoja L4: accesos A-D, ascensores de calle (A, B), boletería -1, andén L4 -2 y escaleras de combinación a L5 coinciden.
+PEG-PZE;Plaza Egaña;L4;PEG;verificar;Accesos;Hoja L4: igual que en la hoja L3, faltan el acceso C (Av. Irarrázaval) y la salida al mall.
+PEG-PZE;Plaza Egaña;L4;PEG;diferencia;Nomenclatura de niveles;El mismo nivel físico tiene dos level_id: PEG:L-2 y PZE:L-2 (Intermedio L3/L4 -2), y PEG:L-3 y PZE:L-3.
+PEG-PZE;Plaza Egaña;L4;PEG;ok;General;Andén L4 -3, ascensores y mecánicas de combinación L4-L3 coinciden en lo grueso.
+LC-LCI;La Cisterna;L4A;LCI;ok;General;"Hoja L4A: Calle/Boletería -1/Andén -2 coincide; los 7 accesos A-G (D hacia el Intermodal y el centro comercial), los ascensores de calle y los de andén coinciden."
+LC-LCI;La Cisterna;L4A;LCI;diferencia;Puerta PMR en un solo sentido;"Las baterías BS y BSPL4A no tienen PMRE/PMRS; BC y BL4A sí. Hay que revisar en terreno si BS y BSPL4A tienen puerta lateral."
+LC-LCI;La Cisterna;L4A;LCI;diferencia;Nomenclatura de niveles;"Los niveles de L4A usan el prefijo LC (código L2) y los de L2 el prefijo LCI: LC:L-1 ""Boleteria L4A"" y LCI:L-2 ""Boleteria L2"". Es el mismo cruce que en la hoja L2."
+LC-LCI;La Cisterna;L4A;LCI;verificar;Plataformas elevadoras;Hay 4 ascensores codificados PLAxx (PLA01, PLA04-06), mezclados con ASCxx.
+LGR;La Granja;L4A;LGR;ok;General;"Boletería +1 sobre la autopista y andén a nivel 0 coincide; accesos A y B con ascensor, 2 ascensores y 4 escaleras a andén, 2 puertas PMR."
+LGR;La Granja;L4A;LGR;verificar;Plataformas elevadoras;Los 4 ascensores del esquema están codificados PLA01-04.
+SJU;Santa Julia;L4A;SJU;ok;General;"Boletería +1 sobre la autopista y andén a nivel 0 coincide; accesos A y B con ascensor, 2 ascensores y 4 escaleras a andén, 2 puertas PMR."
+SJU;Santa Julia;L4A;SJU;verificar;Plataformas elevadoras;Los 4 ascensores del esquema están codificados PLA01-04.
+SRA;San Ramón;L4A;SRA;ok;General;"Boletería +1 sobre la autopista y andén a nivel 0 coincide; accesos A y B con ascensor, 2 ascensores y 4 escaleras a andén, 2 puertas PMR."
+SRA;San Ramón;L4A;SRA;verificar;Plataformas elevadoras;Los 4 ascensores del esquema están codificados PLA01-04.
+LGR;La Granja;L4A;LGR;diferencia;Nomenclatura;Puertas PMR escritas PRME/PRMS.
+SJU;Santa Julia;L4A;SJU;diferencia;Nomenclatura;Entradas PMR escritas PRME (las salidas sí usan PMRS).
+SRA;San Ramón;L4A;SRA;diferencia;Nomenclatura;"Puertas PMR escritas PRME/PRMS; las 6 escaleras fijas usan el prefijo ESC_xx (reservado a mecánicas) aunque son modo 2."
+SRO;Santa Rosa;L4A;SRO;ok;General;"Calle/Boletería -1/Andén -2 coincide; accesos A, B y los corredores C/D, 4 ascensores de calle, 2 ascensores y 4 escaleras a andén, 2 puertas PMR."
+SRO;Santa Rosa;L4A;SRO;diferencia;Nomenclatura;"Puertas PMR escritas PRME/PRMS; ascensores codificados como mezcla de PLA03-05 y ASC01_B1."
+VMA-VIM;Vicuña Mackenna;L4A;VIM;ok;General;Hoja L4A: boletería a nivel de calle, andén L4A -1 y combinación a L4 coinciden. Los hallazgos de la hoja L4 (IDs de ascensores, escaleras con ambos extremos en el mismo nivel) también aplican aquí.
+PM;Plaza de Maipú;L5;PM;diferencia;Puerta PMR en un solo sentido;"El esquema muestra puerta PMR en las dos baterías; el GTFS solo tiene BATERIA_PMRS_01 (salida), sin entrada PMRE."
+PM;Plaza de Maipú;L5;PM;diferencia;Nomenclatura;"ESC06 y ESC08 son escaleras fijas (modo 2) con prefijo de mecánica; las fijas usan ESCN07 sin guion bajo; la puerta PMR se llama BATERIA_PMRS_01."
+PM;Plaza de Maipú;L5;PM;ok;General;"Calle/Boletería -1/Intermedio -2/Intermedio -3 (""Cambio de andén"")/Andén -4 coincide; accesos A, B y C y ascensores coinciden."
+SB;Santiago Bueras;L5;SB;diferencia;Puerta PMR en un solo sentido;"Solo hay BATERIA_PMRS_01; falta la entrada PMRE."
+SB;Santiago Bueras;L5;SB;ok;General;"Calle/Boletería/Intermedios -1 a -3/Intermedio -4/Andén -5 coincide; acceso A, ascensor de calle hasta el intermedio -4 y 2 ascensores a andén coinciden."
+DS;Del Sol;L5;DS;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR en la batería; el GTFS tiene un arco ""PMR_01"" suelto y la batería BU sin PMRE/PMRS. Por eso la accesibilidad sale parcial."
+DS;Del Sol;L5;DS;ok;General;"Calle/Boletería -1/Andén -2 coincide; acceso A y acceso al Intermodal Del Sol, 2 ascensores de calle y 2 a andén coinciden."
+MT;Monte Tabor;L5;MT;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR en la batería; el GTFS modela BATERIA_01 sin PMRE/PMRS."
+MT;Monte Tabor;L5;MT;diferencia;Nomenclatura;"Ascensores y escaleras codificados PATHWAY_02/03/08/09/11/12; el ascensor PLA01 está mezclado con ASC."
+MT;Monte Tabor;L5;MT;ok;General;Estación elevada: Calle y Boletería 1/Intermedio 2/Intermedio y Andén 3/Intermedio 4 (paso a vía 2) coincide con el esquema.
+LP;Las Parcelas;L5;LP;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR en la batería; el GTFS modela BATERIA_01 sin PMRE/PMRS."
+LP;Las Parcelas;L5;LP;diferencia;Nomenclatura;"Ascensores y escaleras codificados PATHWAY_02/03/08/09/11/12; el ascensor PLA01 está mezclado con ASC."
+LP;Las Parcelas;L5;LP;ok;General;Estación elevada: Calle y Boletería 1/Intermedio 2/Intermedio y Andén 3/Intermedio 4 (paso a vía 2) coincide con el esquema.
+MT;Monte Tabor;L5;MT;verificar;Copia de otra estación;Los 33 arcos de MT son idénticos a los de LP: mismos IDs, extremos, tiempos, largos y stair_count. Los esquemas son casi iguales, pero conviene confirmar que las medidas no se copiaron de una estación a la otra.
+LS;Laguna Sur;L5;LS;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR; el GTFS modela BATERIA_01/02 sin PMRE/PMRS. Por eso la accesibilidad sale parcial."
+LS;Laguna Sur;L5;LS;diferencia;Nomenclatura;Ascensores codificados PATHWAY_00/01 y PLA01.
+LS;Laguna Sur;L5;LS;verificar;Escaleras;"El esquema muestra pares de mecánicas entre boletería, intermedio y andén; el GTFS solo modela escaleras fijas (ESCN01, ESCN02)."
+LS;Laguna Sur;L5;LS;ok;General;"Elevada: Calle y Boletería 1/Intermedio 2/Andén 3/Intermedio 4 coincide; acceso A."
+BR;Barrancas;L5;BR;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR en la batería; el GTFS modela BATERIA_01 sin PMRE/PMRS."
+BR;Barrancas;L5;BR;ok;General;"Calle/Boletería -1/Intermedio -2/Intermedio -3/Andén -4 coincide; acceso A, ascensor de calle, ascensor boletería→-3 y 2 ascensores a andén coinciden."
+PU;Pudahuel;L5;PU;diferencia;TOP/BOT;4 elementos con TOP y BOT invertidos (ESC02, entre otros).
+PU;Pudahuel;L5;PU;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR; el GTFS modela BATERIA_01/02 sin PMRE/PMRS."
+PU;Pudahuel;L5;PU;diferencia;Nomenclatura;Ascensores (PATHWAY_00-02) y escaleras fijas (PATHWAY_06-09) codificados PATHWAY_xx.
+PU;Pudahuel;L5;PU;ok;General;"Calle y Boletería 1/Boletería 2 e Intermedio -1/Intermedio -2/Intermedio -3/Andén -4 coincide; accesos A y B, ascensores de calle, a -3 y a andén coinciden."
+SJ;San Joaquín;L5;SJ;diferencia;TOP/BOT;7 elementos con TOP y BOT invertidos (ESCN01-03 de acceso, entre otros).
+SJ;San Joaquín;L5;SJ;criterio;Descansos intermedios;ASC02 y PATHWAY_00 tienen ambos extremos en el andén: corresponden al paso elevado sobre las vías, que el GTFS no modela como nivel.
+SJ;San Joaquín;L5;SJ;verificar;Ascensores de calle;"El esquema muestra un ascensor en la calle (acceso A) y en la boletería; el GTFS no tiene ningún ascensor que llegue a la calle (L0)."
+SJ;San Joaquín;L5;SJ;verificar;Puerta PMR del esquema;"El esquema muestra puertas PMR en la batería; el GTFS modela BATERIA_01/02 sin PMRE/PMRS."
+SJ;San Joaquín;L5;SJ;ok;General;"Elevada: Calle/Boletería 1/Intermedio 2/Andén 3 coincide; accesos A y B (Campus San Joaquín)."
+PE;Pedrero;L5;PE;diferencia;TOP/BOT;8 elementos con TOP y BOT invertidos, incluidos los ascensores ASC01/02 (viaducto).
+PE;Pedrero;L5;PE;verificar;Puerta PMR del esquema;"El esquema muestra puertas PMR en la batería; el GTFS modela BATERIA_01 sin PMRE/PMRS. Por eso la accesibilidad sale parcial."
+PE;Pedrero;L5;PE;diferencia;Nomenclatura de niveles;"Los nombres de nivel siguen la numeración del esquema (""Nivel 1 – Calle"", ""Nivel 3 – Andenes"") pero los índices son 0/1/2."
+CV;Carlos Valdovinos;L5;CV;diferencia;TOP/BOT;8 elementos con TOP y BOT invertidos, incluidos los ascensores ASC01/02 (viaducto).
+CV;Carlos Valdovinos;L5;CV;verificar;Puerta PMR del esquema;"El esquema muestra puertas PMR en la batería; el GTFS modela BATERIA_01 sin PMRE/PMRS. Por eso la accesibilidad sale parcial."
+CV;Carlos Valdovinos;L5;CV;diferencia;Nomenclatura de niveles;"Los nombres de nivel siguen la numeración del esquema (""Nivel 1 – Calle"", ""Nivel 3 – Andenes"") pero los índices son 0/1/2."
+PE;Pedrero;L5;PE;ok;General;"Elevada: Calle/Boletería/Andén coincide; acceso A, ascensor de calle, 2 ascensores y 4 escaleras a andén coinciden."
+CV;Carlos Valdovinos;L5;CV;verificar;Accesos;"El esquema muestra dos accesos, A (Vicuña Mackenna Poniente/Oriente) y B (Vicuña Mackenna Oriente); el GTFS solo modela A."
+CV;Carlos Valdovinos;L5;CV;ok;General;"Elevada: Calle/Boletería/Andén; ascensor de calle, 2 ascensores y 4 escaleras a andén coinciden."
+BL;Blanqueado;L5;BL;verificar;Accesos;"El esquema muestra accesos A (Av. San Pablo) y B (Av. Sergio Valdovinos); el GTFS solo modela A."
+BL;Blanqueado;L5;BL;diferencia;Puerta PMR en un solo sentido;"Solo hay BATERIA_PMRS_03 (salida, con nombre de batería distinto a BU_01); falta la entrada PMRE."
+BL;Blanqueado;L5;BL;diferencia;Nomenclatura de niveles;"level_id BL:L1 con índice 0 (el esquema lo llama ""Boletería 1"", pero el id debería ser BL:L0)."
+BL;Blanqueado;L5;BL;ok;General;"Calle y Boletería/Intermedios -1 y -2/Intermedio -3/Andén -4 coincide; ascensor boletería→-3 y 2 ascensores a andén coinciden."
+GL;Gruta de Lourdes;L5;GL;diferencia;Puerta PMR en un solo sentido;"Solo hay un arco ""PDS_PMRE_01"" (puerta de salida con sufijo de entrada); falta la PMR de salida y la QA no encuentra ninguna."
+GL;Gruta de Lourdes;L5;GL;diferencia;Nomenclatura de niveles;level_id GL:L1 con índice 0.
+GL;Gruta de Lourdes;L5;GL;ok;General;"Calle y Boletería/Intermedios -1 a -3/Intermedio -4/Andén -5 coincide; accesos A, B y C, ascensor boletería→-4 y 2 ascensores a andén coinciden."
+QN;Quinta Normal;L5;QN;ok;General;"Calle/Boletería -1/Andén -2 coincide; accesos A y B, ascensor de calle, 2 ascensores a andén, 3 baterías (BC, BN, BS) con PMRE/PMRS. Es una estación modelo."
+MA;Mirador;L5;MA;diferencia;TOP/BOT;8 elementos con TOP y BOT invertidos (viaducto), incluidos pasillos PAS_134A.
+MA;Mirador;L5;MA;criterio;Descansos intermedios;PATHWAY_00 es un ascensor con ambos extremos en el andén: corresponde al paso elevado sobre las vías, que no está modelado como nivel.
+MA;Mirador;L5;MA;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR en la batería; el GTFS modela BATERIA_01 sin PMRE/PMRS. Por eso la accesibilidad sale parcial."
+MA;Mirador;L5;MA;diferencia;Nomenclatura;"Ascensores codificados PATHWAY_00/01; los nombres de nivel siguen la numeración del esquema (1/2/3) con índices 0/1/2."
+MA;Mirador;L5;MA;verificar;Accesos;"El esquema muestra ""Salida Mall"" (pasarela al Mall Florida Center), que el GTFS no modela."
+MA;Mirador;L5;MA;ok;General;"Elevada: Calle/Boletería/Andén coincide; acceso A, ascensor de calle, 2 ascensores y 4 escaleras a andén coinciden."
+RA;Rodrigo de Araya;L5;RA;diferencia;TOP/BOT;8 elementos con TOP y BOT invertidos (viaducto), incluidos pasillos PAS_134A.
+RA;Rodrigo de Araya;L5;RA;criterio;Descansos intermedios;PATHWAY_00 es un ascensor con ambos extremos en el andén: corresponde al paso elevado sobre las vías, que no está modelado como nivel.
+RA;Rodrigo de Araya;L5;RA;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR en la batería; el GTFS modela BATERIA_01 sin PMRE/PMRS. Por eso la accesibilidad sale parcial."
+RA;Rodrigo de Araya;L5;RA;diferencia;Nomenclatura;"Ascensores codificados PATHWAY_00/01; los nombres de nivel siguen la numeración del esquema (1/2/3) con índices 0/1/2."
+RA;Rodrigo de Araya;L5;RA;ok;General;"Elevada: Calle/Boletería/Andén coincide; acceso A, ascensor de calle, 2 ascensores y 4 escaleras a andén coinciden."
+MA;Mirador;L5;MA;verificar;Copia de otra estación;"27 de los 29 arcos son idénticos a los de RA (IDs, tiempos y largos). En SI/PB son 30 de 33 y en PE/CV 23 de 28. Parece una plantilla reutilizada; conviene revisar que las medidas sean las de cada estación."
+LF;Bellavista de La Florida;L5;LF;verificar;Accesos;"El esquema muestra, además de A-D, la salida al mall y al Intermodal Bellavista de La Florida (taxis colectivos y supermercado); el GTFS solo modela A-D."
+LF;Bellavista de La Florida;L5;LF;diferencia;Nomenclatura;Puertas PMR escritas PRME-ASC01 / PRMS-ASC01 (invertido y con PRM).
+LF;Bellavista de La Florida;L5;LF;criterio;Descansos intermedios;ESCN_A2, ESCN_B2, ESCN_C2 y ESCN_D2 tienen ambos extremos en la boletería.
+LF;Bellavista de La Florida;L5;LF;ok;General;"Calle/Boletería -1/Andén -2 coincide; 2 boleterías (N/S), ascensores calle→andén en C y D y 8 escaleras a andén coinciden."
+RC;Cumming;L5;RC;verificar;Niveles;"El esquema tiene Intermedio -1 y Boletería -2; el GTFS llama ""Boletería"" al -1 y ""Cambio de andén"" al -2."
+RC;Cumming;L5;RC;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR en la batería; el GTFS modela BATERIA_01 sin PMRE/PMRS."
+RC;Cumming;L5;RC;ok;General;Acceso A (Catedral), ascensor de calle, 2 ascensores a andén y andén -3 coinciden.
+PR;Lo Prado;L5;PR;diferencia;Puerta PMR en un solo sentido;"Solo hay BATERIA_PMRS_01; falta la entrada PMRE."
+PR;Lo Prado;L5;PR;diferencia;TOP/BOT;2 elementos con TOP y BOT invertidos (ESC02, entre otros).
+PR;Lo Prado;L5;PR;diferencia;Nomenclatura;Ascensores de andén (PATHWAY_02/03) y una escalera fija (PATHWAY_00) codificados PATHWAY_xx.
+PR;Lo Prado;L5;PR;ok;General;"Calle/Boletería -1/Intermedio -2/Andén -3 coincide; acceso A, ascensor de calle, ascensor boletería→intermedio y 2 a andén coinciden."
+SI;Santa Isabel;L5;SI;diferencia;Nomenclatura;"Escaleras a andén codificadas PATHWAY_00/01; la batería se llama BU_FARE_01."
+SI;Santa Isabel;L5;SI;ok;General;"Calle/Boletería -1/Andén -2 coincide; accesos A y B, ascensor de calle, 2 ascensores a andén y puertas PMR (BU-PMRE/PMRS) coinciden."
+PB;Parque Bustamante;L5;PB;diferencia;Nomenclatura;"Escaleras a andén codificadas PATHWAY_00/01; la batería se llama BU_FARE_01."
+PB;Parque Bustamante;L5;PB;ok;General;"Calle/Boletería -1/Andén -2 coincide; accesos A y B, ascensor de calle, 2 ascensores a andén y puertas PMR (BU-PMRE/PMRS) coinciden."
+PB;Parque Bustamante;L5;PB;verificar;Accesos;"Las escaleras de acceso se llaman ESCN01_A1 y ESCN02_A2 (igual que en SI), aunque el ascensor es ASC03_B1 y la estación tiene acceso B; revisar si ESCN02 corresponde al acceso B."
+BE;Bellas Artes;L5;BE;verificar;Puerta PMR del esquema;"El esquema muestra dos líneas de torniquetes con puerta PMR; el GTFS modela una sola BATERIA_01 sin PMRE/PMRS."
+BE;Bellas Artes;L5;BE;ok;General;"Calle/Boletería -1/Andén -2 coincide; acceso A (Monjitas/Mosqueto), ascensor de calle y 2 ascensores a andén coinciden."
+BA-BQ;Baquedano;L5;BQ;ok;General;Hoja L5: Boletería -1/Intermedio -3/Andén L5 -4, accesos A-C, ascensor de calle en A y escaleras de combinación coinciden.
+BA-BQ;Baquedano;L5;BQ;diferencia;Nomenclatura;"Numeración con cero extra (ESCN_010…022) y ascensor ASC01_TOP_TO_INT_1 / INT_1_TO_INT_2 / INT_2_TO_BOT; las puertas PMR están por ascensor (ASC03-PMRE)."
+IRA-IR;Irarrázaval;L5;IR;ok;General;Hoja L5: Calle/Boletería -1/Andén L5 -2, accesos A-D, ascensores aislados de calle (E) y combinación a L3 coinciden.
+NU-NUB;Ñuble;L5;NU;diferencia;TOP/BOT;9 elementos con TOP y BOT invertidos (ESC03, entre otros).
+NU-NUB;Ñuble;L5;NU;verificar;Puerta PMR del esquema;El control solo tiene TOR_01 y PDS_01, sin puertas PMR, aunque el esquema muestra acceso PMR en Servicios.
+NU-NUB;Ñuble;L5;NU;ok;General;"Hoja L5: Servicios +1 (a nivel de calle)/Andén L5 +2/Intermedios -1 a -3/Andén L6 -4 coincide; acceso A y ascensores de combinación coinciden."
+PZ-PZA;Plaza de Armas;L5;PZ;ok;General;"Hoja L5: Boletería L5 -1/Andén L5 -2 y accesos A-E coinciden. Los hallazgos de la hoja L3 (TOP/BOT, nivel PZA:L0 llamado ""Nivel 1"") también aplican aquí."
+PZ-PZA;Plaza de Armas;L5;PZ;criterio;Descansos intermedios;ESCN_A3, ESCN_B2, ESCN_C2, ESCN_D2 y las mecánicas ESC01-04 tienen ambos extremos en L-1.
+SP-SO;San Pablo;L5;SO;criterio;Descansos intermedios;"El esquema tiene Intermedio -1 e Intermedio -2; el GTFS los junta en SO:L-2 ""Puente de combinación"". Por eso ESCN_05-08, ESC05-08, ASC03 y ASC04 tienen ambos extremos en el mismo nivel."
+SP-SO;San Pablo;L5;SO;ok;General;Hoja L5: accesos A-D, andén L5 -3, ascensores y puertas PMR por línea (BU-L1 / BU-L5) coinciden.
+VVA-VV;Vicente Valdés;L5;VV;ok;General;Hoja L5: puente de cambio de andén -3 y andén L5 -4 coinciden. Valen los hallazgos de la hoja L4 (PMRE faltante, escaleras con ambos extremos en el andén L5).
+AN-NA;Santa Ana;L5;NA;ok;General;Hoja L5: Boletería -1/Andén L5 -2, accesos A-D, ascensores de calle y escaleras de combinación coinciden.
+AN-NA;Santa Ana;L5;NA;diferencia;Puerta PMR en un solo sentido;"La batería BP no tiene PMRE/PMRS; el esquema muestra puertas PMR en las dos líneas de torniquetes de la boletería L5."
+CER;Cerrillos;L6;CER;ok;General;"Calle/Servicios -1/Intermedio (puente) -2/Andén -3 coincide; acceso A (Av. Departamental), ascensor de calle, ascensor en dos tramos hasta el andén, escaleras y puerta PMR de entrada y salida (BU-PMRE/PMRS) coinciden."
+LVA;Lo Valledor;L6;LVA;ok;General;"Calle/Servicios -1/Intermedio (puente) -2/Andén -3 coincide; acceso A (Av. Carlos Valdovinos), ascensor de calle, ascensor en dos tramos hasta el andén, escaleras y puerta PMR de entrada y salida (BU-PMRE/PMRS) coinciden."
+PAC;Presidente Pedro Aguirre Cerda;L6;PAC;ok;General;"Calle/Servicios -1/Intermedio (puente) -2/Andén -3 coincide; acceso A (Av. Carlos Valdovinos), ascensor de calle, ascensor en dos tramos hasta el andén, escaleras y puerta PMR de entrada y salida (BU-PMRE/PMRS) coinciden."
+ISU;Inés de Suárez;L6;ISU;ok;General;"Calle/Servicios -1/Intermedio (puente) -2/Andén -3 coincide; acceso A (Av. Francisco Bilbao), ascensor de calle, ascensor en dos tramos hasta el andén, escaleras y puerta PMR de entrada y salida (BU-PMRE/PMRS) coinciden."
+BIO;Bío Bío;L6;BIO;ok;General;"Calle/Servicios -1/Intermedio (puente) -2/Andén -3 coincide; acceso A (Av. Santa Rosa) y ascensor aislado de calle, ascensor de calle, ascensor en dos tramos hasta el andén, escaleras y puerta PMR de entrada y salida (BU-PMRE/PMRS) coinciden."
+LVA;Lo Valledor;L6;LVA;criterio;Descansos intermedios;ESCN_A2 tiene ambos extremos en la calle.
+ISU;Inés de Suárez;L6;ISU;criterio;Descansos intermedios;ESCN_A2 tiene ambos extremos en la boletería.
+CER;Cerrillos;L6;CER;diferencia;Nomenclatura;"Escaleras de andén con nombres mezclados (ESCN02/ESCN03 sin guion bajo junto a ESCN_04); en BIO el ascensor usa _MID en vez de _INT."
+BIO;Bío Bío;L6;BIO;diferencia;Nomenclatura;"Escaleras de andén con nombres mezclados (ESCN02/ESCN03 sin guion bajo junto a ESCN_04); en BIO el ascensor usa _MID en vez de _INT."
+ESN;Estadio Nacional;L6;ESN;diferencia;Modo de arco;PDS_01 (puerta de salida) está modelada como escalera mecánica (modo 4).
+ESN;Estadio Nacional;L6;ESN;diferencia;TOP/BOT;ASC04 tiene TOP y BOT invertidos.
+ESN;Estadio Nacional;L6;ESN;ok;General;"Calle/Servicios -1/Intermedio -2/Andén -3 coincide; accesos A y B, ascensor de calle, 2 ascensores en dos tramos más ASC04, y 2 baterías (BO, BP) con PMRE/PMRS coinciden."
+FRA-FR;Franklin;L6;FRA;ok;General;"Hoja L6: Calle/Servicios -1/Andén L2 -2/Intermedio -3/Andén L6 -4 coincide; accesos A, B e Intermodal, ascensores de combinación y baterías BN/BS con PMR coinciden."
+FRA-FR;Franklin;L6;FRA;criterio;Descansos intermedios;"ESC10 y ESC12 tienen ambos extremos en el intermedio -3; ESCN_A2 está en la boletería."
+LE-LEN;Los Leones;L6;LEN;verificar;Accesos;"Los accesos D y E se llaman ambos ""General Adolfo Holley""; según el esquema, D es Av. Suecia."
+LE-LEN;Los Leones;L6;LEN;criterio;Descansos intermedios;"ASC01-S_INT_2_TO_BOT y ESC09-S/ESC10-S tienen ambos extremos en el mismo nivel; ASC01-S_TOP_TO_INT_1 salta de -1 a -4."
+LE-LEN;Los Leones;L6;LEN;diferencia;Nomenclatura de niveles;"LEN:L-3 se llama ""Boletería (L6)"" (el esquema dice Servicios -3) y el intermedio L6 usa el prefijo LE (LE:L-3). Sigue el id ""LE:-1"" sin la L, ya visto en la L1."
+LE-LEN;Los Leones;L6;LEN;diferencia;Nomenclatura;Separadores mezclados: BU-S_PMRE_01 junto a BU-S-PMRS_01 y ASC02-N-INT_1_TO_INT_2. Por esto la QA no empareja la batería sur y la accesibilidad sale parcial.
+LE-LEN;Los Leones;L6;LEN;ok;General;Hoja L6: accesos A-E, servicios -1 a -3, intermedio -4, andén L6 -5 y ascensores N y S coinciden en lo grueso.
+NU-NUB;Ñuble;L6;NUB;ok;General;"Hoja L6: igual que la hoja L5; los intermedios -1 a -3 y el andén L6 -4 coinciden. Valen los hallazgos de la hoja L5: 9 elementos con TOP y BOT invertidos y control sin puertas PMR."
+NUN-NUO;Ñuñoa;L6;NUO;verificar;Puerta PMR del esquema;"El esquema muestra puerta PMR de entrada y salida en Servicios -1; el GTFS modela BATERIA_01 sin PMRE/PMRS."
+NUN-NUO;Ñuñoa;L6;NUO;diferencia;Nomenclatura;"Ascensor en tramos ASC02_T1/T2/T3; ESCN01 sin guion bajo."
+NUN-NUO;Ñuñoa;L6;NUO;ok;General;"Hoja L6: Calle/Servicios -1/Intermedio -2/Andén L6 -3/Intermedio -4/Andén L3 -5 coincide; acceso A, ascensor de calle, ascensores y escaleras de combinación coinciden."
