@@ -3,6 +3,7 @@ import { crearMapa } from './mapa.js';
 import { Visor3D } from './estacion3d.js';
 import { construirGrafo, rutaMasCorta } from './grafo.js';
 import { COLOR_CAT, COLOR_MODO, NOMBRE_CAT, NOMBRE_MODO, ACC_TXT, lineBadge, fmt, esc } from './estilos.js';
+import { icono, pintarIconos } from './iconos.js';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -62,7 +63,7 @@ function listaEstaciones() {
       <span class="lineas">${e.lineas.map(l => lineBadge(l, red.lineas)).join('')}</span>
       <div><div class="nm">${esc(e.nombre)}</div>
         <div class="sub">${m.niveles} niveles · ${Math.abs(m.profundidad_m) < 0.5 && m.altura_m > 0 ? `+${fmt.m(m.altura_m)} (elevada)` : fmt.m(Math.abs(m.profundidad_m))} · ${m.nodos} nodos${m.criticos ? ` · ${m.criticos} críticos ♿` : ''}${obs ? ` · ${obs} obs.` : ''}</div></div>
-      <span class="dot ${acc}" title="${ACC_TXT[m.accesibilidad] || ''}"></span></li>`;
+      <span class="est-acc ${acc}" title="${ACC_TXT[m.accesibilidad] || ''}">${icono(acc === 'completa' ? 'ok' : acc === 'parcial' ? 'parcial' : 'no', 17)}<span class="sr">${ACC_TXT[m.accesibilidad] || ''}</span></span></li>`;
   }).join('');
   estado.mapa?.filtrar(filtroAcc || filtroLinea ? new Set(E.map(e => e.id)) : null);
 }
@@ -80,8 +81,12 @@ function initRed() {
   }));
   $('#lista-est').addEventListener('click', e => { const li = e.target.closest('li'); if (li) irA(li.dataset.id); });
   $('#lista-est').addEventListener('mouseover', e => { const li = e.target.closest('li'); if (li && estado.vista === 'red') estado.mapa?.volarA(li.dataset.id); });
-  $('#map-legend').innerHTML = red.lineas.map(l => `<div class="row"><span class="sw" style="background:${l.color}"></span>${l.nombre}</div>`).join('') +
-    `<div class="row"><span class="dot" style="background:#2ecc71"></span>Accesos (zoom ≥ 15)</div>`;
+  $('#map-legend').innerHTML = `<div class="t">Líneas</div>` + red.lineas.map(l => `<div class="row"><span class="sw" style="background:${l.color}"></span>${l.nombre}</div>`).join('') +
+    `<div class="row"><span class="dot" style="background:#2ecc71"></span>Accesos (zoom ≥ 15)</div>` +
+    `<div class="t">Accesibilidad (lista)</div>` +
+    `<div class="row"><span class="est-acc completa">${icono('ok', 14)}</span>Ruta sin escaleras completa</div>` +
+    `<div class="row"><span class="est-acc parcial">${icono('parcial', 14)}</span>Parcial</div>` +
+    `<div class="row"><span class="est-acc sin">${icono('no', 14)}</span>Sin ruta sin escaleras</div>`;
   kpisRed();
   listaEstaciones();
   initBuscador();
@@ -229,8 +234,9 @@ function panelEstacion() {
   const ord = { error: 0, aviso: 1, info: 2 };
   $('#qa-badge').textContent = q.filter(x => x.severidad !== 'info').length || q.length || '';
   $('#qa-lista').innerHTML = q.length ? q.slice().sort((a, b) => ord[a.severidad] - ord[b.severidad])
-    .map(x => `<li class="${x.severidad}" data-ref="${esc(x.ref || '')}"><b>${x.severidad.toUpperCase()}</b> · ${esc(x.mensaje)}</li>`).join('')
+    .map(x => `<li class="${x.severidad}" data-sev="${x.severidad}" data-ref="${esc(x.ref || '')}"><span class="sev">${icono(x.severidad === 'error' ? 'no' : x.severidad === 'aviso' ? 'alerta' : 'info', 13)} ${x.severidad.toUpperCase()}</span> · ${esc(x.mensaje)}</li>`).join('')
     : '<p class="muted">Sin observaciones. ✓</p>';
+  $$('#qa-filtro .chip').forEach(x => x.classList.toggle('on', x.dataset.v === ''));
 }
 
 function initControlesEstacion() {
@@ -281,6 +287,10 @@ function initControlesEstacion() {
   };
   $('#btn-ruta-x').onclick = () => { v.marcarRuta(null); $('#ruta-res').innerHTML = ''; };
   $('#ruta-acc').onchange = () => { if ($('#ruta-res').innerHTML) calcularRuta(); };
+  $$('#qa-filtro .chip').forEach(b => (b.onclick = () => {
+    $$('#qa-filtro .chip').forEach(x => x.classList.toggle('on', x === b));
+    $$('#qa-lista li').forEach(li => (li.hidden = !!b.dataset.v && li.dataset.sev !== b.dataset.v));
+  }));
   $('#qa-lista').addEventListener('click', e => {
     const li = e.target.closest('li'); if (!li || !li.dataset.ref) return;
     const ref = li.dataset.ref;
@@ -289,6 +299,13 @@ function initControlesEstacion() {
   });
   $('#insp-x').onclick = () => v.seleccionar(null, null);
   $('#inspector').addEventListener('click', e => {
+    const accion = e.target.closest('[data-accion]');
+    if (accion) {
+      const { accion: a, valor } = accion.dataset;
+      if (a === 'copiar') navigator.clipboard?.writeText(valor).then(() => { accion.lastChild.textContent = ' Copiado'; setTimeout(() => (accion.lastChild.textContent = ' Copiar ID'), 1200); });
+      if (a === 'ubicar' && v.sel) v.seleccionar(v.sel.kind, v.sel.id, { enfocar: true });
+      return;
+    }
     const it = e.target.closest('[data-k]'); if (!it) return;
     v.seleccionar(it.dataset.k, it.dataset.id, { enfocar: true });
   });
@@ -337,28 +354,42 @@ function inspector(sel) {
   const nivelNom = id => est.niveles.find(l => l.id === id)?.nombre || id;
   const fila = (k, v) => (v == null || v === '' ? '' : `<tr><td>${k}</td><td>${v}</td></tr>`);
   const ATR = { acceso: 'Acceso asociado', via: 'Vía', orientacion: 'Orientación', extremo: 'Extremo', variante: 'Variante', elemento: 'Elemento físico', linea: 'Línea', numero: 'N°', posicion: 'Posición en andén', combinacion: 'Combinación', conecta: 'Conecta con' };
+  const acciones = id => `<div class="acciones">
+      <button class="btn" data-accion="ubicar">${icono('ubicar', 14)} Ubicar en el modelo</button>
+      <button class="btn" data-accion="copiar" data-valor="${esc(id)}">${icono('copiar', 14)} Copiar ID</button></div>`;
+  const obs = id => {
+    const q = (est.calidad || []).filter(x => x.ref === id);
+    return q.length ? `<details open><summary>Observaciones (${q.length})</summary><ul class="qa">${q.map(x => `<li class="${x.severidad}"><span class="sev">${x.severidad.toUpperCase()}</span> · ${esc(x.mensaje)}</li>`).join('')}</ul></details>` : '';
+  };
   let html = '';
   if (sel.kind === 'nodo') {
     const n = N[sel.id];
     const arcs = est.arcos.filter(a => a.de === n.id || a.a === n.id);
+    const wb = ['Sin información de accesibilidad', 'Accesible (wheelchair_boarding = 1)', 'No accesible (wheelchair_boarding = 2)'][n.wb] || '';
     html = `<div class="insp"><div class="insp-tipo" style="color:${COLOR_CAT[n.cat]}">${NOMBRE_CAT[n.cat] || n.cat}</div>
       <h2>${esc(n.nombre || n.etiqueta)}</h2><div class="id">${esc(n.id)}</div>
       <table>
-        ${fila('Etiqueta decodificada', esc(n.etiqueta))}
-        ${fila('location_type', `${n.lt} · ${['Andén', 'Estación', 'Acceso', 'Nodo genérico', 'Zona de embarque'][n.lt]}`)}
         ${fila('Nivel', esc(nivelNom(n.nivel)))}
         ${fila('Cota', `${n.z.toFixed(1)} m`)}
-        ${Object.entries(n.attrs).filter(([k]) => k !== 'codigo').map(([k, v]) => fila(ATR[k] || k, esc(v === true ? 'sí' : v))).join('')}
         ${fila('Andén', n.anden ? esc(n.anden) : null)}
-        ${fila('wheelchair_boarding', ['sin info', 'accesible', 'no accesible'][n.wb])}
-        ${fila('Coordenada', n.geo ? `${n.geo[0].toFixed(6)}, ${n.geo[1].toFixed(6)}` : '<span class="muted">sin coordenada (posición inferida)</span>')}
       </table>
-      <h3>Arcos conectados (${arcs.length})</h3>
+      ${n.wb ? `<div class="estado ${n.wb === 1 ? 'ok' : 'no'}">${icono(n.wb === 1 ? 'ok' : 'no', 14)} ${wb}</div>` : ''}
+      ${acciones(n.id)}
+      ${obs(n.id)}
+      <details open><summary>Arcos conectados (${arcs.length})</summary>
       <ul>${arcs.map(a => {
         const otro = a.de === n.id ? a.a : a.de;
         const flecha = a.bidir ? '↔' : a.de === n.id ? '→' : '←';
         return `<li data-k="arco" data-id="${esc(a.id)}"><span class="sw" style="background:${COLOR_MODO[a.modo]}"></span><span>${flecha} ${esc(N[otro]?.nombre || N[otro]?.etiqueta || otro)}<br><span class="muted">${esc(a.info.tipo)} · ${esc(a.id)}</span></span></li>`;
-      }).join('')}</ul></div>`;
+      }).join('')}</ul></details>
+      <details><summary>Atributos GTFS y decodificación</summary>
+      <table>
+        ${fila('Etiqueta decodificada', esc(n.etiqueta))}
+        ${fila('location_type', `${n.lt} · ${['Andén', 'Estación', 'Acceso', 'Nodo genérico', 'Zona de embarque'][n.lt]}`)}
+        ${Object.entries(n.attrs).filter(([k]) => k !== 'codigo').map(([k, v]) => fila(ATR[k] || k, esc(v === true ? 'sí' : v))).join('')}
+        ${fila('wheelchair_boarding', ['0 · sin info', '1 · accesible', '2 · no accesible'][n.wb])}
+        ${fila('Coordenada', n.geo ? `${n.geo[0].toFixed(6)}, ${n.geo[1].toFixed(6)}` : '<span class="muted">sin coordenada (posición inferida)</span>')}
+      </table></details></div>`;
   } else if (sel.kind === 'arco') {
     const a = est.arcos.find(x => x.id === sel.id);
     const nd = id => `<a data-k="nodo" data-id="${esc(id)}" style="color:var(--accent);cursor:pointer">${esc(N[id]?.nombre || N[id]?.etiqueta || id)}</a>`;
@@ -368,24 +399,36 @@ function inspector(sel) {
         ${fila('Desde', nd(a.de))}
         ${fila('Hasta', nd(a.a))}
         ${fila('Sentido', a.bidir ? 'Bidireccional ↔' : 'Unidireccional →')}
-        ${fila('pathway_mode', `${a.modo} · ${NOMBRE_MODO[a.modo]}`)}
-        ${fila('Largo (length)', a.largo != null ? fmt.m(a.largo) : null)}
-        ${fila('Tiempo (traversal_time)', a.tiempo != null ? fmt.s(a.tiempo) : null)}
-        ${fila('Peldaños (stair_count)', a.peldanos != null ? `${a.peldanos} ${a.peldanos > 0 ? '(sube)' : '(baja)'}` : null)}
-        ${fila('Pendiente máx.', a.pendiente)}
-        ${fila('Ancho mínimo', a.ancho != null ? fmt.m(a.ancho) : null)}
+        ${fila('Tiempo', a.tiempo != null ? fmt.s(a.tiempo) : null)}
+        ${fila('Largo', a.largo != null ? fmt.m(a.largo) : null)}
         ${fila('Desnivel', fmt.m(Math.abs(N[a.a].z - N[a.de].z)))}
+      </table>
+      ${acciones(a.id)}
+      ${obs(a.id)}
+      <details><summary>Atributos GTFS y decodificación</summary>
+      <table>
+        ${fila('pathway_mode', `${a.modo} · ${NOMBRE_MODO[a.modo]}`)}
+        ${fila('is_bidirectional', a.bidir ? '1' : '0')}
+        ${fila('length', a.largo != null ? fmt.m(a.largo) : null)}
+        ${fila('traversal_time', a.tiempo != null ? `${a.tiempo} s` : null)}
+        ${fila('stair_count', a.peldanos != null ? `${a.peldanos} ${a.peldanos > 0 ? '(sube)' : '(baja)'}` : null)}
+        ${fila('max_slope', a.pendiente)}
+        ${fila('min_width', a.ancho != null ? fmt.m(a.ancho) : null)}
         ${Object.entries(a.info).filter(([k]) => !['codigo', 'modo', 'tipo'].includes(k)).map(([k, v]) => fila(ATR[k] || k, esc(v))).join('')}
-      </table></div>`;
+      </table></details></div>`;
   } else if (sel.kind === 'anden') {
     const an = est.andenes.find(x => x.id === sel.id);
     const bas = est.nodos.filter(n => n.anden === an.id);
+    const fuente = { calle: 'según la avenida (trazados de bus)', trazado: 'según el trazado (shapes.txt)', manual: 'manual (ejes_manuales.csv)' }[an.eje_fuente] || 'shapes.txt';
     html = `<div class="insp"><div class="insp-tipo" style="color:${estado.red.lineas.find(l => l.id === an.linea)?.color}">Andén · ${an.linea}</div>
       <h2>${esc(an.nombre)}</h2><div class="id">${esc(an.id)}</div>
-      <table>${fila('Línea', an.linea)}${fila('Vía', an.via)}${fila('Nivel', esc(nivelNom(an.nivel)))}${fila('Cota', `${an.z.toFixed(1)} m`)}
-      ${fila('Orientación del eje', `${(Math.atan2(an.eje[0], an.eje[1]) * 180 / Math.PI).toFixed(0)}° (desde shapes.txt)`)}</table>
-      <h3>Zonas de embarque (${bas.length})</h3>
-      <ul>${bas.map(b => `<li data-k="nodo" data-id="${esc(b.id)}"><span class="sw" style="background:${COLOR_CAT.embarque}"></span>${esc(b.nombre)}</li>`).join('')}</ul></div>`;
+      <table>${fila('Línea', an.linea)}${fila('Vía', an.via)}${fila('Nivel', esc(nivelNom(an.nivel)))}${fila('Cota', `${an.z.toFixed(1)} m`)}</table>
+      ${acciones(an.id)}
+      ${obs(an.id)}
+      <details open><summary>Zonas de embarque (${bas.length})</summary>
+      <ul>${bas.map(b => `<li data-k="nodo" data-id="${esc(b.id)}"><span class="sw" style="background:${COLOR_CAT.embarque}"></span>${esc(b.nombre)}</li>`).join('')}</ul></details>
+      <details><summary>Geometría</summary>
+      <table>${fila('Orientación del eje', `${(Math.atan2(an.eje[0], an.eje[1]) * 180 / Math.PI).toFixed(0)}°`)}${fila('Fuente de la orientación', fuente)}${fila('Largo dibujado', fmt.m(an.largo))}</table></details></div>`;
   }
   body.innerHTML = html;
   const wasHidden = panel.hidden;
@@ -405,7 +448,53 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('click', e => { if (e.target.closest('[data-go="red"]')) irA(null); });
 
+// =================================================================== preferencias de interfaz
+function initInterfaz() {
+  pintarIconos();
+  const btnT = $('#btn-tema');
+  const pintarBtnTema = () => {
+    const t = document.documentElement.dataset.tema;
+    btnT.innerHTML = icono(t === 'oscuro' ? 'sol' : 'luna', 18);
+    btnT.title = t === 'oscuro' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
+  };
+  pintarBtnTema();
+  btnT.onclick = () => {
+    const t = document.documentElement.dataset.tema === 'oscuro' ? 'claro' : 'oscuro';
+    document.documentElement.dataset.tema = t;
+    try { localStorage.setItem('tema', t); } catch (e) { /* sin almacenamiento */ }
+    pintarBtnTema();
+    estado.mapa?.setTema(t);
+    estado.visor?.setTema(t);
+  };
+  const btnP = $('#btn-panel');
+  const aplicarPanel = oculto => {
+    document.body.classList.toggle('panel-oculto', oculto);
+    btnP.innerHTML = icono(oculto ? 'panel_abrir' : 'panel', 18);
+    btnP.setAttribute('aria-pressed', String(oculto));
+    setTimeout(() => { estado.mapa?.redimensionar(); estado.visor?.resize(); }, 0);
+  };
+  btnP.onclick = () => {
+    const oculto = !document.body.classList.contains('panel-oculto');
+    try { sessionStorage.setItem('panelOculto', oculto ? '1' : ''); } catch (e) { /* */ }
+    aplicarPanel(oculto);
+  };
+  let oculto = false;
+  try { oculto = sessionStorage.getItem('panelOculto') === '1'; } catch (e) { /* */ }
+  aplicarPanel(oculto);
+  // grupos de capas: recordar cuáles están abiertos
+  let grupos = {};
+  try { grupos = JSON.parse(localStorage.getItem('gruposCapas') || '{}'); } catch (e) { /* */ }
+  $$('details.grupo').forEach(d => {
+    if (d.dataset.grupo in grupos) d.open = grupos[d.dataset.grupo];
+    d.addEventListener('toggle', () => {
+      grupos[d.dataset.grupo] = d.open;
+      try { localStorage.setItem('gruposCapas', JSON.stringify(grupos)); } catch (e) { /* */ }
+    });
+  });
+}
+
 (async function main() {
+  initInterfaz();
   cargando(true);
   try {
     estado.red = await getJSON('data/red.json');
@@ -585,6 +674,7 @@ async function activarOD(origen) {
   const nom = id => estado.red.estaciones.find(e => e.id === id)?.nombre || id;
   $('#od-res').innerHTML = `
     <div class="od-leyenda"></div><div class="od-esc"><span>0</span><span>15 min</span><span>30 min</span><span>60+ min</span></div>
+    <div class="od-estados"><span><i style="background:var(--muted)"></i>Sin ruta${acc ? ' sin escaleras' : ''}</span><span><i style="border:2px solid var(--muted);background:transparent"></i>Sin datos</span><span><i style="background:var(--txt)"></i>Origen</span></div>
     <p style="margin:8px 0 2px"><b>${v.length}</b> de ${D.ids.length - 1} estaciones alcanzables${acc ? ' sin escaleras' : ''} · mediana <b>${minutos(v.sort((a, b) => a - b)[Math.floor(v.length / 2)])}</b> · máx. ${minutos(v[v.length - 1])}</p>
     ${acc && sinRuta.length ? `<p class="muted">Sin ruta sin escaleras (en gris en el mapa): ${sinRuta.map(nom).join(', ')}</p>` : ''}
     ${acc && !v.length ? '<p class="muted">La estación de origen no tiene ruta sin escaleras desde la calle hasta sus andenes.</p>' : ''}

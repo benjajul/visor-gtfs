@@ -3,31 +3,45 @@ import * as maplibregl from 'maplibre-gl';
 import { ACC_TXT, esc, fmt } from './estilos.js';
 import { edificiosDe, aGeoJSON } from './edificios.js';
 
-// Mapa base vectorial gratuito y sin API key (OpenFreeMap, datos © OpenStreetMap)
-const ESTILO_BASE = 'https://tiles.openfreemap.org/styles/dark';
-
-const ESTILO_OFFLINE = {
-  version: 8,
-  sources: {},
-  layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#0e141b' } }],
+// Mapa base vectorial gratuito y sin API key (OpenFreeMap, datos © OpenStreetMap).
+// Tema claro: "positron"; tema oscuro: "dark".
+const ESTILO_BASE = { claro: 'https://tiles.openfreemap.org/styles/positron', oscuro: 'https://tiles.openfreemap.org/styles/dark' };
+const PALETA = {
+  claro: { nucleo: '#ffffff', texto: '#202b36', halo: '#ffffff', accTexto: '#0f766e', borde: '#ffffff', fondo: '#eef1f4', sinRuta: '#9aa4b1' },
+  oscuro: { nucleo: '#0b0f14', texto: '#e6edf3', halo: '#0b0f14', accTexto: '#7ee2a8', borde: '#0b0f14', fondo: '#0e141b', sinRuta: '#3a3f47' },
 };
+const temaActual = () => (document.documentElement.dataset.tema === 'oscuro' ? 'oscuro' : 'claro');
+const offline = tema => ({ version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': PALETA[tema].fondo } }], _offline: true });
 
-async function cargarEstilo() {
+async function cargarEstilo(tema) {
   try {
     const ctl = new AbortController();
     const t = setTimeout(() => ctl.abort(), 4000);
-    const r = await fetch(ESTILO_BASE, { signal: ctl.signal });
+    const r = await fetch(ESTILO_BASE[tema], { signal: ctl.signal });
     clearTimeout(t);
     if (!r.ok) throw new Error(r.status);
     return await r.json();
   } catch (e) {
     console.warn('Mapa base no disponible (sin conexión). Se usa fondo liso.', e);
-    return ESTILO_OFFLINE;
+    return offline(tema);
   }
 }
 
+/** Color de relleno de las estaciones: hover, origen, isócrona, sin ruta o núcleo neutro. */
+function colorEstacion(P) {
+  return ['case',
+    ['boolean', ['feature-state', 'hover'], false], '#2563eb',
+    ['boolean', ['feature-state', 'origen'], false], P.texto,
+    ['>=', ['coalesce', ['feature-state', 't'], -2], 0],
+    ['interpolate', ['linear'], ['feature-state', 't'], 0, '#2ecc71', 900, '#f1c40f', 1800, '#e67e22', 3600, '#c0392b'],
+    ['==', ['coalesce', ['feature-state', 't'], -2], -1], P.sinRuta,
+    P.nucleo];
+}
+
 export async function crearMapa(contenedor, red, { onSelect, tiempoDe }) {
-  const estilo = await cargarEstilo();
+  let tema = temaActual();
+  let P = PALETA[tema];
+  const estilo = await cargarEstilo(tema);
   const fuente = (estilo.layers.find(l => l.layout && l.layout['text-font']) || {}).layout?.['text-font'];
   const map = new maplibregl.Map({
     container: contenedor, style: estilo, center: [-70.62, -33.46], zoom: 11.2,
@@ -110,32 +124,26 @@ export async function crearMapa(contenedor, red, { onSelect, tiempoDe }) {
   map.addLayer({ id: 'lineas-glow', type: 'line', source: 'lineas', paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 6, 15, 16], 'line-opacity': 0.18, 'line-blur': 4 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
   map.addLayer({ id: 'lineas', type: 'line', source: 'lineas', paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 2.2, 15, 6] }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
   map.addLayer({ id: 'conn', type: 'line', source: 'conn', minzoom: 14.5, paint: { 'line-color': '#2ecc71', 'line-width': 1, 'line-dasharray': [2, 2], 'line-opacity': 0.7 } });
-  map.addLayer({ id: 'acc', type: 'circle', source: 'acc', minzoom: 14.5, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 14.5, 3, 18, 7], 'circle-color': '#2ecc71', 'circle-stroke-color': '#0b0f14', 'circle-stroke-width': 1.5 } });
+  map.addLayer({ id: 'acc', type: 'circle', source: 'acc', minzoom: 14.5, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 14.5, 3, 18, 7], 'circle-color': '#2ecc71', 'circle-stroke-color': P.borde, 'circle-stroke-width': 1.5 } });
   map.addLayer({
     id: 'est', type: 'circle', source: 'est',
     paint: {
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, ['case', ['>', ['get', 'n'], 1], 5, 3.5], 15, ['case', ['>', ['get', 'n'], 1], 13, 9]],
-      'circle-color': ['case',
-        ['boolean', ['feature-state', 'hover'], false], '#4fc3f7',
-        ['boolean', ['feature-state', 'origen'], false], '#ffffff',
-        ['>=', ['coalesce', ['feature-state', 't'], -2], 0],
-        ['interpolate', ['linear'], ['feature-state', 't'], 0, '#2ecc71', 900, '#f1c40f', 1800, '#e67e22', 3600, '#c0392b'],
-        ['==', ['coalesce', ['feature-state', 't'], -2], -1], '#3a3f47',
-        '#0b0f14'],
+      'circle-color': colorEstacion(P),
       'circle-stroke-color': ['get', 'color'],
       'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 10, 2, 15, 4],
     },
   });
-  if (fuente && estilo !== ESTILO_OFFLINE) {
+  if (fuente && !estilo._offline) {
     map.addLayer({
       id: 'est-lbl', type: 'symbol', source: 'est', minzoom: 12.2,
       layout: { 'text-field': ['get', 'nombre'], 'text-font': fuente, 'text-size': ['interpolate', ['linear'], ['zoom'], 12, 10.5, 16, 14], 'text-offset': [0, 1.3], 'text-anchor': 'top', 'text-optional': true },
-      paint: { 'text-color': '#e6edf3', 'text-halo-color': '#0b0f14', 'text-halo-width': 1.6 },
+      paint: { 'text-color': P.texto, 'text-halo-color': P.halo, 'text-halo-width': 1.6 },
     });
     map.addLayer({
       id: 'acc-lbl', type: 'symbol', source: 'acc', minzoom: 16.3,
       layout: { 'text-field': ['get', 'nombre'], 'text-font': fuente, 'text-size': 11, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-optional': true },
-      paint: { 'text-color': '#7ee2a8', 'text-halo-color': '#0b0f14', 'text-halo-width': 1.4 },
+      paint: { 'text-color': P.accTexto, 'text-halo-color': P.halo, 'text-halo-width': 1.4 },
     });
   }
 
@@ -176,23 +184,56 @@ export async function crearMapa(contenedor, red, { onSelect, tiempoDe }) {
   map.on('click', 'est', ev => onSelect(ev.features[0].properties.id));
   map.on('click', 'acc', ev => onSelect(ev.features[0].properties.est));
 
-  return {
+  const PROPIAS = new Set(['lineas', 'est', 'acc', 'conn', 'radio300', 'edificios']);
+  let ultimoIso = [null, null];
+  let ultimoFiltro = null;
+  const api = {
     map,
+    /** Cambia el mapa base al tema indicado conservando las capas propias. */
+    async setTema(t) {
+      if (t === tema) return;
+      tema = t; P = PALETA[t];
+      const nuevo = await cargarEstilo(t);
+      if (nuevo._offline) return;
+      const fuenteNueva = (nuevo.layers.find(l => l.layout && l.layout['text-font']) || {}).layout?.['text-font'];
+      map.setStyle(nuevo, {
+        transformStyle: (prev, next) => {
+          const fuentes = { ...next.sources };
+          for (const k of PROPIAS) if (prev.sources[k]) fuentes[k] = prev.sources[k];
+          const propias = prev.layers.filter(l => PROPIAS.has(l.source)).map(l => {
+            if (l.type === 'symbol' && fuenteNueva) l = { ...l, layout: { ...l.layout, 'text-font': fuenteNueva } };
+            return l;
+          });
+          return { ...next, sources: fuentes, layers: [...next.layers, ...propias] };
+        },
+      });
+      map.once('style.load', () => {
+        map.setPaintProperty('est', 'circle-color', colorEstacion(P));
+        map.setPaintProperty('acc', 'circle-stroke-color', P.borde);
+        if (map.getLayer('est-lbl')) { map.setPaintProperty('est-lbl', 'text-color', P.texto); map.setPaintProperty('est-lbl', 'text-halo-color', P.halo); }
+        if (map.getLayer('acc-lbl')) { map.setPaintProperty('acc-lbl', 'text-color', P.accTexto); map.setPaintProperty('acc-lbl', 'text-halo-color', P.halo); }
+        api.isocronas(ultimoIso[0], ultimoIso[1], false);
+        api.filtrar(ultimoFiltro);
+      });
+    },
     volarA(id) {
       const e = byId[id];
       if (e) map.flyTo({ center: [e.geo[1], e.geo[0]], zoom: 16.2, pitch: 55, speed: 1.6 });
     },
-    isocronas(tiempos, origen) {
+    isocronas(tiempos, origen, mover = true) {
+      ultimoIso = [tiempos, origen];
       red.estaciones.forEach((e, i) => {
         const t = tiempos ? tiempos[e.id] : undefined;
         map.setFeatureState({ source: 'est', id: i }, { t: t === undefined ? -2 : t === null ? -1 : t, origen: !!tiempos && e.id === origen });
       });
-      if (tiempos && origen) { const e = byId[origen]; map.easeTo({ center: [e.geo[1], e.geo[0]], zoom: Math.min(map.getZoom(), 11.2), pitch: 0 }); }
+      if (mover && tiempos && origen) { const e = byId[origen]; map.easeTo({ center: [e.geo[1], e.geo[0]], zoom: Math.min(map.getZoom(), 11.2), pitch: 0 }); }
     },
     filtrar(ids) {
+      ultimoFiltro = ids;
       const f = ids ? ['in', ['get', 'id'], ['literal', [...ids]]] : null;
       for (const l of ['est', 'est-lbl']) if (map.getLayer(l)) map.setFilter(l, f);
     },
     redimensionar() { map.resize(); },
   };
+  return api;
 }

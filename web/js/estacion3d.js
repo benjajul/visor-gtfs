@@ -11,9 +11,13 @@ const COLOR_NIVEL = ['#4fc3f7', '#7e8cf7', '#b388ff', '#f78fb3', '#feca57', '#1d
 // Teselas raster de OpenStreetMap (sin API key). Se oscurecen en el navegador para
 // combinar con el tema del visor. Respetar la política de uso de OSM: uso liviano/local.
 const TILE_URL = (z, x, y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
-const FILTRO_OSCURO = 'invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.85) saturate(0.35)';
+const FILTRO_TESELA = {
+  oscuro: 'invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.85) saturate(0.35)',
+  claro: 'saturate(0.45) brightness(1.04) contrast(0.92)',
+};
+const FONDO = { oscuro: '#0b0f14', claro: '#e8edf2' };
 
-function cargarTeselaOscura(url) {
+function cargarTesela(url, tema) {
   return new Promise((ok, fail) => {
     const img = new Image();
     img.crossOrigin = 'anonymous';
@@ -21,7 +25,7 @@ function cargarTeselaOscura(url) {
       const c = document.createElement('canvas');
       c.width = img.width; c.height = img.height;
       const g = c.getContext('2d');
-      g.filter = FILTRO_OSCURO;
+      g.filter = FILTRO_TESELA[tema] || 'none';
       g.drawImage(img, 0, 0);
       const t = new THREE.CanvasTexture(c);
       t.colorSpace = THREE.SRGBColorSpace;
@@ -113,8 +117,9 @@ export class Visor3D {
     contenedor.appendChild(l.domElement);
 
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color('#0b0f14');
-    this.scene.fog = new THREE.Fog('#0b0f14', 400, 1400);
+    this.tema = document.documentElement.dataset.tema === 'oscuro' ? 'oscuro' : 'claro';
+    this.scene.background = new THREE.Color(FONDO[this.tema]);
+    this.scene.fog = new THREE.Fog(FONDO[this.tema], 400, 1400);
     this.camera = new THREE.PerspectiveCamera(42, 1, 0.5, 5000);
     this.controls = new OrbitControls(this.camera, r.domElement);
     this.controls.enableDamping = true;
@@ -163,6 +168,13 @@ export class Visor3D {
   }
 
   setVex(v) { this.vex = v; this.construir(); }
+  /** Tema claro/oscuro: fondo, niebla y teselas del mapa en superficie. */
+  setTema(t) {
+    if (t === this.tema) return;
+    this.tema = t;
+    this.scene.background.set(FONDO[t]); this.scene.fog.color.set(FONDO[t]);
+    if (this.est) this.construir();
+  }
   setOpt(k, v) {
     this.opts[k] = v;
     if (k === 'criticos') this._resaltar(this.sel);
@@ -439,10 +451,11 @@ export class Visor3D {
         m.renderOrder = -2;
         g.add(m);
         const url = TILE_URL(z, tx, ty);
-        const cached = this.tilesCache.get(url);
+        const clave = `${this.tema}|${url}`;
+        const cached = this.tilesCache.get(clave);
         const apply = t => { mat.map = t; mat.opacity = 0.75; mat.needsUpdate = true; };
         if (cached) apply(cached);
-        else cargarTeselaOscura(url).then(t => { t.anisotropy = 8; this.tilesCache.set(url, t); apply(t); }).catch(() => {});
+        else cargarTesela(url, this.tema).then(t => { t.anisotropy = 8; this.tilesCache.set(clave, t); apply(t); }).catch(() => {});
       }
     }
   }
@@ -543,7 +556,7 @@ export class Visor3D {
     const mat = new THREE.MeshStandardMaterial({ color: '#9fb3c8', roughness: 0.9, metalness: 0, transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide });
     const m = new THREE.Mesh(geo, mat); m.renderOrder = 2;
     g.add(m);
-    const aristas = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 35), new THREE.LineBasicMaterial({ color: '#cfe0f0', transparent: true, opacity: 0.22 }));
+    const aristas = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 35), new THREE.LineBasicMaterial({ color: this.tema === 'oscuro' ? '#cfe0f0' : '#64748b', transparent: true, opacity: this.tema === 'oscuro' ? 0.22 : 0.3 }));
     g.add(aristas);
     // círculo de 300 m
     const ring = new THREE.Mesh(new THREE.RingGeometry(299, 301.5, 128), new THREE.MeshBasicMaterial({ color: '#4fc3f7', transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false }));
