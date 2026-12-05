@@ -189,6 +189,7 @@ export async function crearMapa(contenedor, red, { onSelect, tiempoDe }) {
   let ultimoFiltro = null;
   const api = {
     map,
+    sinBase: !!estilo._offline,
     /** Cambia el mapa base al tema indicado conservando las capas propias. */
     async setTema(t) {
       if (t === tema) return;

@@ -44,24 +44,26 @@ Estado: 🟡 en stand-by · 🔵 en curso · ✅ hecho
 | 🟡 | Esquemas en el sitio público | No se publican por defecto (son planos de Metro). Decidir si se activan con `PUBLICAR_ESQUEMAS=si`. | Publicación web, 5 dic |
 | 🟡 | Capa de hallazgos | Marcar en el mapa y en el 3D las estaciones y elementos con hallazgos de la revisión. | Fin de la revisión |
 
-## Rediseño de interfaz (propuesta del 5 dic)
+## Rediseño de interfaz
 
-Primera etapa aplicada (sin cambios estructurales): tokens y tema claro/oscuro, Inter e iconos Lucide locales,
-capas agrupadas y plegables, barra compacta de vistas, inspector progresivo (resumen → atributos GTFS),
-etiquetas Oficial/Modelado/Simulado, estados sin solo color, filtro de severidad en Calidad, panel ocultable,
-reorganización básica para tablet y móvil, y prueba de flujos `herramientas/prueba_flujos.py`.
+Aplicado el 5 dic (propuesta UX + documento maestro v2, etapas 1–7): ver `docs/rediseno.md`.
+Quedan en espera:
 
 | Estado | Tema | Detalle | Origen |
 |---|---|---|---|
-| 🟡 | Cinco espacios de trabajo | Red · Estación 3D · Rutas y accesibilidad · Servicio · Calidad GTFS con navegación lateral (hoy: vista Red + pestañas de estación). Cambio estructural. | Propuesta, §4 |
-| 🟡 | Contexto persistente entre espacios | Estación activa, selección, filtros y capas compartidos al cambiar de espacio; recordar capas por sesión. | Propuesta, §4 |
-| 🟡 | Paneles redimensionables | Arrastrar el borde del panel y del inspector; recordar el ancho. | Propuesta, §4 |
-| 🟡 | Barra de estado | Escala, coordenadas, estado de carga y leyenda en una franja inferior. | Propuesta, §4 |
-| 🟡 | Calidad a nivel red | Lista de observaciones de todas las estaciones con filtros por severidad, categoría y estación. | Propuesta, §5 |
-| 🟡 | Vínculo servicio ↔ 3D | Clic en una fila de "Tiempo hasta el tren" resalta el acceso y el andén en el modelo. | Propuesta, §5 |
-| 🟡 | Alternativa tabular del mapa OD | Tabla ordenable de tiempos por estación junto al mapa de colores. | Propuesta, §6 |
-| 🟡 | Móvil avanzado | Bottom sheet arrastrable con alturas fijas y navegación inferior; menos etiquetas 3D en pantallas chicas. | Propuesta, §6 |
-| 🟡 | Auditoría con usuarios | Validar flujos críticos con personas usuarias antes de la reorganización estructural. | Propuesta, §8 |
+| 🟡 | Paneles redimensionables | Arrastrar el borde del panel y del inspector; recordar el ancho. | Propuesta §4 · Maestro §3 |
+| 🟡 | Barra de estado completa | Agregar escala y coordenadas del cursor (hoy: feed, modo activo, mensajes y ayuda). | Maestro §3 |
+| 🟡 | Persistencia de capas y cámara | Decidir si capas, separación y cámara se mantienen al cambiar de estación. | Maestro §15 (pendiente antes de programar) |
+| 🟡 | Comportamiento del inspector al cambiar de espacio | Hoy se mantiene abierto; definir si se cierra en Servicio/Calidad. | Maestro §15 |
+| 🟡 | Ancho mínimo útil del lienzo | Definir y aplicar un mínimo para mapa y 3D con ambos paneles abiertos. | Maestro §15 |
+| 🟡 | Calidad a nivel red | Bandeja de observaciones de todas las estaciones con filtros por severidad, categoría y estación. | Propuesta §5 |
+| 🟡 | Vínculo servicio ↔ 3D | Clic en una fila de "Tiempo hasta el tren" resalta el acceso y el andén en el modelo. | Propuesta §5 · Maestro §7 |
+| 🟡 | Alternativa tabular del mapa OD | Tabla ordenable de tiempos por estación junto al mapa de colores. | Propuesta §6 · Maestro §9 |
+| 🟡 | Matriz como fichas en móvil | En pantallas chicas, fichas por andén en vez de tabla con desplazamiento. | Maestro §9 |
+| 🟡 | Hoja inferior arrastrable | Alturas fijas (cerrada/media/completa) con gesto en móvil. | Maestro §9 |
+| 🟡 | Separar app.js en módulos | Navegación/estado, paneles, vista red, vista estación e inspector, sin cambiar lógica. | Maestro §10 |
+| 🟡 | Pruebas con usuarios y lector de pantalla | Validar flujos críticos con personas usuarias, teclado y lector de pantalla reales. | Propuesta §8 · Maestro §15 |
+| 🟡 | Medición de rendimiento | Carga inicial, apertura de estación, cambio de capas y fluidez de cámara contra la línea base. | Maestro §13 |
 
 ## Análisis
 
@@ -84,6 +86,6 @@ reorganización básica para tablet y móvil, y prueba de flujos `herramientas/p
 | ✅ | Equipos críticos para la accesibilidad | 2 dic |
 | ✅ | Edificios OSM 300 m | 2 dic |
 | ✅ | Mapa circular, pasillos sin cruzar vías | 5 dic |
-| ✅ | Rediseño etapa 1 (estética sin cambios estructurales) | 5 dic |
+| ✅ | Rediseño etapas 1–7: sistema visual, rail de espacios, barra de estado, Red con modo de análisis, Resumen, capas en 6 grupos, inspector por secciones, casos de borde de rutas, Calidad con filtros, responsive y pruebas | 5 dic |
 | ✅ | Tránsito simulado (autos por sentido OSM, micros por trazado y frecuencia GTFS) y preparación para GitHub Pages | 5 dic |
 | ✅ | Conexiones con buses (150 m), transfers simulados (`simulado/`), tiempo hasta el tren, accesibilidad punta a punta (matriz OD) | 5 dic |

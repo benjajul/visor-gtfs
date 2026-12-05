@@ -585,7 +585,7 @@ export class Visor3D {
     if (this.grpBus) {
       const vb = this.opts.buses && calleVisible;
       this.grpBus.visible = vb;
-      this.grpBus.traverse(o => { if (o.isCSS2DObject) o.element.style.display = vb && this.opts.etiquetas ? '' : 'none'; });
+      this.grpBus.traverse(o => { if (o.isCSS2DObject) { const on = vb && this.opts.etiquetas; o.visible = on; o.element.style.display = on ? '' : 'none'; } });
     }
     this.transito.group.visible = this.opts.transito && calleVisible;
     if (this.grpCrit) {

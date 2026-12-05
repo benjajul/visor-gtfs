@@ -58,6 +58,16 @@ activa sola) y `.vscode/tasks.json` trae las tareas *0 · Instalar*, *1 · Gener
 > El mapa base (OpenFreeMap) y el plano de calles bajo cada estación (OpenStreetMap) son gratuitos, sin API key, y
 > requieren internet; sin conexión el visor funciona igual, con fondo liso.
 
+## Interfaz
+
+Rail de espacios a la izquierda: **Red** · **Resumen** · **Modelo 3D** · **Rutas** · **Servicio** ·
+**Calidad** · **Esquema**. El espacio elegido se mantiene al volver a la red y reabrir la estación.
+Panel contextual, lienzo (mapa o modelo), inspector a la derecha y barra de estado abajo.
+Tema oscuro por defecto, claro con el botón ☀/☾. Ayuda con el botón ⓘ; atajos: `/` busca,
+`Esc` limpia la selección, cierra el esquema y luego vuelve a la red.
+Detalle del rediseño en [docs/rediseno.md](docs/rediseno.md) y contexto general en
+[docs/CONTEXTO.md](docs/CONTEXTO.md).
+
 ## Qué se ve
 
 **Mapa de red**: líneas (desde `shapes.txt`), estaciones (nodos padre,
@@ -103,7 +113,7 @@ clic derecho + arrastrar.
 - **Calidad**: observaciones automáticas por estación (clic = ubicar el elemento).
 - **Inspector**: clic en cualquier nodo, arco o andén muestra sus atributos GTFS
   y la decodificación de su código.
-- `Esc` vuelve al mapa. URL directa: `http://localhost:8000/#/estacion/BA-BQ`.
+- `Esc` limpia la selección y luego vuelve al mapa. URL directa: `http://localhost:8000/#/estacion/BA-BQ`.
 
 ## Capa de servicio (horarios, buses y viajes)
 

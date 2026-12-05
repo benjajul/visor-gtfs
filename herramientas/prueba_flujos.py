@@ -1,15 +1,24 @@
 """
-Prueba de no regresión de los 11 flujos críticos de la interfaz (propuesta de rediseño, sección 8).
+Pruebas de no regresión de la interfaz (documento maestro de rediseño v2, secciones 12 y 13).
+
+  1. Los 11 flujos críticos (buscar, filtros, tiempos OD, matriz, equipos críticos, rutas,
+     inspector, servicio, calidad, esquema y PNG).
+  2. Criterios de aceptación del rediseño (KPIs clicables, estados vacíos, modo de análisis,
+     espacios de estación, casos de borde de rutas, Esc por pasos, tema).
 
 Requiere (solo para desarrollo, dentro del .venv):
     pip install playwright && python -m playwright install chromium
 Uso, con el visor corriendo (iniciar.bat o python serve.py --port 8765):
     python herramientas/prueba_flujos.py [URL]
 """
-import asyncio, sys
+import asyncio
+import sys
 from playwright.async_api import async_playwright
+
 URL = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8765/'
-async def main():
+
+
+async def flujos_criticos():
     res = []
     async with async_playwright() as p:
         b = await p.chromium.launch()
@@ -31,7 +40,7 @@ async def main():
         await ok('2 filtros', n0 > n1 >= n2)
         await pg.select_option('#filtro-linea', ''); await pg.click('#filtro-acc [data-v=""]')
         # 3 OD
-        await pg.select_option('#od-origen', 'LH-HE'); await pg.wait_for_timeout(1500)
+        await pg.click('#od-activar'); await pg.select_option('#od-origen', 'LH-HE'); await pg.wait_for_timeout(1500)
         t1 = await pg.inner_text('#od-res')
         await pg.select_option('#od-periodo', 'valle'); await pg.check('#od-acc'); await pg.wait_for_timeout(800)
         t2 = await pg.inner_text('#od-res')
@@ -71,7 +80,78 @@ async def main():
             await pg.click('#btn-png')
         await ok('11 PNG', (await d.value).suggested_filename.endswith('.png'))
         await b.close()
-    for n, v in res: print(('OK    ' if v else 'FALLA ') + n)
-    print('errores JS:', errs or 'ninguno')
-    sys.exit(0 if all(v for _, v in res) and not errs else 1)
-asyncio.run(main())
+    return res, errs
+
+
+async def criterios_aceptacion():
+    res=[]
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        pg = await b.new_page(viewport={'width':1500,'height':900}); errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
+        ok=lambda n,c: res.append((n,bool(c)))
+        await pg.goto(URL); await pg.wait_for_timeout(2500)
+        # KPI clicable y estado vacío
+        await pg.click('[data-filtro=problemas]'); await pg.wait_for_timeout(200)
+        n1 = await pg.locator('#lista-est li').count()
+        await pg.select_option('#filtro-linea','L4A'); await pg.click('#filtro-acc [data-v=parcial]'); await pg.wait_for_timeout(200)
+        vac = await pg.locator('#lista-vacia').is_visible()
+        await pg.click('#vacio-limpiar'); await pg.wait_for_timeout(200)
+        ok('KPI filtra + vacío + limpiar', n1>0 and vac and await pg.locator('#lista-est li').count()==126)
+        # OD quitar
+        await pg.click('#od-activar'); await pg.select_option('#od-origen','BA-BQ'); await pg.wait_for_timeout(800)
+        m1 = await pg.inner_text('#sb-modo')
+        await pg.click('#od-limpiar'); await pg.wait_for_timeout(300)
+        ok('OD modo + quitar', 'Análisis' in m1 and await pg.locator('#od-activar').is_visible() and (await pg.inner_text('#sb-modo'))=='Red')
+        # rail deshabilitado sin estación
+        ok('rail deshabilitado sin estación', await pg.locator('.rail-btn[data-tab=ruta]').is_disabled())
+        # abrir, ir a Calidad, volver a red, volver por rail
+        await pg.goto(URL+'#/estacion/PZ-PZA'); await pg.wait_for_timeout(4000)
+        await pg.click('.rail-btn[data-tab=calidad]'); await pg.click('.rail-btn[data-espacio=red]'); await pg.wait_for_timeout(800)
+        await pg.click('.rail-btn[data-tab=calidad]'); await pg.wait_for_timeout(3000)
+        ok('persistencia estación+espacio', 'PZ-PZA' in pg.url and await pg.locator('[data-pane=calidad]').is_visible())
+        # Rutas: origen = destino y sin ruta accesible
+        await pg.click('.rail-btn[data-tab=ruta]')
+        o = await pg.eval_on_selector('#ruta-o', 'e=>e.value')
+        await pg.select_option('#ruta-d', o); await pg.click('#btn-ruta'); await pg.wait_for_timeout(200)
+        ok('origen=destino', 'recorrido nulo' in await pg.inner_text('#ruta-res'))
+        await pg.select_option('#ruta-o', ''); 
+        ok('calcular deshabilitado incompleto', await pg.locator('#btn-ruta').is_disabled())
+        # Restablecer + Esc por pasos
+        await pg.click('.rail-btn[data-tab=capas]'); await pg.dblclick('#niveles li >> nth=0'); await pg.wait_for_timeout(400)
+        await pg.click('#btn-reset'); await pg.wait_for_timeout(300)
+        ok('restablecer', await pg.locator('#niveles li.off').count()==0)
+        await pg.click('.rail-btn[data-tab=calidad]'); q = pg.locator('#qa-lista .loc')
+        if await q.count(): await q.first.click(); await pg.wait_for_timeout(500)
+        await pg.mouse.click(5,5)  # foco fuera de inputs
+        await pg.keyboard.press('Escape'); await pg.wait_for_timeout(200)
+        st1 = await pg.locator('#inspector').is_hidden()
+        await pg.keyboard.press('Escape'); await pg.wait_for_timeout(800)
+        ok('Esc por pasos', st1 and await pg.locator('#vista-red').is_visible())
+        # '/' busca, Esc en el campo no navega
+        await pg.keyboard.press('/'); f = await pg.evaluate('document.activeElement.id')
+        ok('atajo /', f=='buscar')
+        # esquema ausente
+        await pg.goto(URL+'#/estacion/SL'); await pg.wait_for_timeout(3000)
+        await pg.click('.rail-btn[data-tab=esquema]')
+        ok('esquema ausente', await pg.locator('#esq-vacio').is_visible())
+        # tema
+        await pg.click('#btn-tema'); await pg.wait_for_timeout(500)
+        ok('cambio de tema', await pg.evaluate("document.documentElement.dataset.tema")=='claro')
+        await b.close()
+    return res, errs
+
+
+async def main():
+    todo_ok = True
+    for titulo, f in (('Flujos críticos', flujos_criticos), ('Criterios de aceptación', criterios_aceptacion)):
+        res, errs = await f()
+        print(f'\n== {titulo} ==')
+        for n, v in res:
+            print(('OK    ' if v else 'FALLA ') + n)
+        print('errores JS:', errs or 'ninguno')
+        todo_ok &= all(v for _, v in res) and not errs
+    sys.exit(0 if todo_ok else 1)
+
+
+if __name__ == '__main__':
+    asyncio.run(main())

@@ -1,0 +1,115 @@
+# Contexto del proyecto · Pathways 3D Metro de Santiago
+
+Documento para retomar el trabajo en cualquier sesión. Resume qué es el proyecto, dónde está,
+cómo se trabaja, qué se decidió y qué falta. Actualizado: 5 de diciembre de 2026.
+
+## Qué es
+
+Visor web que convierte los *pathways* del GTFS del Metro de Santiago (`pathways.txt`, `stops.txt`,
+`levels.txt`) en un **modelo 3D navegable de cada estación** y un **mapa de red**, con análisis de
+rutas, accesibilidad sin escaleras, equipos críticos, calidad del feed, servicio (horarios, buses,
+combinaciones) y tiempos de viaje puerta a puerta entre estaciones.
+
+## Dónde está
+
+| Qué | Dónde |
+|---|---|
+| Carpeta de trabajo | `C:\Users\benja\OneDrive\Documents\modelo gtfs` (Windows, VS Code, Python) |
+| Repositorio | https://github.com/benjajul/visor-gtfs (público, rama `main`) |
+| Sitio publicado | https://benjajul.github.io/visor-gtfs/ (GitHub Pages, flujo `.github/workflows/pages.yml`) |
+| Feed | `GTFS_20261114_v2/` (V171.20261114, vigente 14-nov a 31-dic-2026) |
+
+Para publicar: `git add .` → `git commit -m "…"` → `git push`; Pages se actualiza en 1–2 minutos
+(recargar con Ctrl+F5). Detalle en `DESPLIEGUE.md`.
+
+## Instrucciones permanentes del usuario
+
+- **Siempre trabajar en un entorno virtual** (`.venv`); nunca instalar librerías en el Python base.
+- **El GTFS manda**: los pathways están mejor construidos que los esquemas oficiales; los esquemas
+  sirven de orientación. Solo se marca como error lo que es inconsistente dentro del propio GTFS;
+  lo que el esquema muestra distinto queda «a verificar».
+- **Descansos**: escaleras o ascensores con ambos extremos en el mismo nivel son descansos
+  intermedios (criterio de modelamiento), no errores. Se dibujan a su altura real.
+- **Lo geolocalizado no se mueve**; la orientación de andenes sigue la avenida (L4/L4A Vespucio,
+  L5 Vicuña Mackenna) cuando corresponde.
+- **Datos simulados aparte y rotulados**: `simulado/transfers.txt` solo para cálculo de tiempos;
+  el tránsito del 3D es ilustrativo.
+- **Registro de stand-by**: toda sugerencia no incorporada se anota en `docs/pendientes.md`
+  y se mantiene al día. No retomar un pendiente sin confirmación.
+- Idioma: español de Chile.
+
+## Arquitectura
+
+```
+pipeline/            Python (numpy, pymupdf) — GTFS → JSON por estación
+  tipologia.py       decodifica los códigos de nodos y arcos (ESCN, ESC, ASC, PLA, ZP/ZNP, BU/BS, PMRE/PMRS, PDS…)
+  layout.py          cotas por mínimos cuadrados (stair_count), planta por stress majorization,
+                     lado de vía, descansos, eje de calle desde trazados de bus
+  build.py           orquesta, accesibilidad, equipos críticos, calidad (QA) → web/data
+  servicio.py        horarios (LJ/L), esperas, buses a 150 m, trazados de bus, transfers simulados, matriz OD
+  ejes_manuales.csv  orientación manual de andenes
+web/                 sitio estático, JS modular sin compilación
+  js/app.js          orquestación de interfaz y estado (fuente de verdad única)
+  js/mapa.js         MapLibre (OpenFreeMap), isócronas, edificios, tema del mapa base
+  js/estacion3d.js   three.js: modelo, capas, selección, cámara, PNG, tema
+  js/transito.js     autos (OSM oneway) y micros (shapes + frequencies) simulados
+  js/grafo.js        Dijkstra de rutas
+  js/estilos.js      catálogo semántico (colores y nombres de categorías y modos)
+  js/edificios.js · js/calles.js · js/iconos.js (Lucide local)
+  vendor/            three.js, MapLibre, Inter (todo local, sin CDN)
+  data/              generado: red.json, estaciones/, servicio/, od.json, edificios/, calles/, esquemas/
+herramientas/        descargas OSM (edificios, calles), esquemas, prueba_flujos.py, vscode-tasks.json, github-pages.yml
+revision/            informe de revisión contra esquemas oficiales (hallazgos)
+simulado/            transfers.txt y detalle (no oficiales)
+docs/                CONTEXTO.md (este), pendientes.md, rediseno.md
+```
+
+Scripts de Windows: `instalar.bat`, `iniciar.bat`, `esquemas.bat`, `edificios.bat`, `calles.bat`,
+`publicar.bat` (copia el flujo de Pages a `.github/workflows`).
+
+Comandos clave:
+
+```powershell
+.venv\Scripts\python -m pipeline.build              # todo (incluye servicio)
+.venv\Scripts\python -m pipeline.servicio           # solo capa de servicio
+.venv\Scripts\python serve.py                       # visor en http://localhost:8000
+.venv\Scripts\python herramientas\prueba_flujos.py  # regresión de interfaz (requiere playwright)
+```
+
+## Convenciones del dato
+
+- `location_type` 0–4; `pathway_mode` 1 pasillo · 2 escalera · 3 pasillo móvil · 4 mecánica ·
+  5 ascensor · 6 torniquete · 7 puerta de salida.
+- `stair_count` positivo = sube de *from* a *to*; cotas por `level_index` + peldaños.
+- Ruta sin escaleras = excluye modos 2 y 4.
+- Servicio de Metro en día laboral: `LJ` para L1, L2, L4, L5 y `L` para L3, L4A, L6; buses `L` con
+  `frequencies.txt`. Espera media = E[g²] / 2E[g]. Matriz OD con modelo de líneas comunes
+  (Ruta Roja/Verde) y tiempos de viaje con detención.
+
+## Interfaz (después del rediseño del 5 dic)
+
+Rail de espacios: **Red** · **Resumen** · **Modelo 3D** · **Rutas** · **Servicio** · **Calidad** ·
+**Esquema**; panel contextual a la izquierda, lienzo al centro, inspector a la derecha, barra de
+estado abajo. Tema oscuro por defecto (paleta del documento maestro v2), claro opcional.
+Etiquetas de origen: GTFS (oficial) · Modelado · Simulado. Detalle y matriz de preservación en
+`docs/rediseno.md`.
+
+## Historia resumida
+
+| Fecha | Hito |
+|---|---|
+| nov–2 dic | Pipeline, visor 3D, mapa de red, revisión de toda la red contra esquemas (L1–L6) e informe. |
+| 2 dic | Despliegue local con `.venv`; descansos; equipos críticos; edificios OSM 300 m; orientación por avenida. |
+| 5 dic | Mapa circular; pasillos sin cruzar vías; capa de servicio (buses, transfers simulados, tiempo hasta el tren, matriz OD). |
+| 5 dic | Tránsito simulado; publicación en GitHub Pages. |
+| 5 dic | Rediseño de interfaz etapa 1 (propuesta UX) y etapas 2–7 (documento maestro v2). |
+
+## Cómo trabaja el asistente con esta carpeta (notas técnicas)
+
+- Los archivos se editan en una copia de trabajo y se copian a la carpeta del usuario; los existentes
+  se re-leen antes de sobrescribir para no pisar cambios del usuario.
+- Las carpetas `.github` y `.vscode` no se pueden escribir de forma remota: por eso existen
+  `publicar.bat` y `herramientas/vscode-tasks.json`.
+- El entorno del asistente no tiene internet para OSM/Overpass/OpenFreeMap: lo que dependa de
+  esos servicios se verifica en el sitio publicado o en el equipo del usuario.
+- Antes de cerrar un cambio de interfaz se corre `herramientas/prueba_flujos.py`.
