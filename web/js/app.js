@@ -5,6 +5,9 @@ import { Visor3D } from './estacion3d.js';
 import { construirGrafo, rutaMasCorta } from './grafo.js';
 import { COLOR_CAT, COLOR_MODO, NOMBRE_CAT, NOMBRE_MODO, ACC_TXT, lineBadge, fmt, esc } from './estilos.js';
 import { icono, pintarIconos } from './iconos.js';
+import { crearExplorar } from './explorar.js';
+import { crearAccesibilidad } from './accesibilidad.js';
+import { curvaSVG, hhmm, miles } from './graficos.js';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -12,7 +15,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 // Estado de interfaz: fuente de verdad única para vista, estación, espacio, filtros y modo de análisis.
 const estado = {
   red: null, mapa: null, visor: null, est: null, grafo: null, cache: new Map(),
-  vista: null, tab: 'resumen',
+  vista: null, tab: 'resumen', espacio: 'red', pendiente: null,
   filtroAcc: '', filtroLinea: '', orden: 'nombre',
   od: null, odData: null, serv: null,
 };
@@ -47,7 +50,9 @@ function barra({ modo, msg, ayuda } = {}) {
 }
 
 function modoActual() {
-  if (estado.vista === 'est' && estado.est) return `Estación ${estado.est.nombre} · ${ESPACIOS[estado.tab]}`;
+  if (estado.vista === 'est' && estado.est) return `${estado.est.nombre} · ${ESPACIOS[estado.tab]}`;
+  if (estado.espacio === 'explorar') return 'Explorar la demanda';
+  if (estado.espacio === 'accesibilidad') return 'Accesibilidad de la red';
   if (estado.od) {
     const nom = estado.red.estaciones.find(e => e.id === estado.od.origen)?.nombre;
     return `Red · Análisis de tiempos desde ${nom} · ${PERIODOS[$('#od-periodo').value]}${$('#od-acc').checked ? ' · sin escaleras' : ''}`;
@@ -197,6 +202,7 @@ function initRail() {
   $('#rail').addEventListener('click', e => {
     const b = e.target.closest('.rail-btn'); if (!b || b.disabled) return;
     if (b.dataset.espacio === 'red') { irA(null); return; }
+    if (b.dataset.espacio) { location.hash = `#/${b.dataset.espacio}`; return; }
     const tab = b.dataset.tab;
     if (estado.vista !== 'est' && estado.est) { estado.tab = tab; irA(estado.est.id); return; }
     activarTab(tab);
@@ -208,7 +214,7 @@ function initRail() {
 
 function pintarRail() {
   const hayEst = !!estado.est;
-  $('.rail-btn[data-espacio="red"]').classList.toggle('on', estado.vista === 'red');
+  $$('.rail-btn[data-espacio]').forEach(b => b.classList.toggle('on', estado.vista === 'red' && b.dataset.espacio === estado.espacio));
   $$('.rail-btn.tab').forEach(b => {
     b.disabled = !hayEst;
     b.title = hayEst ? `${ESPACIOS[b.dataset.tab]} · ${estado.est.nombre}` : 'Abre una estación para usar este espacio';
@@ -239,8 +245,15 @@ async function abrirEstacion(id) {
     panelEsquema();
     panelViaje();
     inspector(null);
+    if (estado.pendiente) { estado.tab = estado.pendiente.tab || estado.tab; }
     activarTab(estado.tab);
     pintarRail();
+    if (estado.pendiente?.kind) {
+      const p = estado.pendiente;
+      if (!estado.visor.opts.criticos) { $('#chk-criticos').checked = true; estado.visor.setOpt('criticos', true); }
+      setTimeout(() => localizar(p.kind, p.id), 300);
+    }
+    estado.pendiente = null;
     $('#crumbs').innerHTML = `<a data-go="red" href="#/">Red</a> <span>›</span> <span>${esc(est.nombre)}</span>`;
     barra({ ayuda: 'Arrastrar: orbitar · Clic der.: desplazar · Rueda: zoom · Clic: inspeccionar · Esc: limpiar/volver · Calles y edificios © OpenStreetMap' });
   } catch (e) {
@@ -302,7 +315,11 @@ function panelEstacion() {
       <button class="alerta ${crit ? 'warn' : 'ok'}" data-ir-tab="ruta">${icono(crit ? 'alerta' : 'ok', 16)}<span>${crit ? `<b>${crit}</b> equipo${crit > 1 ? 's' : ''} crítico${crit > 1 ? 's' : ''} sin respaldo para la ruta sin escaleras` : m.accesibilidad === 'completa' ? 'Ruta sin escaleras con respaldo en todos los andenes' : 'Sin ruta sin escaleras completa'}</span><span class="flecha">Rutas →</span></button>
       <button class="alerta ${nErr ? 'err' : nAv ? 'warn' : 'ok'}" data-ir-tab="calidad">${icono(nErr ? 'no' : nAv ? 'alerta' : 'ok', 16)}<span>${nErr || nAv ? `<b>${nErr}</b> errores y <b>${nAv}</b> avisos en el feed` : 'Sin errores ni avisos en el feed'}</span><span class="flecha">Calidad →</span></button>
       <button class="alerta" data-ir-tab="viaje">${icono('viaje', 16)}<span>Tiempo hasta el tren, combinaciones y buses</span><span class="flecha">Servicio →</span></button>
-    </div>`;
+    </div>
+    <h3 class="sec">Demanda <span class="tag of">Observado bip!</span></h3>
+    <div id="res-demanda"><p class="muted">Cargando…</p></div>`;
+  pintarDemandaEstacion(est.id);
+  marcarExposicion(est.id);
 
   // niveles
   const v = estado.visor;
@@ -664,9 +681,32 @@ function inspector(sel) {
 // =================================================================== router y teclado
 async function router() {
   const m = location.hash.match(/^#\/estacion\/(.+)$/);
-  if (m) await abrirEstacion(decodeURIComponent(m[1]));
-  else { mostrarVista('red'); estado.visor?.seleccionar(null, null); }
+  if (m) { await activarEspacio(null); await abrirEstacion(decodeURIComponent(m[1])); return; }
+  const e = location.hash.match(/^#\/(explorar|accesibilidad)(?:\?est=(.+))?$/);
+  mostrarVista('red'); estado.visor?.seleccionar(null, null);
+  await activarEspacio(e ? e[1] : 'red', e?.[2] ? decodeURIComponent(e[2]) : null);
 }
+
+/** Espacios de la vista de red: red (estaciones y tiempos) · explorar (demanda) · accesibilidad. */
+async function activarEspacio(esp, estacion = null) {
+  const antes = estado.espacio;
+  if (esp === null) { if (antes !== 'red') { modulos.explorar?.activar(false); modulos.acc?.activar(false); } estado.espacio = 'red'; return; }
+  estado.espacio = esp;
+  $$('.espacio-panel').forEach(p => (p.hidden = p.dataset.espacioPanel !== esp));
+  $('#linea-tiempo').hidden = esp !== 'explorar';
+  $('#leyenda-red').hidden = esp !== 'red';
+  document.body.dataset.espacio = esp;
+  if (antes === 'explorar' && esp !== 'explorar') modulos.explorar.activar(false);
+  if (antes === 'accesibilidad' && esp !== 'accesibilidad') modulos.acc.activar(false);
+  if (esp !== 'red' && document.body.classList.contains('panel-oculto')) aplicarPanel(false);
+  pintarRail();
+  barra({ modo: modoActual() });
+  if (esp === 'explorar') await modulos.explorar.activar(true, { estacion });
+  if (esp === 'accesibilidad') await modulos.acc.activar(true);
+  if (esp === 'red') estado.mapa?.bip.mostrar(null);
+  setTimeout(() => estado.mapa?.redimensionar(), 0);
+}
+const modulos = {};
 
 const escribiendo = el => el && (['INPUT', 'SELECT', 'TEXTAREA'].includes(el.tagName) || el.isContentEditable);
 document.addEventListener('keydown', e => {
@@ -744,9 +784,16 @@ window.addEventListener('unhandledrejection', e => aviso(`Error inesperado: ${e.
   }
   initRed();
   initOD();
+  const ctx = { estado, irA, aviso, barra };
+  modulos.explorar = crearExplorar(ctx); modulos.explorar.init();
+  modulos.acc = crearAccesibilidad(ctx); modulos.acc.init();
   mostrarVista('red');
   try {
-    estado.mapa = await crearMapa('mapa', estado.red, { onSelect: id => irA(id), tiempoDe: id => estado.od?.tiempos?.[id] });
+    estado.mapa = await crearMapa('mapa', estado.red, {
+      onSelect: id => (estado.espacio === 'explorar' ? modulos.explorar.seleccionar(id) : estado.espacio === 'accesibilidad' ? modulos.acc.seleccionarEstacion(id) : irA(id)),
+      tiempoDe: id => (estado.espacio === 'red' ? estado.od?.tiempos?.[id] : undefined),
+      popupExtra: id => (estado.espacio === 'explorar' ? modulos.explorar.popup(id) : estado.espacio === 'accesibilidad' ? modulos.acc.popup(id) : '<div class="cta">Clic para abrir el modelo 3D →</div>'),
+    });
     if (estado.mapa.sinBase) aviso('Mapa base no disponible (sin conexión). La red y los modelos siguen funcionando.', 'aviso');
   } catch (e) {
     console.error(e);
@@ -941,4 +988,31 @@ async function activarOD(origen) {
     ${acc && !v.length ? '<p class="ayuda">La estación de origen no tiene ruta sin escaleras desde la calle hasta sus andenes.</p>' : ''}
     <p class="ayuda">Pasa el cursor por una estación para ver su tiempo.</p>`;
   barra({ modo: modoActual() });
+}
+
+// =================================================================== demanda observada en la estación
+async function pintarDemandaEstacion(id) {
+  const el = $('#res-demanda');
+  let p = null;
+  try { p = await modulos.explorar.perfil(id); } catch { /* sin datos */ }
+  if (estado.est?.id !== id) return;
+  if (!p?.laboral) { el.innerHTML = '<div class="vacio"><p>Sin datos de demanda para esta estación.</p></div>'; return; }
+  const sum = v => (v ? v.reduce((a, b) => a + b, 0) : 0);
+  const pico = p.laboral.indexOf(Math.max(...p.laboral));
+  const tot = sum(p.laboral);
+  el.innerHTML = `${curvaSVG([{ v: p.laboral, color: '#4ea8de', nombre: 'Laboral', relleno: true }, ...(p.sabado ? [{ v: p.sabado, color: '#2cb67d', nombre: 'Sábado', ancho: 1.5 }] : []), ...(p.domingo ? [{ v: p.domingo, color: '#e7a93b', nombre: 'Domingo', ancho: 1.5 }] : [])])}
+    <div class="leyenda-mini"><span><i style="background:#4ea8de"></i>Laboral</span><span><i style="background:#2cb67d"></i>Sábado</span><span><i style="background:#e7a93b"></i>Domingo</span></div>
+    <p class="ayuda">Entradas en un día laboral: <b>${miles(tot)}</b>, máximo a las <b>${hhmm(pico)}</b>. Adultos mayores ${Math.round((100 * sum(p.mayor)) / Math.max(1, tot))} % · estudiantes ${Math.round((100 * sum(p.estudiante)) / Math.max(1, tot))} %.</p>
+    <button class="btn sm" id="res-explorar">${icono('movimiento', 13)} Explorar esta estación: horas, públicos y cuenca</button>`;
+  $('#res-explorar').onclick = () => { location.hash = `#/explorar?est=${encodeURIComponent(id)}`; };
+}
+
+async function marcarExposicion(id) {
+  const ex = await modulos.acc.deEstacion(id);
+  if (!ex || estado.est?.id !== id) return;
+  $$('#acc-criticos li').forEach(li => {
+    const eq = li.querySelector('b')?.textContent;
+    const p = ex[eq]?.laboral;
+    if (p && !li.querySelector('.expo')) li.querySelector('.cnt').insertAdjacentHTML('afterend', `<div class="expo">${icono('personas', 13)} ${miles(p[0])} personas/día laboral usan los andenes que dependen de él (${miles(p[1])} adultos mayores)</div>`);
+  });
 }

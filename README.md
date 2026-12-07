@@ -60,13 +60,28 @@ activa sola) y `.vscode/tasks.json` trae las tareas *0 · Instalar*, *1 · Gener
 
 ## Interfaz
 
-Rail de espacios a la izquierda: **Red** · **Resumen** · **Modelo 3D** · **Rutas** · **Servicio** ·
+Rail de espacios a la izquierda: **Red** · **Explorar** · **Accesibilidad** · **Resumen** · **Modelo 3D** · **Rutas** · **Servicio** ·
 **Calidad** · **Esquema**. El espacio elegido se mantiene al volver a la red y reabrir la estación.
 Panel contextual, lienzo (mapa o modelo), inspector a la derecha y barra de estado abajo.
 Tema oscuro por defecto, claro con el botón ☀/☾. Ayuda con el botón ⓘ; atajos: `/` busca,
 `Esc` limpia la selección, cierra el esquema y luego vuelve a la red.
 Detalle del rediseño en [docs/rediseno.md](docs/rediseno.md) y contexto general en
 [docs/CONTEXTO.md](docs/CONTEXTO.md).
+
+## Demanda observada (bip!)
+
+Los espacios **Explorar** y **Accesibilidad** usan las tablas de viajes DTPM (transacciones bip!,
+abril 2026: laboral promedio 13–17, sábado 11 y domingo 12). Se procesan con:
+
+```powershell
+bip.bat                       # rutas por defecto en Documents\transacciones-bip
+.venv\Scripts\python -m pipeline.bip --viajes "<carpeta Tabla de Viajes>" --zonas "<Zonas777...shp>"
+```
+
+Genera `web/data/bip/` (≈ 1,7 MB, solo agregados): demanda por estación y media hora para todo
+público, adultos mayores y estudiantes; líneas de deseo y carga por tramo por hora; cuencas por
+zona 777; y personas que dependen de cada equipo crítico. Los archivos bip! originales no van al
+repositorio. Objetivos del visor y de cada espacio: [docs/PROPUESTA.md](docs/PROPUESTA.md).
 
 ## Qué se ve
 

@@ -50,7 +50,9 @@
 
   <!-- ===================== RAIL DE ESPACIOS ===================== -->
   <nav class="rail" id="rail" aria-label="Espacios de trabajo">
-    <button class="rail-btn" data-espacio="red" title="Red: mapa, filtros y tiempos de viaje"><i data-ico="esquema" data-tam="20"></i><span>Red</span></button>
+    <button class="rail-btn" data-espacio="red" title="Red: mapa, estaciones y tiempos de viaje"><i data-ico="esquema" data-tam="20"></i><span>Red</span></button>
+    <button class="rail-btn" data-espacio="explorar" title="Explorar la demanda: recorrido guiado, mapas por hora, públicos, flujos y cuencas"><i data-ico="movimiento" data-tam="20"></i><span>Explorar</span></button>
+    <button class="rail-btn" data-espacio="accesibilidad" title="Accesibilidad de la red: equipos críticos y personas expuestas"><i data-ico="accesible" data-tam="20"></i><span class="largo">Accesibilidad</span></button>
     <div class="rail-sep" role="separator"></div>
     <div class="rail-est" id="rail-est" role="tablist" aria-label="Espacios de la estación">
       <button class="rail-btn tab" data-tab="resumen" role="tab" title="Resumen de la estación"><i data-ico="info" data-tam="20"></i><span>Resumen</span></button>
@@ -65,6 +67,27 @@
   <!-- ===================== VISTA RED ===================== -->
   <main id="vista-red" class="vista">
     <aside class="panel panel-left" aria-label="Panel de la red">
+      <!-- ===== Explorar ===== -->
+      <div class="espacio-panel" data-espacio-panel="explorar" hidden>
+        <div class="block-h"><h2><i data-ico="movimiento"></i> Explorar la demanda <span class="tag of" title="Transacciones bip! de abril 2026 (DTPM)">Observado</span></h2></div>
+        <p class="ayuda">Cómo se mueve la gente en Metro según la hora, el día y el público. Recorre la historia o explora libremente.</p>
+        <div class="seg" id="exp-modo" role="group" aria-label="Modo">
+          <button data-v="historia" class="on" aria-pressed="true">Recorrido guiado</button>
+          <button data-v="libre" aria-pressed="false">Explorar libre</button>
+        </div>
+        <div id="exp-historia" class="historia" aria-live="polite"></div>
+        <div id="exp-libre" hidden></div>
+        <p class="ayuda pie" id="exp-pie"></p>
+      </div>
+
+      <!-- ===== Accesibilidad ===== -->
+      <div class="espacio-panel" data-espacio-panel="accesibilidad" hidden>
+        <div class="block-h"><h2><i data-ico="accesible"></i> Accesibilidad de la red</h2></div>
+        <div id="acc-panel"><p class="muted">Cargando…</p></div>
+      </div>
+
+      <!-- ===== Red ===== -->
+      <div class="espacio-panel" data-espacio-panel="red">
       <section class="kpis" id="kpis-red" aria-label="Indicadores de la red"></section>
 
       <section class="block" id="bloque-od">
@@ -114,9 +137,26 @@
           <button class="btn" id="vacio-limpiar">Limpiar filtros</button>
         </div>
       </section>
+      </div>
     </aside>
     <div id="lienzo-red" class="lienzo" tabindex="-1">
       <div id="mapa" class="mapa" aria-label="Mapa de la red"></div>
+      <!-- barra de tiempo del espacio Explorar -->
+      <div class="linea-tiempo" id="linea-tiempo" hidden>
+        <div class="lt-fila">
+          <button class="lt-play" id="lt-play" aria-pressed="false" title="Reproducir el día"><i data-ico="reproducir"></i><span class="sr">Reproducir</span></button>
+          <div class="lt-hora" id="lt-hora" aria-live="off">07:30</div>
+          <div class="lt-pista">
+            <div id="lt-curva" aria-hidden="true"></div>
+            <input type="range" id="lt-slider" min="10" max="47" step="1" value="15" aria-label="Hora del día">
+          </div>
+        </div>
+        <div class="lt-fila lt-ctrl">
+          <div class="seg" id="lt-dia" role="group" aria-label="Día"><button data-v="laboral">Laboral</button><button data-v="sabado">Sábado</button><button data-v="domingo">Domingo</button></div>
+          <div class="seg pub" id="lt-pub" role="group" aria-label="Público"><button data-v="todos">Todos</button><button data-v="mayor">Adultos mayores</button><button data-v="estudiante">Estudiantes</button></div>
+          <div class="seg" id="lt-met" role="group" aria-label="Medida"><button data-v="ent">Entradas</button><button data-v="sal">Salidas</button></div>
+        </div>
+      </div>
       <details class="map-legend" id="leyenda-red" open>
         <summary>Leyenda</summary>
         <div id="map-legend"></div>

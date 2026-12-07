@@ -50,6 +50,12 @@
       "type": "shell",
       "command": ".\\.venv\\Scripts\\python herramientas\\descargar_calles.py",
       "problemMatcher": []
+    },
+    {
+      "label": "7 · Procesar demanda bip! (DTPM)",
+      "type": "shell",
+      "command": ".\\bip.bat",
+      "problemMatcher": []
     }
   ]
 }

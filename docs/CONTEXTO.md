@@ -1,7 +1,7 @@
 # Contexto del proyecto · Pathways 3D Metro de Santiago
 
 Documento para retomar el trabajo en cualquier sesión. Resume qué es el proyecto, dónde está,
-cómo se trabaja, qué se decidió y qué falta. Actualizado: 5 de diciembre de 2026.
+cómo se trabaja, qué se decidió y qué falta. Actualizado: 7 de diciembre de 2026.
 
 ## Qué es
 
@@ -18,6 +18,7 @@ combinaciones) y tiempos de viaje puerta a puerta entre estaciones.
 | Repositorio | https://github.com/benjajul/visor-gtfs (público, rama `main`) |
 | Sitio publicado | https://benjajul.github.io/visor-gtfs/ (GitHub Pages, flujo `.github/workflows/pages.yml`) |
 | Feed | `GTFS_20261114_v2/` (V171.20261114, vigente 14-nov a 31-dic-2026) |
+| Transacciones bip! | `C:\Users\benja\OneDrive\Documents\transacciones-bip` (tablas de viajes y etapas DTPM, abril 2026; zonas 777). No van al repositorio. |
 
 Para publicar: `git add .` → `git commit -m "…"` → `git push`; Pages se actualiza en 1–2 minutos
 (recargar con Ctrl+F5). Detalle en `DESPLIEGUE.md`.
@@ -36,6 +37,10 @@ Para publicar: `git add .` → `git commit -m "…"` → `git push`; Pages se ac
   el tránsito del 3D es ilustrativo.
 - **Registro de stand-by**: toda sugerencia no incorporada se anota en `docs/pendientes.md`
   y se mantiene al día. No retomar un pendiente sin confirmación.
+- **Privacidad bip!**: publicar solo agregados; nunca id de tarjeta ni viajes individuales.
+- **Experiencia antes que tabla**: el usuario prefiere funciones exploratorias tipo *storymap*
+  (hora, día, público) y menús enfocados que no saturen el visor central. Lo muy técnico
+  (p. ej. tiempo observado vs modelado) queda fuera salvo que lo pida.
 - Idioma: español de Chile.
 
 ## Arquitectura
@@ -47,12 +52,16 @@ pipeline/            Python (numpy, pymupdf) — GTFS → JSON por estación
                      lado de vía, descansos, eje de calle desde trazados de bus
   build.py           orquesta, accesibilidad, equipos críticos, calidad (QA) → web/data
   servicio.py        horarios (LJ/L), esperas, buses a 150 m, trazados de bus, transfers simulados, matriz OD
+  bip.py             transacciones bip! → demanda, flujos, carga por tramo, cuencas, exposición de equipos (solo agregados)
   ejes_manuales.csv  orientación manual de andenes
 web/                 sitio estático, JS modular sin compilación
   js/app.js          orquestación de interfaz y estado (fuente de verdad única)
   js/mapa.js         MapLibre (OpenFreeMap), isócronas, edificios, tema del mapa base
   js/estacion3d.js   three.js: modelo, capas, selección, cámara, PNG, tema
   js/transito.js     autos (OSM oneway) y micros (shapes + frequencies) simulados
+  js/explorar.js     espacio Explorar: recorrido guiado y capas de demanda (bip!)
+  js/accesibilidad.js espacio Accesibilidad: equipos críticos por personas expuestas
+  js/graficos.js     curvas SVG por media hora
   js/grafo.js        Dijkstra de rutas
   js/estilos.js      catálogo semántico (colores y nombres de categorías y modos)
   js/edificios.js · js/calles.js · js/iconos.js (Lucide local)
@@ -88,7 +97,7 @@ Comandos clave:
 
 ## Interfaz (después del rediseño del 5 dic)
 
-Rail de espacios: **Red** · **Resumen** · **Modelo 3D** · **Rutas** · **Servicio** · **Calidad** ·
+Rail de espacios: **Red** · **Explorar** · **Accesibilidad** · **Resumen** · **Modelo 3D** · **Rutas** · **Servicio** · **Calidad** ·
 **Esquema**; panel contextual a la izquierda, lienzo al centro, inspector a la derecha, barra de
 estado abajo. Tema oscuro por defecto (paleta del documento maestro v2), claro opcional.
 Etiquetas de origen: GTFS (oficial) · Modelado · Simulado. Detalle y matriz de preservación en
@@ -103,6 +112,7 @@ Etiquetas de origen: GTFS (oficial) · Modelado · Simulado. Detalle y matriz de
 | 5 dic | Mapa circular; pasillos sin cruzar vías; capa de servicio (buses, transfers simulados, tiempo hasta el tren, matriz OD). |
 | 5 dic | Tránsito simulado; publicación en GitHub Pages. |
 | 5 dic | Rediseño de interfaz etapa 1 (propuesta UX) y etapas 2–7 (documento maestro v2). |
+| 7 dic | Demanda bip!: espacios Explorar (recorrido guiado, hora/día/público, flujos, carga, cuencas) y Accesibilidad (personas por equipo crítico); demanda en Resumen; propuesta de objetivos (`docs/PROPUESTA.md`). |
 
 ## Cómo trabaja el asistente con esta carpeta (notas técnicas)
 

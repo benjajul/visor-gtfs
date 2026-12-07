@@ -448,3 +448,88 @@ kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line-st
 }
 .est-kpis { grid-template-columns: repeat(3, 1fr); }
 .est-kpis .kpi b { font-size: 15px; }
+
+/* =====================================================================
+   Explorar (demanda bip!) y Accesibilidad de la red
+   ===================================================================== */
+.rail-btn .largo { font-size: 8.6px; letter-spacing: -.2px; }
+.seg { display: inline-flex; background: var(--surface2); border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px; margin: 4px 0 8px; flex-wrap: wrap; }
+.seg button { border: 0; background: transparent; padding: 5px 10px; border-radius: 6px; cursor: pointer; color: var(--muted); font-size: 12px; }
+.seg button:hover:not(:disabled) { color: var(--txt); background: var(--hover); }
+.seg button.on { background: var(--accent); color: var(--accent-txt); font-weight: 600; }
+.seg button:disabled { opacity: .35; cursor: default; }
+/* recorrido guiado */
+.historia { background: var(--surface2); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin: 6px 0 10px; }
+.cap-prog { display: flex; gap: 4px; margin-bottom: 8px; }
+.cap-prog i { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
+.cap-prog i.ok { background: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.cap-prog i.on { background: var(--accent); }
+.cap-n { font-size: 11px; color: var(--muted); margin: 0; text-transform: uppercase; letter-spacing: .5px; }
+.cap-t { font-size: 17px; margin: 4px 0 6px; font-weight: 650; }
+.cap-x { font-size: 13px; line-height: 1.55; margin: 0 0 6px; }
+.pie { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 14px; }
+/* selector de capas */
+.capas-op { display: grid; gap: 6px; margin: 6px 0 4px; }
+.capa-op { display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); cursor: pointer; color: var(--muted); }
+.capa-op b { display: block; color: var(--txt); font-weight: 600; font-size: 12.5px; }
+.capa-op small { display: block; font-size: 11px; line-height: 1.35; }
+.capa-op:hover { border-color: var(--line-strong); }
+.capa-op.on { border-color: var(--accent); background: var(--sel); color: var(--accent); }
+/* rankings con barra */
+.ranking { list-style: none; margin: 0; padding: 0; counter-reset: r; }
+.ranking li { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 6px 8px 8px; border-radius: 7px; cursor: default; font-size: 12.5px; }
+.ranking li[data-est], .ranking li[data-eq], .ranking li[data-est-acc] { cursor: pointer; }
+.ranking li:hover { background: var(--hover); }
+.ranking li.sel { background: var(--sel); outline: 1px solid var(--accent); }
+.ranking li > b { font-variant-numeric: tabular-nums; }
+.ranking li > i { position: absolute; left: 8px; bottom: 3px; height: 3px; border-radius: 2px; background: var(--err); opacity: .8; max-width: calc(100% - 16px); }
+.ranking li small { display: block; margin-top: 1px; font-size: 10.5px; }
+.ranking .lt { font-size: 10.5px; color: var(--muted); }
+.ranking.eq li { grid-template-columns: 1fr auto; }
+.ranking.eq .acc-acciones { grid-column: 1 / -1; display: none; }
+.ranking.eq li.sel .acc-acciones, .ranking.eq li:focus-within .acc-acciones { display: block; }
+.destacado { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 9px; background: color-mix(in srgb, var(--warn) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line)); margin: 8px 0; font-size: 12.5px; }
+.destacado .ico { color: var(--warn); margin-top: 1px; }
+.tarjeta-est { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; margin-top: 10px; background: var(--surface2); }
+.close-sm { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 3px; border-radius: 5px; }
+.close-sm:hover { background: var(--hover); color: var(--txt); }
+.reparto { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin: 8px 0 4px; background: var(--line); }
+.curva { display: block; margin: 4px 0; }
+.curva .eje { stroke: var(--line); stroke-width: 1; }
+.curva .eje-t { fill: var(--muted); font-size: 9.5px; text-anchor: middle; font-family: var(--font); }
+.curva .marca { stroke: var(--txt); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.leyenda-mini { display: flex; gap: 12px; font-size: 11px; color: var(--muted); }
+.leyenda-mini i { display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin-right: 4px; vertical-align: 3px; }
+.expo { font-size: 11px; margin-top: 4px; color: var(--txt); display: flex; gap: 5px; align-items: center; }
+/* barra de tiempo sobre el mapa */
+.linea-tiempo { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 6; background: var(--overlay); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px 6px; box-shadow: var(--shadow); backdrop-filter: blur(8px); max-width: 860px; margin: 0 auto; }
+.lt-fila { display: flex; align-items: center; gap: 12px; }
+.lt-ctrl { flex-wrap: wrap; gap: 6px 10px; margin-top: 2px; }
+.lt-ctrl .seg { margin: 0; }
+.lt-play { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-txt); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.lt-play:disabled { opacity: .4; }
+.lt-hora { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 82px; letter-spacing: -.5px; }
+.lt-pista { flex: 1; position: relative; min-width: 120px; }
+.lt-pista .curva { margin: 0; height: 40px; }
+.lt-pista input { width: 100%; margin: -6px 0 0; accent-color: var(--accent); }
+.seg.pub button[data-v="mayor"].on { background: #c084fc; color: #1b1030; }
+.seg.pub button[data-v="estudiante"].on { background: #f59e0b; color: #241500; }
+body[data-espacio="explorar"] .maplibregl-ctrl-bottom-left, body[data-espacio="explorar"] .maplibregl-ctrl-bottom-right { bottom: 120px; }
+
+@media (max-width: 1279px) {
+  .lt-hora { font-size: 20px; min-width: 64px; }
+}
+@media (max-width: 767px) {
+  .linea-tiempo { left: 6px; right: 6px; bottom: 6px; padding: 6px 8px; border-radius: 10px; }
+  .lt-hora { font-size: 18px; min-width: 52px; }
+  .lt-play { width: 34px; height: 34px; }
+  .lt-ctrl .seg button { padding: 4px 7px; font-size: 11px; }
+  .lt-pista .curva { display: none; }
+  /* en Explorar, el mapa y la barra de tiempo ocupan la parte superior */
+  body[data-espacio="explorar"] #vista-red .panel-left, body[data-espacio="accesibilidad"] #vista-red .panel-left { max-height: 42dvh; }
+}
+@media (max-width: 767px) {
+  .lt-ctrl { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .lt-ctrl::-webkit-scrollbar { display: none; }
+  .lt-ctrl .seg { flex: none; flex-wrap: nowrap; }
+}

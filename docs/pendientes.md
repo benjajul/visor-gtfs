@@ -65,6 +65,21 @@ Quedan en espera:
 | 🟡 | Pruebas con usuarios y lector de pantalla | Validar flujos críticos con personas usuarias, teclado y lector de pantalla reales. | Propuesta §8 · Maestro §15 |
 | 🟡 | Medición de rendimiento | Carga inicial, apertura de estación, cambio de capas y fluidez de cámara contra la línea base. | Maestro §13 |
 
+## Datos BIP (transacciones)
+
+Implementado el 7 dic: espacios **Explorar** (demanda por hora, día y público; líneas de deseo;
+carga por tramo; cuencas; recorrido guiado) y **Accesibilidad** (personas por equipo crítico),
+más demanda en el Resumen de cada estación. Ver `docs/PROPUESTA.md`.
+
+| Estado | Idea | Detalle | Origen |
+|---|---|---|---|
+| ⏸️ | Tiempo observado vs modelado | Comparar tiempos BIP con la matriz OD (8.501 pares, r = 0,88, BIP +3,4 min). El usuario lo considera muy técnico: no incorporar por ahora. | Ideas BIP, 6 dic |
+| 🟡 | Exposición en el modelo 3D | Grosor o color de cada equipo crítico según las personas que dependen de él. | Propuesta, 7 dic |
+| 🟡 | Más meses de bip! | Estacionalidad (vacaciones, marzo) en la barra de tiempo. | Propuesta, 7 dic |
+| 🟡 | Asignación de carga más realista | Usar tiempos de viaje y combinación reales (hoy: ruta con menos tramos y combinaciones). | Propuesta, 7 dic |
+| 🟡 | Uso de la tabla de etapas | Coordenadas UTM de subida para cuencas más finas que la zona 777 y transbordos bus→metro observados. | Datos, 7 dic |
+| 🟡 | Validación con usuarios | Probar el recorrido guiado y Accesibilidad con 2–3 personas de cada público. | Propuesta, 7 dic |
+
 ## Análisis
 
 | Estado | Tema | Detalle | Origen |
@@ -86,6 +101,7 @@ Quedan en espera:
 | ✅ | Equipos críticos para la accesibilidad | 2 dic |
 | ✅ | Edificios OSM 300 m | 2 dic |
 | ✅ | Mapa circular, pasillos sin cruzar vías | 5 dic |
+| ✅ | Demanda bip!: Explorar (storymap, hora/día/público, flujos, carga, cuencas) y Accesibilidad (personas por equipo crítico) | 7 dic |
 | ✅ | Rediseño etapas 1–7: sistema visual, rail de espacios, barra de estado, Red con modo de análisis, Resumen, capas en 6 grupos, inspector por secciones, casos de borde de rutas, Calidad con filtros, responsive y pruebas | 5 dic |
 | ✅ | Tránsito simulado (autos por sentido OSM, micros por trazado y frecuencia GTFS) y preparación para GitHub Pages | 5 dic |
 | ✅ | Conexiones con buses (150 m), transfers simulados (`simulado/`), tiempo hasta el tren, accesibilidad punta a punta (matriz OD) | 5 dic |

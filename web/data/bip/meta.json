@@ -1,0 +1,138 @@
+{
+ "fuente": "Tablas de viajes DTPM (transacciones bip!), abril 2026",
+ "fechas": {
+  "laboral": [
+   "2026-04-13",
+   "2026-04-14",
+   "2026-04-15",
+   "2026-04-16",
+   "2026-04-17"
+  ],
+  "sabado": [
+   "2026-04-11"
+  ],
+  "domingo": [
+   "2026-04-12"
+  ]
+ },
+ "dias_disponibles": [
+  "laboral",
+  "sabado",
+  "domingo"
+ ],
+ "publicos": [
+  "todos",
+  "mayor",
+  "estudiante"
+ ],
+ "totales": {
+  "laboral": {
+   "todos": 2576247,
+   "mayor": 275838,
+   "estudiante": 810490
+  },
+  "sabado": {
+   "todos": 1464958,
+   "mayor": 148049,
+   "estudiante": 392526
+  },
+  "domingo": {
+   "todos": 803810,
+   "mayor": 82699,
+   "estudiante": 204446
+  }
+ },
+ "acceso": {
+  "laboral": {
+   "pie": 1970475,
+   "bus": 579267,
+   "otro": 26504
+  },
+  "sabado": {
+   "pie": 1152913,
+   "bus": 301608,
+   "otro": 10436
+  },
+  "domingo": {
+   "pie": 641629,
+   "bus": 156479,
+   "otro": 5701
+  }
+ },
+ "privacidad": "Solo agregados: estación × media hora, pares con ≥ 10 viajes por hora, zonas con ≥ 3 entradas.",
+ "capitulos": [
+  {
+   "titulo": "La red despierta",
+   "dia": "laboral",
+   "publico": "todos",
+   "capa": "demanda",
+   "t": 12,
+   "texto": "A las 6:00 ya entran 57.780 personas en media hora. Las primeras estaciones en llenarse están en la periferia: Plaza de Puente Alto, Plaza de Maipú y Hospital El Pino."
+  },
+  {
+   "titulo": "La punta de la mañana",
+   "dia": "laboral",
+   "publico": "todos",
+   "capa": "demanda",
+   "t": 15,
+   "texto": "A las 07:30 se alcanza el máximo de la mañana: 157.565 entradas en media hora. Las estaciones con más entradas son Plaza de Maipú (4.720), Las Rejas (4.385) y Estación Central (4.192)."
+  },
+  {
+   "titulo": "¿Hacia dónde van?",
+   "dia": "laboral",
+   "publico": "todos",
+   "capa": "flujos",
+   "t": 15,
+   "texto": "Las líneas de deseo unen los pares de estaciones con más viajes en esa hora. La curva de cada línea se dobla hacia la derecha del sentido del viaje, así se distingue la ida de la vuelta."
+  },
+  {
+   "titulo": "La carga en los tramos",
+   "dia": "laboral",
+   "publico": "todos",
+   "capa": "carga",
+   "t": 15,
+   "texto": "Asignando cada viaje por la ruta más corta se estima cuánta gente pasa por cada tramo entre estaciones, en cada sentido. El tramo más cargado del día es Baquedano → Salvador en la Línea 1 (232.126 personas en el día)."
+  },
+  {
+   "titulo": "Adultos mayores",
+   "dia": "laboral",
+   "publico": "mayor",
+   "capa": "demanda",
+   "t": 36,
+   "texto": "Las personas mayores hacen 275.838 entradas en un día laboral. El 41 % ocurre entre las 10:00 y las 17:00, contra el 34 % del total de usuarios. Su máximo es a las 18:00 y las estaciones donde más entran son Tobalaba, Manquehue y Universidad de Chile."
+  },
+  {
+   "titulo": "Estudiantes",
+   "dia": "laboral",
+   "publico": "estudiante",
+   "capa": "demanda",
+   "t": 36,
+   "texto": "Estudiantes: 810.490 entradas en el día (31 % del total). En la tarde su máximo es a las 18:00. Donde más entran: Estación Central, Los Héroes y San Joaquín."
+  },
+  {
+   "titulo": "La tarde de regreso",
+   "dia": "laboral",
+   "publico": "todos",
+   "capa": "demanda",
+   "t": 36,
+   "texto": "A las 18:00 el flujo se invierte: el centro y el oriente se vacían. Más entradas en Tobalaba, Manquehue y Los Leones."
+  },
+  {
+   "titulo": "Fin de semana",
+   "dia": "sabado",
+   "publico": "todos",
+   "capa": "demanda",
+   "t": 26,
+   "texto": "El sábado la red mueve 1.464.958 entradas, el 57 % de un día laboral, y el domingo 803.810. La demanda se reparte a lo largo del día, sin una punta marcada."
+  },
+  {
+   "titulo": "¿De dónde vienen?",
+   "dia": "laboral",
+   "publico": "todos",
+   "capa": "cuencas",
+   "t": 15,
+   "estacion": "PM",
+   "texto": "La cuenca muestra las zonas donde empiezan los viajes de quienes entran a una estación. En la red, el 22 % de las entradas de un día laboral llega en bus. Elige cualquier estación para ver la suya."
+  }
+ ]
+}

@@ -38,7 +38,7 @@ function colorEstacion(P) {
     P.nucleo];
 }
 
-export async function crearMapa(contenedor, red, { onSelect, tiempoDe }) {
+export async function crearMapa(contenedor, red, { onSelect, tiempoDe, popupExtra } = {}) {
   let tema = temaActual();
   let P = PALETA[tema];
   const estilo = await cargarEstilo(tema);
@@ -147,6 +147,38 @@ export async function crearMapa(contenedor, red, { onSelect, tiempoDe }) {
     });
   }
 
+  // ---- capas de demanda observada (bip!): se insertan bajo las estaciones y parten ocultas ----
+  const vacio = () => ({ type: 'FeatureCollection', features: [] });
+  const geoEst = Object.fromEntries(red.estaciones.map(e => [e.id, [e.geo[1], e.geo[0]]]));
+  for (const src of ['bip-est', 'bip-flujos', 'bip-carga', 'bip-cuenca']) map.addSource(src, { type: 'geojson', data: vacio() });
+  const RAMPA = ['interpolate', ['linear'], ['get', 'r'], 0, '#2c7fb8', 0.25, '#41b6c4', 0.5, '#fdd835', 0.75, '#fb8c00', 1, '#e53935'];
+  map.addLayer({ id: 'bip-cuenca', type: 'fill', source: 'bip-cuenca', layout: { visibility: 'none' },
+    paint: { 'fill-color': ['interpolate', ['linear'], ['get', 'r'], 0, '#fec44f', 0.35, '#fb8c00', 0.7, '#e53935', 1, '#8e0000'], 'fill-opacity': ['interpolate', ['linear'], ['get', 'r'], 0, 0.12, 0.3, 0.45, 1, 0.8], 'fill-outline-color': 'rgba(255,255,255,0.25)' } }, 'lineas-glow');
+  map.addLayer({ id: 'bip-calor', type: 'heatmap', source: 'bip-est', layout: { visibility: 'none' },
+    paint: {
+      'heatmap-weight': ['get', 'r'], 'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 9, 0.9, 13, 1.6],
+      'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 9, 22, 12, 46, 15, 90],
+      'heatmap-opacity': 0.75,
+      'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(0,0,0,0)', 0.15, 'rgba(44,127,184,0.55)', 0.35, '#41b6c4', 0.55, '#fdd835', 0.8, '#fb8c00', 1, '#e53935'],
+    } }, 'est');
+  map.addLayer({ id: 'bip-carga', type: 'line', source: 'bip-carga', layout: { visibility: 'none', 'line-cap': 'round' },
+    paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['get', 'r'], 0, 0.6, 1, 14], 'line-offset': ['interpolate', ['linear'], ['get', 'r'], 0, 1, 1, 8], 'line-opacity': 0.85 } }, 'est');
+  map.addLayer({ id: 'bip-flujos', type: 'line', source: 'bip-flujos', layout: { visibility: 'none', 'line-cap': 'round' },
+    paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['get', 'r'], 0, 0.5, 1, 9], 'line-opacity': ['interpolate', ['linear'], ['get', 'r'], 0, 0.25, 1, 0.85] } }, 'est');
+  map.addLayer({ id: 'bip-circ', type: 'circle', source: 'bip-est', layout: { visibility: 'none' },
+    paint: {
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, ['*', ['sqrt', ['get', 'r']], 18], 14, ['*', ['sqrt', ['get', 'r']], 42]],
+      'circle-color': RAMPA, 'circle-opacity': 0.6, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': ['case', ['boolean', ['get', 'sel'], false], 3, 0.6],
+    } }, 'est');
+  const CAPAS_BIP = { demanda: ['bip-calor', 'bip-circ'], flujos: ['bip-flujos', 'bip-circ'], carga: ['bip-carga'], cuencas: ['bip-cuenca', 'bip-circ'], acc: ['bip-circ'] };
+  const curva = (a, b) => {
+    // arco suave hacia la derecha del sentido de viaje: se distinguen ida y vuelta
+    const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1];
+    const c = [mx + dy * 0.18, my - dx * 0.18], pts = [];
+    for (let i = 0; i <= 16; i++) { const t = i / 16, u = 1 - t; pts.push([u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]); }
+    return pts;
+  };
+
   // ---- interacción ----
   const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 12, maxWidth: '280px' });
   let hovered = null;
@@ -172,7 +204,7 @@ export async function crearMapa(contenedor, red, { onSelect, tiempoDe }) {
           ${tiempoDe ? (t => t === undefined ? '' : `<span>Tiempo de viaje</span><b>${t === null ? 'sin ruta' : Math.round(t / 60) + ' min'}</b>`)(tiempoDe(e.id)) : ''}
           <span>Accesibilidad</span><b>${ACC_TXT[m.accesibilidad] || m.accesibilidad}</b>
         </div>
-        <div class="cta">Clic para abrir el modelo 3D →</div>
+        ${popupExtra ? popupExtra(e.id) || '' : '<div class="cta">Clic para abrir el modelo 3D →</div>'}
       </div>`).addTo(map);
   });
   map.on('mouseleave', 'est', () => {
@@ -184,7 +216,7 @@ export async function crearMapa(contenedor, red, { onSelect, tiempoDe }) {
   map.on('click', 'est', ev => onSelect(ev.features[0].properties.id));
   map.on('click', 'acc', ev => onSelect(ev.features[0].properties.est));
 
-  const PROPIAS = new Set(['lineas', 'est', 'acc', 'conn', 'radio300', 'edificios']);
+  const PROPIAS = new Set(['lineas', 'est', 'acc', 'conn', 'radio300', 'edificios', 'bip-est', 'bip-flujos', 'bip-carga', 'bip-cuenca']);
   let ultimoIso = [null, null];
   let ultimoFiltro = null;
   const api = {
@@ -235,6 +267,31 @@ export async function crearMapa(contenedor, red, { onSelect, tiempoDe }) {
       for (const l of ['est', 'est-lbl']) if (map.getLayer(l)) map.setFilter(l, f);
     },
     redimensionar() { map.resize(); },
+    /** Capas de demanda: capa = demanda | flujos | carga | cuencas | acc | null */
+    bip: {
+      mostrar(capa) {
+        const on = new Set(capa ? CAPAS_BIP[capa] : []);
+        for (const id of new Set(Object.values(CAPAS_BIP).flat())) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on.has(id) ? 'visible' : 'none');
+      },
+      /** valores: { id: número }; max: escala fija para que la animación sea comparable entre horas */
+      estaciones(valores, max, sel = null) {
+        const m = max || Math.max(1, ...Object.values(valores));
+        map.getSource('bip-est')?.setData({ type: 'FeatureCollection', features: Object.entries(valores).filter(([id]) => geoEst[id]).map(([id, v]) => ({ type: 'Feature', properties: { id, v, r: Math.min(1, v / m), sel: id === sel }, geometry: { type: 'Point', coordinates: geoEst[id] } })) });
+      },
+      /** pares: [[origen, destino, n]] */
+      flujos(pares, max, color) {
+        const m = max || Math.max(1, ...pares.map(p => p[2]));
+        map.getSource('bip-flujos')?.setData({ type: 'FeatureCollection', features: pares.filter(p => geoEst[p[0]] && geoEst[p[1]]).map(([a, b, n]) => ({ type: 'Feature', properties: { n, r: Math.min(1, n / m), color }, geometry: { type: 'LineString', coordinates: curva(geoEst[a], geoEst[b]) } })) });
+      },
+      /** tramos: [[línea, a, b, carga, color]] */
+      carga(tramos, max) {
+        const m = max || Math.max(1, ...tramos.map(t => t[3]));
+        map.getSource('bip-carga')?.setData({ type: 'FeatureCollection', features: tramos.filter(t => geoEst[t[1]] && geoEst[t[2]] && t[3] > 0).map(([l, a, b, n, color]) => ({ type: 'Feature', properties: { n, r: Math.min(1, n / m), color, l }, geometry: { type: 'LineString', coordinates: [geoEst[a], geoEst[b]] } })) });
+      },
+      cuenca(features) { map.getSource('bip-cuenca')?.setData({ type: 'FeatureCollection', features }); },
+      volarA(id, zoom = 12.2) { if (geoEst[id]) map.flyTo({ center: geoEst[id], zoom: Math.max(map.getZoom(), zoom), duration: 900 }); },
+      encuadrarRed() { const b = new maplibregl.LngLatBounds(); Object.values(geoEst).forEach(c => b.extend(c)); map.fitBounds(b, { padding: 50, duration: 800 }); },
+    },
   };
   return api;
 }

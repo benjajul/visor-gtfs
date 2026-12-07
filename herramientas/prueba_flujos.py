@@ -141,9 +141,49 @@ async def criterios_aceptacion():
     return res, errs
 
 
+async def explorar_y_accesibilidad():
+    res=[]
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        pg = await b.new_page(viewport={'width':1440,'height':880}); errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.on('console', lambda m: errs.append(m.text) if m.type=='error' and 'tiles' not in m.text and 'ERR_' not in m.text and 'Failed to load' not in m.text else None)
+        ok=lambda n,c: res.append((n,bool(c)))
+        await pg.goto(URL + '#/explorar'); await pg.wait_for_timeout(3500)
+        ok('explorar: capítulo', 'CAPÍTULO 1' in (await pg.inner_text('#exp-historia')).upper())
+        await pg.click('[data-cap="1"]'); await pg.wait_for_timeout(800)
+        await pg.click('#lt-play'); await pg.wait_for_timeout(2200); await pg.click('#lt-play')
+        ok('play avanza', (await pg.inner_text('#lt-hora')) != '07:30')
+        await pg.click('#exp-modo [data-v=libre]'); await pg.wait_for_timeout(500)
+        await pg.click('#lt-pub [data-v=mayor]'); await pg.wait_for_timeout(500)
+        await pg.click('#exp-libre li[data-est] >> nth=0'); await pg.wait_for_timeout(800)
+        ok('detalle estación', await pg.locator('.tarjeta-est').count()==1)
+        for c in ['flujos','carga','cuencas']:
+            await pg.click(f'[data-capa={c}]'); await pg.wait_for_timeout(1500)
+        ok('cuenca reparto', await pg.locator('.reparto').count()==1)
+        await pg.goto(URL + '#/accesibilidad'); await pg.wait_for_timeout(2500)
+        ok('accesibilidad lista', await pg.locator('.ranking.eq li').count()>10)
+        await pg.click('.ranking.eq li >> nth=0'); await pg.wait_for_timeout(600)
+        await pg.click('.ranking.eq li.sel [data-ver3d]'); await pg.wait_for_timeout(5000)
+        ok('ver en 3D → Rutas', 'estacion' in pg.url and await pg.locator('[data-pane=ruta]').is_visible())
+        await pg.wait_for_timeout(1500)
+        ok('exposición en Rutas', await pg.locator('#acc-criticos .expo').count()>0)
+        await pg.click('.rail-btn[data-tab=resumen]'); await pg.wait_for_timeout(800)
+        ok('demanda en Resumen', await pg.locator('#res-demanda svg').count()>=1)
+        await pg.click('#res-explorar'); await pg.wait_for_timeout(2500)
+        ok('Resumen → Explorar estación', 'explorar' in pg.url and await pg.locator('.tarjeta-est').count()==1)
+        ctx = await b.new_context(viewport={'width':390,'height':820}, is_mobile=True, has_touch=True)
+        m = await ctx.new_page(); m.on('pageerror', lambda e: errs.append(str(e)))
+        await m.goto(URL + '#/explorar'); await m.wait_for_timeout(3500)
+        await m.goto(URL + '#/accesibilidad'); await m.wait_for_timeout(2500)
+        ctx2 = await b.new_context(viewport={'width':1024,'height':768})
+        t = await ctx2.new_page(); await t.goto(URL + '#/explorar'); await t.wait_for_timeout(3500)
+        await b.close()
+    return res, errs
+
+
 async def main():
     todo_ok = True
-    for titulo, f in (('Flujos críticos', flujos_criticos), ('Criterios de aceptación', criterios_aceptacion)):
+    for titulo, f in (('Flujos críticos', flujos_criticos), ('Criterios de aceptación', criterios_aceptacion), ('Explorar y Accesibilidad', explorar_y_accesibilidad)):
         res, errs = await f()
         print(f'\n== {titulo} ==')
         for n, v in res:

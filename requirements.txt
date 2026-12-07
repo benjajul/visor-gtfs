@@ -1,2 +1,4 @@
 numpy>=1.24
 pymupdf>=1.23   # solo para convertir los esquemas PDF de Metro (herramientas/)
+pandas>=2.0    # solo para procesar las transacciones bip! (pipeline/bip.py)
+pyshp>=2.3     # solo para leer las zonas 777 (pipeline/bip.py)
