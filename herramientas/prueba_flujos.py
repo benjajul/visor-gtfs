@@ -169,7 +169,7 @@ async def explorar_y_accesibilidad():
         ok('exposición en Rutas', await pg.locator('#acc-criticos .expo').count()>0)
         await pg.click('.rail-btn[data-tab=resumen]'); await pg.wait_for_timeout(800)
         ok('demanda en Resumen', await pg.locator('#res-demanda svg').count()>=1)
-        await pg.click('#res-explorar'); await pg.wait_for_timeout(2500)
+        await pg.click('[data-explorar-est]'); await pg.wait_for_timeout(2500)
         ok('Resumen → Explorar estación', 'explorar' in pg.url and await pg.locator('.tarjeta-est').count()==1)
         ctx = await b.new_context(viewport={'width':390,'height':820}, is_mobile=True, has_touch=True)
         m = await ctx.new_page(); m.on('pageerror', lambda e: errs.append(str(e)))

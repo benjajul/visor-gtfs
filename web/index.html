@@ -141,6 +141,8 @@
     </aside>
     <div id="lienzo-red" class="lienzo" tabindex="-1">
       <div id="mapa" class="mapa" aria-label="Mapa de la red"></div>
+      <!-- leyenda dinámica del espacio Explorar -->
+      <div class="exp-leyenda" id="exp-leyenda" aria-live="polite" hidden></div>
       <!-- barra de tiempo del espacio Explorar -->
       <div class="linea-tiempo" id="linea-tiempo" hidden>
         <div class="lt-fila">
@@ -291,7 +293,9 @@
 
     <div id="escena" class="escena lienzo">
       <div class="vistas3d" role="toolbar" aria-label="Cámara y exportación">
-        <button id="btn-encuadre" title="Vista isométrica y encuadre"><i data-ico="encuadrar" data-tam="15"></i><span class="txt">Iso</span></button>
+        <button id="btn-encuadrar" title="Encuadrar la estación en la vista actual"><i data-ico="encuadrar" data-tam="15"></i><span class="txt">Encuadrar</span></button>
+        <span class="sep"></span>
+        <button id="btn-encuadre" title="Vista isométrica"><i data-ico="capas" data-tam="15"></i><span class="txt">Iso</span></button>
         <button id="btn-planta" title="Vista en planta (desde arriba)"><i data-ico="planta" data-tam="15"></i><span class="txt">Planta</span></button>
         <button id="btn-corte" title="Vista en corte (de lado)"><i data-ico="corte" data-tam="15"></i><span class="txt">Corte</span></button>
         <span class="sep"></span>
@@ -327,15 +331,26 @@
 
   <dialog id="dlg-ayuda" class="dlg">
     <h2>Cómo usar Pathways 3D</h2>
+    <p class="ayuda">Portal para ver cómo funcionan por dentro las estaciones de Metro y cómo las usan las personas.</p>
+    <h3>Espacios</h3>
     <ul>
-      <li><b>Red:</b> busca una estación, filtra la lista o haz clic en el mapa para abrir su modelo. <i>Analizar tiempos</i> colorea el mapa según el tiempo puerta a puerta desde un origen.</li>
-      <li><b>Modelo 3D:</b> arrastrar orbita, clic derecho desplaza, rueda acerca. Clic en un elemento abre el inspector.</li>
-      <li><b>Rutas:</b> recorrido más rápido, matriz de accesibilidad y equipos críticos.</li>
-      <li><b>Servicio:</b> tiempo hasta el tren, combinaciones y buses según el período.</li>
-      <li><b>Calidad:</b> observaciones del feed; <i>Localizar</i> lleva al elemento.</li>
-      <li><b>Teclado:</b> <kbd>/</kbd> busca · <kbd>Esc</kbd> limpia la selección y luego vuelve a la red.</li>
+      <li><b>Red:</b> busca o filtra estaciones; <i>Analizar tiempos</i> colorea el mapa por tiempo puerta a puerta desde un origen.</li>
+      <li><b>Explorar:</b> demanda por media hora, día y público; líneas de deseo, carga por tramo y cuencas. Empieza con el recorrido guiado.</li>
+      <li><b>Accesibilidad:</b> equipos críticos ordenados por personas expuestas (estimadas); <i>Abrir en Modelo 3D</i> lleva al equipo.</li>
+      <li><b>Estación:</b> Resumen, Modelo 3D, Rutas, Servicio, Calidad y Esquema.</li>
     </ul>
-    <p class="ayuda">Etiquetas de origen del dato: <span class="tag of">GTFS</span> dato del feed · <span class="tag mod">Modelado</span> calculado a partir del feed · <span class="tag sim">Simulado</span> ilustrativo, no oficial.</p>
+    <h3>De dónde viene cada dato</h3>
+    <p class="ayuda"><span class="tag of">GTFS</span> dato del feed oficial · <span class="tag mod">Modelado</span> calculado a partir del feed (rutas, accesibilidad, tiempos, geometría) · <span class="tag of">Observado</span> agregados de transacciones bip! (DTPM, abril 2026) · <span class="tag sim">Simulado</span> ilustrativo, no oficial (tránsito en superficie, combinaciones).</p>
+    <h3>Qué es real y qué es reconstruido en el 3D</h3>
+    <ul>
+      <li><b>Con coordenada del GTFS:</b> accesos y algunos nodos; se dibujan en su lugar.</li>
+      <li><b>Reconstruido:</b> la planta de los nodos sin coordenada se ordena a partir de los largos (<code>length</code>), y las cotas se estiman con <code>level_index</code> y los peldaños. Es un esquema fiel a la conectividad, no un plano de arquitectura.</li>
+      <li><b>Separación vertical:</b> es una exageración visual para leer los niveles; no cambia ningún cálculo.</li>
+    </ul>
+    <h3>Públicos y privacidad</h3>
+    <p class="ayuda">Adultos mayores y estudiantes se distinguen por el tipo de tarjeta (clasificación operacional de la fuente), no por atributos de las personas. Solo se publican agregados: nunca identificadores de tarjeta ni viajes individuales.</p>
+    <h3>Teclado</h3>
+    <p class="ayuda"><kbd>/</kbd> busca · <kbd>Esc</kbd> limpia la selección, cierra el esquema y luego vuelve a la red.</p>
     <form method="dialog"><button class="btn primary">Entendido</button></form>
   </dialog>
 

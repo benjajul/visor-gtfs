@@ -722,10 +722,22 @@ export class Visor3D {
     };
   }
 
-  png(nombre) {
+  png(nombre, pie = []) {
     this.renderer.render(this.scene, this.camera);
+    const src = this.renderer.domElement;
+    // copia con una franja al pie que identifica estación, fuente y fecha
+    const alto = pie.length ? 18 * pie.length + 16 : 0;
+    const c = document.createElement('canvas');
+    c.width = src.width; c.height = src.height + alto;
+    const g = c.getContext('2d');
+    g.drawImage(src, 0, 0);
+    if (alto) {
+      g.fillStyle = '#0b0f14'; g.fillRect(0, src.height, c.width, alto);
+      g.fillStyle = '#e8eef4'; g.font = '600 13px Inter, Segoe UI, sans-serif';
+      pie.forEach((t, i) => { g.font = `${i ? 400 : 600} ${i ? 12 : 13}px Inter, Segoe UI, sans-serif`; g.fillStyle = i ? '#9aaabd' : '#e8eef4'; g.fillText(t, 12, src.height + 20 + i * 18); });
+    }
     const a = document.createElement('a');
-    a.href = this.renderer.domElement.toDataURL('image/png');
+    a.href = c.toDataURL('image/png');
     a.download = `${nombre}.png`;
     a.click();
   }

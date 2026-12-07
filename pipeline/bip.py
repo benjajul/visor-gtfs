@@ -405,7 +405,16 @@ def main(viajes: str, zonas: str | None = None, usar_cache: bool = False):
             sin_ruta.append({"est": sid, "accesibilidad": m["accesibilidad"],
                              "personas": {d: [int(round(ent[d][p][i].sum() + sal[d][p][i].sum())) for p in range(3)] for d in hay}})
     equipos.sort(key=lambda e: -e["personas"].get("laboral", [0])[0])
-    (SAL / "accesibilidad.json").write_text(json.dumps({"equipos": equipos, "sin_ruta": sin_ruta}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # personas que entran o salen a la calle por estación (base para la proporción de cada equipo)
+    calle = {}
+    for d in hay:
+        tot_e = defaultdict(lambda: np.zeros(3))
+        for (s_, l_, sen_), v in sube[d].items():
+            tot_e[s_] += v
+        for (s_, l_, sen_), v in baja[d].items():
+            tot_e[s_] += v
+        calle[d] = {k: [int(round(x)) for x in v] for k, v in tot_e.items()}
+    (SAL / "accesibilidad.json").write_text(json.dumps({"equipos": equipos, "sin_ruta": sin_ruta, "calle": calle}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     # ---- metadatos y capítulos del recorrido guiado (cifras calculadas, no escritas a mano)
     def top(d, p, h0, h1, k=3, m="ent"):
@@ -428,7 +437,7 @@ def main(viajes: str, zonas: str | None = None, usar_cache: bool = False):
     valle = lambda arr: 100 * arr[20:34].sum() / max(1, arr.sum())
     cl = carga["laboral"][0].sum(axis=0) if "laboral" in hay else np.zeros(1)
     l_, a_, b_ = red.tramos[int(np.argmax(cl))]
-    carga_top = f"{red.E[a_]['nombre']} → {red.E[b_]['nombre']} en la {l_.replace('L', 'Línea ')} ({mil(cl.max())} personas en el día)"
+    carga_top_txt = f"{red.E[a_]['nombre']} → {red.E[b_]['nombre']} en la {l_.replace('L', 'Línea ')}"
 
     meta = {
         "fuente": "Tablas de viajes DTPM (transacciones bip!), abril 2026",
@@ -436,24 +445,33 @@ def main(viajes: str, zonas: str | None = None, usar_cache: bool = False):
         "acceso": {d: {"pie": int(acceso[d][:, 0].sum()), "bus": int(acceso[d][:, 1].sum()), "otro": int(acceso[d][:, 2].sum())} for d in hay},
         "privacidad": f"Solo agregados: estación × media hora, pares con ≥ {MIN_FLUJO} viajes por hora, zonas con ≥ {MIN_ZONA} entradas.",
         "capitulos": [
-            {"titulo": "La red despierta", "dia": "laboral", "publico": "todos", "capa": "demanda", "t": 12,
-             "texto": f"A las 6:00 ya entran {mil(ent['laboral'][0][:, 12].sum())} personas en media hora. Las primeras estaciones en llenarse están en la periferia: {lista(n for n, _ in top('laboral', 0, 12, 13))}."},
-            {"titulo": "La punta de la mañana", "dia": "laboral", "publico": "todos", "capa": "demanda", "t": punta,
-             "texto": f"A las {hh(punta)} se alcanza el máximo de la mañana: {mil(curva[punta])} entradas en media hora. Las estaciones con más entradas son {lista(f'{n} ({mil(v)})' for n, v in top('laboral', 0, punta, punta + 1))}."},
-            {"titulo": "¿Hacia dónde van?", "dia": "laboral", "publico": "todos", "capa": "flujos", "t": punta,
+            {"titulo": "¿Cuándo despierta la red?", "dia": "laboral", "publico": None, "capa": "demanda", "t": 12,
+             "cifra": mil(ent['laboral'][0][:, 12].sum()), "unidad": "entradas entre 6:00 y 6:30",
+             "texto": f"Las primeras estaciones en llenarse están en la periferia: {lista(n for n, _ in top('laboral', 0, 12, 13))}."},
+            {"titulo": "¿Cuándo es la punta de la mañana?", "dia": "laboral", "publico": None, "capa": "demanda", "t": punta,
+             "cifra": mil(curva[punta]), "unidad": f"entradas entre {hh(punta)} y {hh(punta + 1)}",
+             "texto": f"Es el máximo de la mañana. Las estaciones con más entradas son {lista(f'{n} ({mil(v)})' for n, v in top('laboral', 0, punta, punta + 1))}."},
+            {"titulo": "¿Hacia dónde va la gente?", "dia": "laboral", "publico": None, "capa": "flujos", "t": punta,
+             "cifra": mil(od['laboral'][0, punta // 2].sum()), "unidad": f"viajes entre estaciones de {hh(punta // 2 * 2)} a {hh(punta // 2 * 2 + 2)}",
              "texto": "Las líneas de deseo unen los pares de estaciones con más viajes en esa hora. La curva de cada línea se dobla hacia la derecha del sentido del viaje, así se distingue la ida de la vuelta."},
-            {"titulo": "La carga en los tramos", "dia": "laboral", "publico": "todos", "capa": "carga", "t": punta,
-             "texto": f"Asignando cada viaje por la ruta más corta se estima cuánta gente pasa por cada tramo entre estaciones, en cada sentido. El tramo más cargado del día es {carga_top}."},
-            {"titulo": "Adultos mayores", "dia": "laboral", "publico": "mayor", "capa": "demanda", "t": am_pico,
-             "texto": f"Las personas mayores hacen {mil(tot['laboral']['mayor'])} entradas en un día laboral. El {round(valle(am))} % ocurre entre las 10:00 y las 17:00, contra el {round(valle(curva))} % del total de usuarios. Su máximo es a las {hh(am_pico)} y las estaciones donde más entran son {lista(n for n, _ in top('laboral', 1, 0, 48))}."},
-            {"titulo": "Estudiantes", "dia": "laboral", "publico": "estudiante", "capa": "demanda", "t": es_pico,
-             "texto": f"Estudiantes: {mil(tot['laboral']['estudiante'])} entradas en el día ({round(100 * tot['laboral']['estudiante'] / max(1, tot['laboral']['todos']))} % del total). En la tarde su máximo es a las {hh(es_pico)}. Donde más entran: {lista(n for n, _ in top('laboral', 2, 0, 48))}."},
-            {"titulo": "La tarde de regreso", "dia": "laboral", "publico": "todos", "capa": "demanda", "t": punta_t,
-             "texto": f"A las {hh(punta_t)} el flujo se invierte: el centro y el oriente se vacían. Más entradas en {lista(n for n, _ in top('laboral', 0, punta_t, punta_t + 1))}."},
-            {"titulo": "Fin de semana", "dia": "sabado" if "sabado" in hay else "laboral", "publico": "todos", "capa": "demanda", "t": 26,
-             "texto": (f"El sábado la red mueve {mil(tot['sabado']['todos'])} entradas, el {round(100 * tot['sabado']['todos'] / max(1, tot['laboral']['todos']))} % de un día laboral, y el domingo {mil(tot.get('domingo', {}).get('todos', 0))}. La demanda se reparte a lo largo del día, sin una punta marcada." if "sabado" in hay else "")},
-            {"titulo": "¿De dónde vienen?", "dia": "laboral", "publico": "todos", "capa": "cuencas", "t": punta, "estacion": "PM",
-             "texto": f"La cuenca muestra las zonas donde empiezan los viajes de quienes entran a una estación. En la red, el {round(100 * acceso['laboral'][:, 1].sum() / max(1, acceso['laboral'].sum()))} % de las entradas de un día laboral llega en bus. Elige cualquier estación para ver la suya."},
+            {"titulo": "¿Qué tramos se cargan más?", "dia": "laboral", "publico": None, "capa": "carga", "t": punta,
+             "cifra": mil(cl.max()), "unidad": "personas al día en el tramo más cargado",
+             "texto": f"El tramo más cargado es {carga_top_txt}. La carga se estima asignando cada viaje por la ruta con menos tramos y combinaciones, en cada sentido."},
+            {"titulo": "¿Cómo viajan las personas mayores?", "dia": "laboral", "publico": "mayor", "capa": "demanda", "t": am_pico,
+             "cifra": f"{round(valle(am))} %", "unidad": "de sus entradas ocurre entre 10:00 y 17:00",
+             "texto": f"En el total de usuarios esa proporción es {round(valle(curva))} %. Las personas mayores hacen {mil(tot['laboral']['mayor'])} entradas en un día laboral; su máximo es a las {hh(am_pico)} y donde más entran es en {lista(n for n, _ in top('laboral', 1, 0, 48))}."},
+            {"titulo": "¿Y los estudiantes?", "dia": "laboral", "publico": "estudiante", "capa": "demanda", "t": es_pico,
+             "cifra": f"{round(100 * tot['laboral']['estudiante'] / max(1, tot['laboral']['todos']))} %", "unidad": "de las entradas de un día laboral",
+             "texto": f"Son {mil(tot['laboral']['estudiante'])} entradas en el día. En la tarde su máximo es a las {hh(es_pico)}. Donde más entran: {lista(n for n, _ in top('laboral', 2, 0, 48))}."},
+            {"titulo": "¿Cómo es la tarde de regreso?", "dia": "laboral", "publico": None, "capa": "demanda", "t": punta_t,
+             "cifra": mil(curva[punta_t]), "unidad": f"entradas entre {hh(punta_t)} y {hh(punta_t + 1)}",
+             "texto": f"El flujo se invierte: el centro y el oriente se vacían. Más entradas en {lista(n for n, _ in top('laboral', 0, punta_t, punta_t + 1))}."},
+            {"titulo": "¿Qué cambia el fin de semana?", "dia": "sabado" if "sabado" in hay else "laboral", "publico": None, "capa": "demanda", "t": 26,
+             "cifra": f"{round(100 * tot['sabado']['todos'] / max(1, tot['laboral']['todos']))} %" if "sabado" in hay else "", "unidad": "es la demanda del sábado respecto de un día laboral",
+             "texto": (f"El sábado son {mil(tot['sabado']['todos'])} entradas y el domingo {mil(tot.get('domingo', {}).get('todos', 0))}. La demanda se reparte a lo largo del día, sin una punta marcada." if "sabado" in hay else "")},
+            {"titulo": "¿De dónde viene la gente?", "dia": "laboral", "publico": None, "capa": "cuencas", "t": punta, "estacion": "PM",
+             "cifra": f"{round(100 * acceso['laboral'][:, 1].sum() / max(1, acceso['laboral'].sum()))} %", "unidad": "de las entradas de un día laboral llega en bus",
+             "texto": "La cuenca muestra las zonas 777 donde empiezan los viajes de quienes entran a una estación, a pie o en bus. Elige cualquier estación para ver la suya."},
         ],
     }
     (SAL / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")

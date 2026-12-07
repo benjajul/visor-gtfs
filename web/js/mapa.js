@@ -38,7 +38,7 @@ function colorEstacion(P) {
     P.nucleo];
 }
 
-export async function crearMapa(contenedor, red, { onSelect, tiempoDe, popupExtra } = {}) {
+export async function crearMapa(contenedor, red, { onSelect, tiempoDe, popupExtra, bipPopup } = {}) {
   let tema = temaActual();
   let P = PALETA[tema];
   const estilo = await cargarEstilo(tema);
@@ -214,6 +214,21 @@ export async function crearMapa(contenedor, red, { onSelect, tiempoDe, popupExtr
     popup.remove();
   });
   map.on('click', 'est', ev => onSelect(ev.features[0].properties.id));
+  // ---- información de las capas de demanda (tramo, línea de deseo, zona) ----
+  const popBip = new maplibregl.Popup({ closeButton: false, closeOnClick: true, offset: 8, maxWidth: '280px' });
+  for (const capa of ['bip-carga', 'bip-flujos']) {
+    map.on('mousemove', capa, ev => {
+      if (!bipPopup) return;
+      map.getCanvas().style.cursor = 'pointer';
+      popBip.setLngLat(ev.lngLat).setHTML(bipPopup(capa.slice(4), ev.features[0].properties)).addTo(map);
+    });
+    map.on('mouseleave', capa, () => { map.getCanvas().style.cursor = ''; popBip.remove(); });
+    map.on('click', capa, ev => bipPopup && popBip.setLngLat(ev.lngLat).setHTML(bipPopup(capa.slice(4), ev.features[0].properties)).addTo(map));
+  }
+  map.on('click', 'bip-cuenca', ev => {
+    if (!bipPopup || map.queryRenderedFeatures(ev.point, { layers: ['est'] }).length) return;
+    popBip.setLngLat(ev.lngLat).setHTML(bipPopup('cuenca', ev.features[0].properties)).addTo(map);
+  });
   map.on('click', 'acc', ev => onSelect(ev.features[0].properties.est));
 
   const PROPIAS = new Set(['lineas', 'est', 'acc', 'conn', 'radio300', 'edificios', 'bip-est', 'bip-flujos', 'bip-carga', 'bip-cuenca']);
@@ -281,16 +296,18 @@ export async function crearMapa(contenedor, red, { onSelect, tiempoDe, popupExtr
       /** pares: [[origen, destino, n]] */
       flujos(pares, max, color) {
         const m = max || Math.max(1, ...pares.map(p => p[2]));
-        map.getSource('bip-flujos')?.setData({ type: 'FeatureCollection', features: pares.filter(p => geoEst[p[0]] && geoEst[p[1]]).map(([a, b, n]) => ({ type: 'Feature', properties: { n, r: Math.min(1, n / m), color }, geometry: { type: 'LineString', coordinates: curva(geoEst[a], geoEst[b]) } })) });
+        map.getSource('bip-flujos')?.setData({ type: 'FeatureCollection', features: pares.filter(p => geoEst[p[0]] && geoEst[p[1]]).map(([a, b, n]) => ({ type: 'Feature', properties: { a, b, n, r: Math.min(1, n / m), color }, geometry: { type: 'LineString', coordinates: curva(geoEst[a], geoEst[b]) } })) });
       },
       /** tramos: [[línea, a, b, carga, color]] */
       carga(tramos, max) {
         const m = max || Math.max(1, ...tramos.map(t => t[3]));
-        map.getSource('bip-carga')?.setData({ type: 'FeatureCollection', features: tramos.filter(t => geoEst[t[1]] && geoEst[t[2]] && t[3] > 0).map(([l, a, b, n, color]) => ({ type: 'Feature', properties: { n, r: Math.min(1, n / m), color, l }, geometry: { type: 'LineString', coordinates: [geoEst[a], geoEst[b]] } })) });
+        map.getSource('bip-carga')?.setData({ type: 'FeatureCollection', features: tramos.filter(t => geoEst[t[1]] && geoEst[t[2]] && t[3] > 0).map(([l, a, b, n, color]) => ({ type: 'Feature', properties: { a, b, n, r: Math.min(1, n / m), color, l }, geometry: { type: 'LineString', coordinates: [geoEst[a], geoEst[b]] } })) });
       },
       cuenca(features) { map.getSource('bip-cuenca')?.setData({ type: 'FeatureCollection', features }); },
+      /** margen inferior para que la barra de tiempo no tape el centro del mapa */
+      margen(px) { map.easeTo({ padding: { top: 0, left: 0, right: 0, bottom: px }, duration: 300 }); },
       volarA(id, zoom = 12.2) { if (geoEst[id]) map.flyTo({ center: geoEst[id], zoom: Math.max(map.getZoom(), zoom), duration: 900 }); },
-      encuadrarRed() { const b = new maplibregl.LngLatBounds(); Object.values(geoEst).forEach(c => b.extend(c)); map.fitBounds(b, { padding: 50, duration: 800 }); },
+      encuadrarRed(abajo = 50) { const b = new maplibregl.LngLatBounds(); Object.values(geoEst).forEach(c => b.extend(c)); map.fitBounds(b, { padding: { top: 40, left: 40, right: 40, bottom: abajo }, duration: 800 }); },
     },
   };
   return api;

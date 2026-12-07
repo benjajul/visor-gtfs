@@ -63,6 +63,8 @@ Quedan en espera:
 | 🟡 | Hoja inferior arrastrable | Alturas fijas (cerrada/media/completa) con gesto en móvil. | Maestro §9 |
 | 🟡 | Separar app.js en módulos | Navegación/estado, paneles, vista red, vista estación e inspector, sin cambiar lógica. | Maestro §10 |
 | 🟡 | Pruebas con usuarios y lector de pantalla | Validar flujos críticos con personas usuarias, teclado y lector de pantalla reales. | Propuesta §8 · Maestro §15 |
+| 🟡 | Exportar imagen en Explorar | Captura del mapa con día, público, hora y fuente al pie (el 3D ya la tiene). | Maestro v3 §10 |
+| 🟡 | Filtro por sentido en Elementos GTFS | Mostrar solo arcos unidireccionales o bidireccionales. | Maestro v3 §7 |
 | 🟡 | Medición de rendimiento | Carga inicial, apertura de estación, cambio de capas y fluidez de cámara contra la línea base. | Maestro §13 |
 
 ## Datos BIP (transacciones)
@@ -101,6 +103,7 @@ más demanda en el Resumen de cada estación. Ver `docs/PROPUESTA.md`.
 | ✅ | Equipos críticos para la accesibilidad | 2 dic |
 | ✅ | Edificios OSM 300 m | 2 dic |
 | ✅ | Mapa circular, pasillos sin cruzar vías | 5 dic |
+| ✅ | Documento maestro v3 (paleta, capítulos con cifra, leyenda dinámica, fichas, Resumen con día y público, categorías de calidad) | 7 dic |
 | ✅ | Demanda bip!: Explorar (storymap, hora/día/público, flujos, carga, cuencas) y Accesibilidad (personas por equipo crítico) | 7 dic |
 | ✅ | Rediseño etapas 1–7: sistema visual, rail de espacios, barra de estado, Red con modo de análisis, Resumen, capas en 6 grupos, inspector por secciones, casos de borde de rutas, Calidad con filtros, responsive y pruebas | 5 dic |
 | ✅ | Tránsito simulado (autos por sentido OSM, micros por trazado y frecuencia GTFS) y preparación para GitHub Pages | 5 dic |

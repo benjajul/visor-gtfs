@@ -9,7 +9,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 
 const DIAS = { laboral: 'Laboral', sabado: 'Sábado', domingo: 'Domingo' };
 const PUBLICOS = { todos: 'Todo público', mayor: 'Adultos mayores', estudiante: 'Estudiantes' };
-const COLOR_PUB = { todos: '#4ea8de', mayor: '#c084fc', estudiante: '#f59e0b' };
+const COLOR_PUB = { todos: '#4fc3f7', mayor: '#c084fc', estudiante: '#f59e0b' };
 const CAPAS = {
   demanda: { nombre: 'Demanda', ico: 'movimiento', ayuda: 'Entradas o salidas por estación en cada media hora, como mapa de calor.' },
   flujos: { nombre: 'Líneas de deseo', ico: 'ruta', ayuda: 'Pares de estaciones con más viajes en la hora: de dónde a dónde se mueve la gente.' },
@@ -82,8 +82,52 @@ export function crearExplorar(ctx) {
       b.estaciones({ [st.sel]: 1 }, 1, st.sel);
     }
     pintarTiempo();
+    pintarLeyenda();
     pintarPanel();
     barra({ modo: st.capa === 'cuencas' ? `Explorar · Cuencas · día laboral · ${nombre(st.sel)}` : `Explorar · ${CAPAS[st.capa].nombre} · ${DIAS[st.dia]} · ${PUBLICOS[st.publico]} · ${hhmm(st.t)}` });
+  }
+
+  // ---------------------------------------------------------------- leyenda dinámica junto al mapa
+  function pintarLeyenda() {
+    const el = $('#exp-leyenda'); if (!el) return;
+    const franja = `${String(st.t >> 1).padStart(2, '0')}:00–${String((st.t >> 1) + 1).padStart(2, '0')}:00`;
+    const ctx = st.capa === 'cuencas' ? `Día laboral · ${esc(nombre(st.sel))}` : `${DIAS[st.dia]} · ${PUBLICOS[st.publico]} · ${st.capa === 'demanda' ? `${hhmm(st.t)}–${hhmm(Math.min(47, st.t + 1))}` : franja}`;
+    let cuerpo = '';
+    if (st.capa === 'demanda') {
+      const { max } = valoresDemanda();
+      cuerpo = `<div class="ley-t">${st.metrica === 'ent' ? 'Entradas' : 'Salidas'} por estación en media hora</div>
+        <div class="ley-rampa" style="background:linear-gradient(90deg,#2c7fb8,#41b6c4,#fdd835,#fb8c00,#e53935)"></div>
+        <div class="ley-esc"><span>0</span><span>${miles(max / 2)}</span><span>${miles(max)}</span></div>
+        <p class="ley-n">Escala fija para todo el día: los cambios de color son cambios reales de demanda.</p>`;
+    } else if (st.capa === 'flujos') {
+      const m = maxDe(`f|${st.dia}|${st.publico}`, () => 1);
+      cuerpo = `<div class="ley-t">Viajes por hora entre dos estaciones</div>
+        <div class="ley-anchos">${[0.15, 0.5, 1].map(r => `<span><i style="height:${0.5 + r * 8.5}px;background:${COLOR_PUB[st.publico]}"></i>${miles(m * r)}</span>`).join('')}</div>
+        <p class="ley-n">Solo pares con ${D.flu.minimo} o más viajes por hora; se muestran los 150 mayores. La curva se dobla hacia la derecha del sentido de viaje.</p>`;
+    } else if (st.capa === 'carga') {
+      const m = maxDe(`c|${st.dia}|${st.publico}`, () => 1);
+      cuerpo = `<div class="ley-t">Personas por hora y sentido en cada tramo</div>
+        <div class="ley-anchos">${[0.15, 0.5, 1].map(r => `<span><i style="height:${0.6 + r * 13.4}px;background:var(--muted)"></i>${miles(m * r)}</span>`).join('')}</div>
+        <p class="ley-n">Color de la línea de Metro. Cada sentido se dibuja a su derecha. <span class="tag mod">Asignación modelada</span></p>`;
+    } else if (st.capa === 'cuencas') {
+      cuerpo = `<div class="ley-t">Entradas a la estación según zona 777 de origen</div>
+        <div class="ley-rampa" style="background:linear-gradient(90deg,rgba(254,196,79,.35),#fb8c00,#e53935,#8e0000)"></div>
+        <div class="ley-esc"><span>pocas</span><span>muchas</span></div>
+        <p class="ley-n">Promedio de un día laboral. Solo zonas con 3 o más entradas. Clic en una zona para ver su valor.</p>`;
+    }
+    el.innerHTML = `<div class="ley-ctx">${ctx}</div>${cuerpo}<div class="ley-f"><span class="tag of">Observado bip!</span> DTPM, abril 2026</div>`;
+    el.hidden = false;
+  }
+
+  const margenBarra = () => (matchMedia('(max-width: 767px)').matches ? 105 : 140);
+
+  /** Texto para las ventanas emergentes de tramos, líneas de deseo y zonas. */
+  function popupCapa(capa, p) {
+    const franja = `${String(st.t >> 1).padStart(2, '0')}:00–${String((st.t >> 1) + 1).padStart(2, '0')}:00`;
+    if (capa === 'carga') return `<div class="pop"><h4>${esc(p.l)} · ${esc(nombre(p.a))} → ${esc(nombre(p.b))}</h4><div class="grid"><span>Personas</span><b>${miles(p.n)}</b><span>Franja</span><b>${franja}</b><span>Día · público</span><b>${DIAS[st.dia]} · ${PUBLICOS[st.publico]}</b></div><div class="cta">Estimación por asignación a la ruta más corta</div></div>`;
+    if (capa === 'flujos') return `<div class="pop"><h4>${esc(nombre(p.a))} → ${esc(nombre(p.b))}</h4><div class="grid"><span>Viajes</span><b>${miles(p.n)}</b><span>Franja</span><b>${franja}</b><span>Día · público</span><b>${DIAS[st.dia]} · ${PUBLICOS[st.publico]}</b></div></div>`;
+    if (capa === 'cuenca') return `<div class="pop"><h4>Zona 777 n° ${esc(p.z)}</h4><div class="grid"><span>Comuna</span><b>${esc(p.c)}</b><span>Entradas a ${esc(nombre(st.sel))}</span><b>${miles(p.v)}</b><span>Día</span><b>Laboral (promedio)</b></div></div>`;
+    return '';
   }
 
   // ---------------------------------------------------------------- barra de tiempo
@@ -118,7 +162,7 @@ export function crearExplorar(ctx) {
     $('#exp-historia').hidden = st.modo !== 'historia';
     $('#exp-libre').hidden = st.modo !== 'libre';
     if (st.modo === 'historia') pintarCapitulo(); else pintarLibre();
-    $('#exp-pie').innerHTML = D.meta ? `Fuente: ${esc(D.meta.fuente)}. Laboral: promedio ${D.meta.fechas.laboral.length} días (${D.meta.fechas.laboral[0]?.slice(5)} a ${D.meta.fechas.laboral.at(-1)?.slice(5)}); sábado ${D.meta.fechas.sabado[0]?.slice(5) || '—'}; domingo ${D.meta.fechas.domingo[0]?.slice(5) || '—'}. ${esc(D.meta.privacidad)}` : '';
+    $('#exp-pie').innerHTML = D.meta ? `<button class="btn ghost sm" data-restablecer>${icono('reiniciar', 13)} Restablecer exploración</button><br>Públicos según tipo de tarjeta (clasificación operacional de DTPM). Fuente: ${esc(D.meta.fuente)}. Laboral: promedio ${D.meta.fechas.laboral.length} días (${D.meta.fechas.laboral[0]?.slice(5)} a ${D.meta.fechas.laboral.at(-1)?.slice(5)}); sábado ${D.meta.fechas.sabado[0]?.slice(5) || '—'}; domingo ${D.meta.fechas.domingo[0]?.slice(5) || '—'}. ${esc(D.meta.privacidad)}` : '';
   }
 
   function pintarCapitulo() {
@@ -128,20 +172,23 @@ export function crearExplorar(ctx) {
       <div class="cap-prog" aria-hidden="true">${caps.map((_, i) => `<i class="${i === st.cap ? 'on' : i < st.cap ? 'ok' : ''}"></i>`).join('')}</div>
       <p class="cap-n">Capítulo ${st.cap + 1} de ${caps.length} · ${CAPAS[c.capa].nombre}</p>
       <h3 class="cap-t">${esc(c.titulo)}</h3>
+      ${c.cifra ? `<div class="cap-cifra"><b>${esc(c.cifra)}</b><span>${esc(c.unidad || '')}</span></div>` : ''}
       <p class="cap-x">${esc(c.texto)}</p>
+      <p class="cap-ctx">${DIAS[c.dia] || ''} · ${PUBLICOS[c.publico || 'todos']}${c.capa === 'cuencas' ? '' : ` · ${hhmm(c.t)}`} <span class="tag of">Observado</span>${c.capa === 'carga' || c.capa === 'flujos' ? ' <span class="tag mod">Asignación modelada</span>' : ''}</p>
       <div class="btnrow">
         <button class="btn" data-cap="-1" ${st.cap === 0 ? 'disabled' : ''}>← Anterior</button>
-        ${st.cap < caps.length - 1 ? '<button class="btn primary" data-cap="1">Siguiente →</button>' : '<button class="btn primary" data-ir-libre>Explorar por mi cuenta →</button>'}
+        ${st.cap < caps.length - 1 ? '<button class="btn primary" data-cap="1">Siguiente →</button>' : ''}
+        <button class="btn ghost" data-ir-libre>${icono('localizar', 14)} Explorar en el mapa</button>
       </div>
-      <p class="ayuda">Puedes mover la hora, el día y el público en la barra inferior en cualquier capítulo.</p>`;
+      <p class="ayuda">Al pasar a explorar se mantienen la capa, el día, el público y la hora del capítulo.</p>`;
   }
 
   function aplicarCapitulo(i) {
     const caps = D.meta.capitulos.filter(c => c.texto);
     st.cap = Math.max(0, Math.min(caps.length - 1, i));
     const c = caps[st.cap];
-    Object.assign(st, { dia: D.dem.dias[c.dia] ? c.dia : 'laboral', publico: c.publico, capa: c.capa, t: c.t, metrica: 'ent' });
-    if (c.estacion) { st.sel = c.estacion; mapa()?.bip.volarA(c.estacion, 11.2); } else mapa()?.bip.encuadrarRed();
+    Object.assign(st, { dia: D.dem.dias[c.dia] ? c.dia : 'laboral', publico: c.publico || 'todos', capa: c.capa, t: c.t, metrica: 'ent' });
+    if (c.estacion) { st.sel = c.estacion; mapa()?.bip.volarA(c.estacion, 11.2); } else mapa()?.bip.encuadrarRed(margenBarra() + 20);
     reproducir(false);
     pintar();
   }
@@ -201,7 +248,14 @@ export function crearExplorar(ctx) {
       <div class="block-h"><h3 class="sec" style="margin:0">${esc(nombre(st.sel))}</h3><button class="close-sm" data-cerrar-sel aria-label="Quitar selección">${icono('cerrar', 14)}</button></div>
       ${curvaSVG(series, { marca: st.t })}
       <p class="ayuda">${DIAS[st.dia]} · ${PUBLICOS[st.publico]}: <b>${miles(tot)}</b> ${st.metrica === 'ent' ? 'entradas' : 'salidas'} en el día; máximo a las <b>${hhmm(pico)}</b>.${st.publico !== 'todos' ? ` Son el ${Math.round((tot / Math.max(1, ser('todos').reduce((a, b) => a + b, 0))) * 100)} % del total.` : ''}</p>
+      <details class="tabla-alt"><summary>Ver como tabla</summary>${tablaHoras(ser(st.publico), st.metrica === 'ent' ? 'Entradas' : 'Salidas')}</details>
       <div class="btnrow"><button class="btn sm" data-ver-cuenca="${esc(st.sel)}">${icono('entorno', 13)} Ver cuenca</button><button class="btn sm" data-abrir="${esc(st.sel)}">${icono('capas', 13)} Modelo 3D</button></div></div>`;
+  }
+
+  function tablaHoras(v, titulo) {
+    const filas = [];
+    for (let h = 5; h < 24; h++) filas.push(`<tr><td>${String(h).padStart(2, '0')}:00</td><td class="n">${miles((v[h * 2] || 0) + (v[h * 2 + 1] || 0))}</td></tr>`);
+    return `<table class="vt"><thead><tr><th scope="col">Hora</th><th class="n" scope="col">${titulo}</th></tr></thead><tbody>${filas.join('')}</tbody></table>`;
   }
 
   function seleccionar(id) {
@@ -227,6 +281,10 @@ export function crearExplorar(ctx) {
       if (estado.espacio !== 'explorar') return;
       const c = e.target.closest('[data-cap]'); if (c) { aplicarCapitulo(st.cap + +c.dataset.cap); return; }
       if (e.target.closest('[data-ir-libre]')) { st.modo = 'libre'; pintar(); return; }
+      if (e.target.closest('[data-restablecer]')) {
+        Object.assign(st, { dia: 'laboral', publico: 'todos', metrica: 'ent', t: 15, capa: 'demanda', sel: null, acceso: 'todos' });
+        reproducir(false); mapa()?.bip.encuadrarRed(margenBarra() + 20); pintar(); return;
+      }
       const k = e.target.closest('[data-capa]'); if (k) { st.capa = k.dataset.capa; pintar(); return; }
       const li = e.target.closest('[data-est]'); if (li) { seleccionar(li.dataset.est); mapa()?.bip.volarA(li.dataset.est, 11.5); return; }
       const vc = e.target.closest('[data-ver-cuenca]'); if (vc) { st.capa = 'cuencas'; st.sel = vc.dataset.verCuenca; pintar(); return; }
@@ -241,12 +299,15 @@ export function crearExplorar(ctx) {
   return {
     init,
     async activar(on, { estacion } = {}) {
-      if (!on) { reproducir(false); mapa()?.bip.mostrar(null); return; }
+      if (!on) { reproducir(false); mapa()?.bip.mostrar(null); mapa()?.bip.margen(0); $('#exp-leyenda').hidden = true; return; }
+      mapa()?.bip.margen(margenBarra());
       try { await asegurar(st.capa); } catch (e) { aviso('No se encontraron los datos de demanda (web/data/bip). Ejecuta python -m pipeline.bip.', 'error', 0); return; }
       if (estacion) { st.sel = estacion; st.modo = 'libre'; st.capa = 'demanda'; mapa()?.bip.volarA(estacion, 11.2); }
       if (st.modo === 'historia' && !estacion) aplicarCapitulo(st.cap); else pintar();
     },
     seleccionar,
+    popupCapa,
+    tablaHoras,
     popup(id) {
       if (!D.dem) return '';
       const i = D.dem.ids.indexOf(id); if (i < 0) return '';
@@ -257,8 +318,9 @@ export function crearExplorar(ctx) {
     async perfil(id) {
       await asegurar('demanda');
       const i = D.dem.ids.indexOf(id); if (i < 0) return null;
-      const d = k => D.dem.dias[k]?.todos.ent[i];
-      return { laboral: d('laboral'), sabado: d('sabado'), domingo: d('domingo'), mayor: D.dem.dias.laboral?.mayor.ent[i], estudiante: D.dem.dias.laboral?.estudiante.ent[i] };
+      const out = {};
+      for (const [k, d] of Object.entries(D.dem.dias)) out[k] = { todos: d.todos.ent[i], mayor: d.mayor.ent[i], estudiante: d.estudiante.ent[i] };
+      return out;
     },
   };
 }

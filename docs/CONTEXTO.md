@@ -99,7 +99,7 @@ Comandos clave:
 
 Rail de espacios: **Red** · **Explorar** · **Accesibilidad** · **Resumen** · **Modelo 3D** · **Rutas** · **Servicio** · **Calidad** ·
 **Esquema**; panel contextual a la izquierda, lienzo al centro, inspector a la derecha, barra de
-estado abajo. Tema oscuro por defecto (paleta del documento maestro v2), claro opcional.
+estado abajo. Tema oscuro por defecto (paleta del documento maestro v3), claro opcional.
 Etiquetas de origen: GTFS (oficial) · Modelado · Simulado. Detalle y matriz de preservación en
 `docs/rediseno.md`.
 
@@ -112,6 +112,7 @@ Etiquetas de origen: GTFS (oficial) · Modelado · Simulado. Detalle y matriz de
 | 5 dic | Mapa circular; pasillos sin cruzar vías; capa de servicio (buses, transfers simulados, tiempo hasta el tren, matriz OD). |
 | 5 dic | Tránsito simulado; publicación en GitHub Pages. |
 | 5 dic | Rediseño de interfaz etapa 1 (propuesta UX) y etapas 2–7 (documento maestro v2). |
+| 7 dic | Documento maestro v3: paleta, capítulos con pregunta y cifra, leyenda dinámica, fichas de accesibilidad, Resumen con selector de día y público, categorías de calidad. |
 | 7 dic | Demanda bip!: espacios Explorar (recorrido guiado, hora/día/público, flujos, carga, cuencas) y Accesibilidad (personas por equipo crítico); demanda en Resumen; propuesta de objetivos (`docs/PROPUESTA.md`). |
 
 ## Cómo trabaja el asistente con esta carpeta (notas técnicas)

@@ -22,6 +22,22 @@ calidad o servicio. Todo el trabajo está en `web/index.html`, `web/css/app.css`
 | 6 · Servicio / Calidad / Esquema | Período visible y fijo arriba, aviso de tránsito ilustrativo; Calidad con filtros y contadores por severidad, Localizar que muestra nivel y tipo de arco ocultos, «sin referencia espacial»; Esquema con encuadrar y zoom, estado vacío con ayuda avanzada. | ✅ 5 dic |
 | 7 · Responsive y QA | ≥1280 completo; 768–1279 rail compacto e inspector superpuesto; <768 rail como barra inferior, paneles como hoja inferior, menos etiquetas 3D. `prefers-reduced-motion` apaga el tránsito. Pruebas automáticas en `herramientas/prueba_flujos.py`. | ✅ 5 dic |
 
+## Documento maestro v3 (7 dic) · aplicado
+
+| Tema | Cambio |
+|---|---|
+| Paleta | Tokens oscuros v3 (fondo #0B0F14, superficie #121A23, elevada #1B2733, borde #2A3948, acción #4FC3F7, accesible #36B37E, aviso #E7A93B, error #E06464). |
+| Explorar | Capítulos como **pregunta + cifra principal + contexto (día · público · hora · procedencia)** y botón *Explorar en el mapa* que conserva capa, día, público y hora. Leyenda dinámica junto al mapa con unidades y escala fija. Ventanas con valor, franja, día y público al pasar por tramos y líneas de deseo, y al hacer clic en una zona de cuenca. El mapa reserva margen inferior para que la barra de tiempo no tape estaciones. *Restablecer exploración* explícito. Tabla alternativa de la curva de la estación. Nota de que los públicos vienen del tipo de tarjeta. |
+| Accesibilidad | Ranking ordenable (personas, % de la estación, andenes, estación), día y público junto al ranking, rótulo «personas expuestas (estimadas)», proporción respecto de quienes entran o salen de la estación, ficha del equipo (andenes y sentido, método) con *Abrir en Modelo 3D* y *Resumen de la estación*; acceso directo desde estaciones sin ruta completa. |
+| Resumen | Indicadores con definición (incluye críticos y observaciones), alertas con qué ocurre, por qué importa y dónde revisar; curva de demanda con selector de día y público (una serie y el total como referencia), volumen, unidad, día y fuente, tabla alternativa; accesos a Modelo 3D, Rutas, Servicio y Explorar. |
+| Modelo 3D | Botón *Encuadrar* además de Iso / Planta / Corte; el PNG lleva al pie estación, fuente GTFS, «geometría reconstruida», separación vertical y fecha. |
+| Rutas | Etiqueta «Sin respaldo» en equipos críticos; *Localizar* avisa si el elemento no tiene geometría en el modelo. |
+| Calidad | Cada hallazgo muestra categoría (sentido de escaleras, nomenclatura, puertas PMR, atributos faltantes, niveles, identificadores) y por qué importa. |
+| Ayuda | Procedencias, qué es real y qué es reconstruido en el 3D, públicos y privacidad. |
+| Estados | Esqueleto de carga en la demanda del Resumen. |
+
+Decisión: los capítulos del recorrido fijan su propio público para que la cifra principal sea coherente con el mapa; en la exploración libre el público elegido se mantiene al cambiar de capa.
+
 ## Matriz de preservación (antes → después)
 
 | Función | Antes | Después | Prueba |
