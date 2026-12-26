@@ -82,6 +82,44 @@ más demanda en el Resumen de cada estación. Ver `docs/PROPUESTA.md`.
 | 🟡 | Uso de la tabla de etapas | Coordenadas UTM de subida para cuencas más finas que la zona 777 y transbordos bus→metro observados. | Datos, 7 dic |
 | 🟡 | Validación con usuarios | Probar el recorrido guiado y Accesibilidad con 2–3 personas de cada público. | Propuesta, 7 dic |
 
+## Tiempo de entrar y salir de las estaciones (comentario externo, 25 dic)
+
+Pregunta planteada: ¿cuánto tiempo adicional de viaje suma el diseño y la profundidad de las estaciones?
+Cálculo preliminar (25 dic; `traversal_time` del GTFS, promedio simple entre accesos; pares OD bip! de un día laboral; matriz OD de punta mañana):
+
+- Entrar y salir de las estaciones: 2,75 min por viaje, el **16,7 %** del tiempo puerta a puerta (22,1 min); unas 118.000 horas-persona por día laboral.
+- Acceso → andén: mediana 72 s; máximos Los Libertadores (164 s), Plaza de Armas (163 s) y Plaza Egaña (156 s); mínimo Neptuno (31 s). Correlación con la profundidad: 0,62.
+- Exceso sobre una estación «corta» (45 s, percentil 10): unas 54.000 horas-persona por día; Los Leones, Tobalaba, Plaza de Armas y Universidad de Chile suman cerca de 2.900 cada una.
+- Ruta sin escaleras: +45 s de mediana en la entrada; máximo Grecia (+102 s).
+
+Por tipo de elemento (cálculo preliminar del 25 dic, `traversal_time` del GTFS):
+
+- Segundos por metro de desnivel (mediana): escalera fija 1,7 · escalera mecánica 1,8 · ascensor 7,2. En el feed la mecánica cuesta casi lo mismo que la escalera fija y el ascensor unas cuatro veces más.
+- Entrada acceso → andén, ponderada por entradas: 83 s en total = pasillos 54 s (65 %), escaleras fijas 16 s (19 %), ascensores 6 s (7 %), torniquetes 4 s (5 %), mecánicas 4 s (4 %).
+- Ruta sin escaleras: 130 s = pasillos 56 s y ascensores 70 s (54 %): +47 s, casi todo por ascensores.
+- Más segundos en ascensor: Los Libertadores (64 s), Observatorio (56 s), Santiago Bueras y Gruta de Lourdes (54 s).
+- Advertencia: como mecánica y escalera fija tienen tiempos casi iguales, el reparto entre ellas en la ruta normal es en parte arbitrario; validar con velocidades de referencia antes de publicar.
+
+| Estado | Idea | Detalle |
+|---|---|---|
+| 🟡 | Espacio o capítulo «El costo de entrar y salir» | Ranking de estaciones por minutos y horas-persona, mapa por estación, separación entre desnivel y distancia horizontal, aporte de escalera fija, mecánica y ascensor, versión sin escaleras. |
+| 🟡 | Validar `traversal_time` | Contrastar con mediciones en terreno o con velocidades de referencia (Weidmann, Fruin) por tipo de elemento. |
+| 🟡 | Reparto por acceso | Ponderar los accesos con la cuenca (bus/pie) en vez de un promedio simple. |
+| 🟡 | Combinaciones internas | Sumar el tiempo de transbordo dentro de la red (hoy no incluido). |
+
+## Modelación peatonal y de red (recomendaciones externas, 11 dic)
+
+Sugerencias de un especialista en transporte, ordenadas por escala. Ninguna se ha iniciado.
+
+| Estado | Escala | Idea | Detalle | Referencias |
+|---|---|---|---|---|
+| 🟡 | Estación | Nivel de servicio peatonal | Flujo por metro de ancho en pasillos, escaleras y torniquetes en la media hora punta → nivel A–F (Fruin) en el 3D. Usa demanda bip! asignada a los pathways y `min_width` (32 % de los arcos lo tiene; el resto requiere supuesto o levantamiento). | Fruin (1971); TfL Station Planning Standards; Seriani et al. |
+| 🟡 | Estación | Modelo macroscópico («hidrodinámico») | Discretizar los pathways en celdas y cargar pelotones de cada tren (frecuencias GTFS) con un diagrama fundamental peatonal: colas en escaleras y torniquetes por minuto. | Boyles et al., cap. 9 (modelo de transmisión de celdas, LWR); Weidmann (1992) |
+| 🟡 | Estación | Microsimulación peatonal | Legion (comercial) u opciones abiertas (JuPedSim, Vadere) para 1–2 estaciones piloto con planos reales; el portal mostraría resultados (densidad, tiempos), no correría la simulación. | TfL, *Legion Best Practice Guide* |
+| 🟡 | Red | Asignación con congestión | Reemplazar la ruta más corta por equilibrio de usuario o logit con funciones de demora tipo BPR / capacidad de trenes. Relacionado con «asignación de carga más realista». | Boyles et al., §1.5, cap. 4–6 y 8; Ortúzar y Willumsen |
+| 🟡 | Evaluación | Costo social de fallas | Personas expuestas × tiempo adicional sin ruta sin escaleras × valor social del tiempo. | MESPIVU (MDSF/SECTRA), precios sociales vigentes |
+| 🟡 | Estratégica | Contexto ESTRAUS / VIVALDI | No replicar: usar como marco y, si SECTRA comparte resultados, contrastar con la carga por tramo observada. | SECTRA |
+
 ## Análisis
 
 | Estado | Tema | Detalle | Origen |
@@ -108,3 +146,17 @@ más demanda en el Resumen de cada estación. Ver `docs/PROPUESTA.md`.
 | ✅ | Rediseño etapas 1–7: sistema visual, rail de espacios, barra de estado, Red con modo de análisis, Resumen, capas en 6 grupos, inspector por secciones, casos de borde de rutas, Calidad con filtros, responsive y pruebas | 5 dic |
 | ✅ | Tránsito simulado (autos por sentido OSM, micros por trazado y frecuencia GTFS) y preparación para GitHub Pages | 5 dic |
 | ✅ | Conexiones con buses (150 m), transfers simulados (`simulado/`), tiempo hasta el tren, accesibilidad punta a punta (matriz OD) | 5 dic |
+
+
+## Paisaje 3D (26 dic)
+
+Implementado: selector «Paisaje» en Modelo 3D → Entorno con tres modos (Esquemático por defecto, Realista y Fotorrealista).
+
+| Estado | Idea | Detalle |
+|---|---|---|
+| 🟡 | Logo oficial de Google Maps | Copiar `google-maps-logo.png` desde los recursos oficiales (ver DESPLIEGUE §5). Hoy se muestra el texto «Google Maps». |
+| 🟡 | Clave de Google publicada | Decidir si se publica una clave restringida en `config.js` o si la vista queda solo para quien pegue su clave. |
+| 🟡 | Cuenta ArcGIS para el satélite | Esri pide cuenta (gratuita) para uso público; alternativa: Mapbox Satellite o una ortofoto propia. |
+| 🟡 | Descargar árboles | Correr `edificios.bat` (ahora también baja árboles a `web/data/arboles/`). Sin archivo se consultan en vivo a Overpass. |
+| 🟡 | Alturas de edificios | Muchos edificios de OSM no tienen pisos y quedan en 7 m; se podría completar con otra fuente (catastro SII, Microsoft/Google Open Buildings). |
+| 🟡 | Calibración fina con Google | La altura se ajusta sola con los accesos; si alguna estación queda desfasada en planta, agregar un corrimiento por estación. |

@@ -5,6 +5,7 @@ import { Visor3D } from './estacion3d.js';
 import { construirGrafo, rutaMasCorta } from './grafo.js';
 import { COLOR_CAT, COLOR_MODO, NOMBRE_CAT, NOMBRE_MODO, ACC_TXT, lineBadge, fmt, esc } from './estilos.js';
 import { icono, pintarIconos } from './iconos.js';
+import { guardarClaveGoogle } from './paisaje.js';
 import { crearExplorar } from './explorar.js';
 import { crearAccesibilidad } from './accesibilidad.js';
 import { curvaSVG, hhmm, miles } from './graficos.js';
@@ -257,7 +258,7 @@ async function abrirEstacion(id) {
     }
     estado.pendiente = null;
     $('#crumbs').innerHTML = `<a data-go="red" href="#/">Red</a> <span>›</span> <span>${esc(est.nombre)}</span>`;
-    barra({ ayuda: 'Arrastrar: orbitar · Clic der.: desplazar · Rueda: zoom · Clic: inspeccionar · Esc: limpiar/volver · Calles y edificios © OpenStreetMap' });
+    barra({ ayuda: 'Arrastrar: orbitar · Clic der.: desplazar · Rueda: zoom · Clic: inspeccionar · Esc: limpiar/volver' });
   } catch (e) {
     console.error(e);
     aviso(`No se pudo abrir la estación ${id}: ${e.message}`, 'error');
@@ -498,6 +499,27 @@ function initControlesEstacion() {
   $('#chk-edificios').onchange = e => v.setOpt('edificios', e.target.checked);
   $('#chk-buses').onchange = e => v.setOpt('buses', e.target.checked);
   $('#chk-transito').onchange = e => v.setOpt('transito', e.target.checked);
+  // Paisaje: esquemático / realista / fotorrealista, hora del sol
+  const hhmmSol = h => `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
+  const ahora = new Date(); const hIni = Math.min(19, Math.max(8, ahora.getHours() + Math.round(ahora.getMinutes() / 15) / 4));
+  $('#sol-hora').value = hIni; $('#sol-hora-o').textContent = hhmmSol(hIni); v.opts.hora = hIni;
+  const pintarPaisaje = st => {
+    $$('#paisaje button').forEach(b => { b.classList.toggle('on', b.dataset.v === st.modo); b.setAttribute('aria-pressed', b.dataset.v === st.modo); });
+    $('#paisaje-hora').hidden = st.modo !== 'realista';
+    $('#paisaje-clave').hidden = !(st.modo === 'foto' && (st.foto === 'sin-clave' || st.foto === 'error'));
+    const msg = st.aviso || (st.modo === 'foto' ? ({ cargando: 'Cargando el modelo 3D de Google…', error: st.mensaje || 'No se pudo cargar el modelo de Google.', 'sin-clave': '' }[st.foto] ?? 'Modelo fotográfico © Google. La estación se ve a través de una ventana en la malla.') : '');
+    $('#paisaje-msg').hidden = !msg; $('#paisaje-msg').textContent = msg;
+  };
+  v.onPaisaje = pintarPaisaje;
+  pintarPaisaje(v.paisajeEstado());
+  $('#paisaje').addEventListener('click', e => { const b = e.target.closest('button'); if (b) v.setPaisaje(b.dataset.v); });
+  $('#sol-hora').oninput = e => { const h = +e.target.value; $('#sol-hora-o').textContent = hhmmSol(h); v.setHora(h); };
+  $('#form-clave').onsubmit = e => {
+    e.preventDefault();
+    const k = $('#clave-google').value.trim(); if (!k) return;
+    guardarClaveGoogle(k); $('#clave-google').value = '';
+    v.reintentarFoto();
+  };
   $('#v-periodo').onchange = () => { v.setPeriodo($('#v-periodo').value); pintarViaje(); };
   $('#v-acc').onchange = () => pintarViaje();
   $('#v-ver-mapa').onclick = () => { const id = estado.est.id; irA(null); setTimeout(() => activarOD(id), 50); };

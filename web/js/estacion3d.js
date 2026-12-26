@@ -6,6 +6,8 @@ import { COLOR_CAT, COLOR_MODO, NOMBRE_CAT, NOMBRE_MODO, esc } from './estilos.j
 import { edificiosDe, RADIO_EDIFICIOS } from './edificios.js';
 import { callesDe } from './calles.js';
 import { Transito } from './transito.js';
+import { RADIO, mascaraEstacion, aplicarVentana, edificiosRealistas, arbolesDe, arbolesMalla, cargarTeselaImagen, urlSatelite, direccionSol, Fotorrealista } from './paisaje.js';
+import { SATELITE } from './config.js';
 
 const COLOR_NIVEL = ['#4fc3f7', '#7e8cf7', '#b388ff', '#f78fb3', '#feca57', '#1dd1a1', '#ff9f43'];
 // Teselas raster de OpenStreetMap (sin API key). Se oscurecen en el navegador para
@@ -98,7 +100,9 @@ export class Visor3D {
     this.el = contenedor;
     this.tip = tip;
     this.vex = 4;
-    this.opts = { etiquetas: true, flujo: true, mapa: true, losas: true, criticos: false, edificios: true, buses: true, transito: true };
+    this.opts = { etiquetas: true, flujo: true, mapa: true, losas: true, criticos: false, edificios: true, buses: true, transito: true, paisaje: 'esquema', hora: 11 };
+    try { const pz = localStorage.getItem('pw3d.paisaje'); if (['esquema', 'realista', 'foto'].includes(pz)) this.opts.paisaje = pz; } catch (e) { /* sin almacenamiento */ }
+    this.onPaisaje = () => {};
     this.modosVisibles = new Set([1, 2, 3, 4, 5, 6, 7]);
     this.nivelesOcultos = new Set();
     this.nivelSolo = null;
@@ -111,7 +115,12 @@ export class Visor3D {
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;
     r.toneMappingExposure = 1.05;
+    r.shadowMap.enabled = true;
+    r.shadowMap.type = THREE.PCFShadowMap;
     contenedor.appendChild(r.domElement);
+    const at = (this.atribEl = document.createElement('div'));
+    at.className = 'atrib-3d';
+    contenedor.appendChild(at);
     const l = (this.labels = new CSS2DRenderer());
     l.domElement.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:1;';
     contenedor.appendChild(l.domElement);
@@ -128,9 +137,20 @@ export class Visor3D {
     this.controls.maxPolarAngle = Math.PI * 0.98;
 
     this.scene.add(new THREE.HemisphereLight('#cfe8ff', '#1a1f26', 1.4));
-    const sun = new THREE.DirectionalLight('#ffffff', 1.6);
+    this.hemi = this.scene.children[this.scene.children.length - 1];
+    const sun = (this.sun = new THREE.DirectionalLight('#ffffff', 1.6));
     sun.position.set(120, 260, 80);
-    this.scene.add(sun);
+    const sc = sun.shadow.camera;
+    sc.left = sc.bottom = -RADIO - 30; sc.right = sc.top = RADIO + 30; sc.near = 10; sc.far = 2500;
+    sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.6;
+    this.scene.add(sun, sun.target);
+
+    // Ventana sobre la estación (suelo y malla fotorrealista) y vista de Google
+    this.uVent = { uMask: { value: null }, uS: { value: RADIO + 40 }, uRadio: { value: RADIO }, uVentana: { value: 1 } };
+    this.foto = new Fotorrealista(r, this.camera, this.uVent);
+    this.foto.grupo.visible = false;
+    this.foto.onCambio = () => { this._atribucion(); this.onPaisaje(this.paisajeEstado()); };
+    this.scene.add(this.foto.grupo);
 
     this.tex = { chevron: texChevron(), peldanos: texPeldanos() };
     this.ray = new THREE.Raycaster();
@@ -160,6 +180,9 @@ export class Visor3D {
     this.ruta = null;
     this.sel = null;
     this.transito.reset(est.proyeccion);
+    if (this.uVent.uMask.value) this.uVent.uMask.value.dispose();
+    this.mascara = mascaraEstacion(est);
+    this.uVent.uMask.value = this.mascara.tex;
     this.construir();
     this.encuadrar('iso', false);
     if (est.proyeccion) {
@@ -175,8 +198,57 @@ export class Visor3D {
     this.scene.background.set(FONDO[t]); this.scene.fog.color.set(FONDO[t]);
     if (this.est) this.construir();
   }
+  /** Paisaje: 'esquema' (actual), 'realista' (OSM con fachadas, árboles, sombras y satélite) o 'foto' (Google 3D Tiles). */
+  setPaisaje(m) {
+    if (m === this.opts.paisaje) return;
+    this.opts.paisaje = m;
+    try { localStorage.setItem('pw3d.paisaje', m); } catch (e) { /* sin almacenamiento */ }
+    if (this.est) this.construir();
+    this.onPaisaje(this.paisajeEstado());
+  }
+  setHora(h) { this.opts.hora = h; this._sol(); }
+  paisajeEstado() { return { modo: this.opts.paisaje, foto: this.foto.estado, mensaje: this.foto.mensaje || '', hora: this.opts.hora }; }
+  reintentarFoto() { this.foto.reiniciar(); if (this.est) this.construir(); }
+  _sol() {
+    const pr = this.est?.proyeccion, sun = this.sun;
+    const real = this.opts.paisaje !== 'esquema' && pr;
+    if (!real) {
+      sun.position.set(120, 260, 80); sun.target.position.set(0, 0, 0); sun.intensity = 1.6; sun.castShadow = false; sun.color.set('#ffffff');
+      if (this.hemi) this.hemi.intensity = 1.4;
+      return;
+    }
+    const { v, altura } = direccionSol(this.opts.hora, pr.lat0, pr.lon0);
+    const alto = Math.max(altura, 2) * Math.PI / 180;
+    const d = v.clone(); d.y = Math.sin(alto); d.normalize();
+    sun.position.copy(d.multiplyScalar(900)); sun.target.position.set(0, 0, 0);
+    const k = THREE.MathUtils.clamp(altura / 35, 0, 1);
+    sun.intensity = altura > 0 ? 0.6 + 2.2 * k : 0.12;
+    sun.color.set(altura < 12 ? '#ffc98a' : '#fff6e8');
+    sun.castShadow = this.opts.paisaje === 'realista' && altura > 0;
+    if (this.hemi) this.hemi.intensity = altura > 0 ? 0.9 + 0.5 * k : 0.55;
+    // ventanas encendidas de noche, al atardecer o con el tema oscuro
+    const luces = this.tema === 'oscuro' ? 0.9 : THREE.MathUtils.clamp((6 - altura) / 8, 0, 0.9);
+    this.grpEdif?.traverse(o => { if (o.userData.ventanas) o.material.emissiveIntensity = luces; });
+  }
+  _atribucion() {
+    const fuentes = [];
+    const m = this.opts.paisaje;
+    if (m === 'foto') {
+      const a = this.foto.atribuciones();
+      fuentes.push(`<span class="g-logo" role="img" aria-label="Google Maps"><img src="vendor/tiles3d/google-maps-logo.png" alt="Google Maps" onerror="this.replaceWith('Google Maps')"></span>${a ? ' ' + esc(a) : ''}`);
+    } else {
+      if (this.opts.edificios) fuentes.push('Edificios © OpenStreetMap');
+      if (m === 'realista' && this.opts.mapa) fuentes.push(esc(SATELITE.atribucion));
+      if (m === 'realista') fuentes.push('Árboles © OpenStreetMap');
+      else if (this.opts.mapa) fuentes.push('Mapa © OpenStreetMap');
+    }
+    this.atribEl.innerHTML = fuentes.join(' · ');
+    const fm = document.getElementById('fuente-mapa'); if (fm) fm.textContent = m === 'realista' ? 'Satélite Esri' : m === 'foto' ? 'Google' : 'OpenStreetMap';
+    this.atribEl.hidden = !fuentes.length;
+  }
   setOpt(k, v) {
     this.opts[k] = v;
+    if (k === 'mapa' || k === 'edificios') this._atribucion();
     if (k === 'criticos') this._resaltar(this.sel);
     this._visibilidad();
   }
@@ -344,6 +416,9 @@ export class Visor3D {
     this._mapaSuperficie(root);
     this._criticos(root);
     this._edificios(root);
+    this._fotorrealista();
+    this._sol();
+    this._atribucion();
     this._paraderos(root);
     this.pickables.push(...this.transito.pickables);
     this._visibilidad();
@@ -430,6 +505,8 @@ export class Visor3D {
     this.grpMapa = g;
     const pr = this.est.proyeccion;
     if (!pr) return;
+    if (this.opts.paisaje === 'foto') { g.userData.foto = true; return; }
+    if (this.opts.paisaje === 'realista') { this._sueloSatelital(g, pr); return; }
     // Mapa recortado en círculo, igual que los edificios (300 m desde el centro de la estación)
     const R = RADIO_EDIFICIOS;
     const xs = [-R, R], ys = [-R, R];
@@ -458,6 +535,47 @@ export class Visor3D {
         else cargarTesela(url, this.tema).then(t => { t.anisotropy = 8; this.tilesCache.set(clave, t); apply(t); }).catch(() => {});
       }
     }
+  }
+
+  /** Suelo con imagen satelital (más opaco), ventana translúcida sobre la estación y sombras. */
+  _sueloSatelital(g, pr) {
+    const R = RADIO, z = SATELITE.zoom;
+    const toLon = x => pr.lon0 + x / pr.metros_por_grado_lon, toLat = y => pr.lat0 + y / pr.metros_por_grado_lat;
+    const tx0 = Math.floor(lon2tile(toLon(-R), z)), tx1 = Math.floor(lon2tile(toLon(R), z));
+    const ty0 = Math.floor(lat2tile(toLat(R), z)), ty1 = Math.floor(lat2tile(toLat(-R), z));
+    const tinte = this.tema === 'oscuro' ? '#9aa1a8' : '#ffffff';
+    for (let tx = tx0; tx <= tx1; tx++) {
+      for (let ty = ty0; ty <= ty1; ty++) {
+        const x0 = (tile2lon(tx, z) - pr.lon0) * pr.metros_por_grado_lon, x1 = (tile2lon(tx + 1, z) - pr.lon0) * pr.metros_por_grado_lon;
+        const y0 = (tile2lat(ty + 1, z) - pr.lat0) * pr.metros_por_grado_lat, y1 = (tile2lat(ty, z) - pr.lat0) * pr.metros_por_grado_lat;
+        const geo = new THREE.PlaneGeometry(x1 - x0, y1 - y0); geo.rotateX(-Math.PI / 2);
+        const mat = new THREE.MeshBasicMaterial({ color: tinte, transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
+        aplicarVentana(mat, this.uVent, 'alfa');
+        const m = new THREE.Mesh(geo, mat);
+        m.position.set((x0 + x1) / 2, -0.4, -(y0 + y1) / 2); m.renderOrder = -2;
+        g.add(m);
+        const url = urlSatelite(z, tx, ty);
+        const cached = this.tilesCache.get(url);
+        const apply = t => { mat.map = t; mat.opacity = 0.96; mat.needsUpdate = true; };
+        if (cached) apply(cached);
+        else cargarTeselaImagen(url).then(t => { this.tilesCache.set(url, t); apply(t); }).catch(() => { if (!this._avisoSat) { this._avisoSat = true; this.onPaisaje({ ...this.paisajeEstado(), aviso: 'No se pudo cargar la imagen satelital; se muestra el suelo sin foto.' }); } });
+      }
+    }
+    // sombras proyectadas por edificios y árboles
+    const sombra = new THREE.Mesh(new THREE.CircleGeometry(R, 96), new THREE.ShadowMaterial({ opacity: this.tema === 'oscuro' ? 0.45 : 0.32, depthWrite: false }));
+    aplicarVentana(sombra.material, this.uVent, 'alfa', 1);
+    sombra.rotateX(-Math.PI / 2); sombra.position.y = -0.3; sombra.receiveShadow = true; sombra.renderOrder = -1;
+    g.add(sombra);
+  }
+
+  /** Vista fotorrealista: muestra la malla de Google y la calibra a la calle de esta estación. */
+  _fotorrealista() {
+    const on = this.opts.paisaje === 'foto' && !!this.est.proyeccion;
+    this.foto.grupo.visible = on;
+    if (!on) return;
+    const pr = this.est.proyeccion;
+    const acc = this.est.nodos.filter(n => n.lt === 2 || Math.abs(n.z) < 0.5).slice(0, 12).map(n => [n.x, -n.y]);
+    this.foto.iniciar(pr.lat0, pr.lon0, acc.length ? acc : [[0, 0]]);
   }
 
   // ---------------------------------------------------------- accesibilidad: equipos críticos
@@ -534,9 +652,25 @@ export class Visor3D {
     g.visible = this.opts.edificios;
     const est = this.est, pr = est.proyeccion;
     if (!pr) return;
+    if (this.opts.paisaje === 'foto') return;
+    if (this.opts.paisaje === 'realista') {
+      const tema = this.tema;
+      arbolesDe(est.id, pr.lat0, pr.lon0).then(lista => {
+        if (!lista || this.est !== est || this.grpEdif !== g) return;
+        g.add(arbolesMalla(lista, pr, tema));
+      });
+    }
     const datos = await edificiosDe(est.id, pr.lat0, pr.lon0);
     if (!datos) return;
     if (this.est !== est || this.grpEdif !== g) return;   // cambió de estación mientras cargaba
+    if (this.opts.paisaje === 'realista') {
+      g.add(edificiosRealistas(datos, pr, this.mascara, this.tema));
+      this._sol();
+      const ring = new THREE.Mesh(new THREE.RingGeometry(RADIO - 1, RADIO + 1.5, 128), new THREE.MeshBasicMaterial({ color: '#4fc3f7', transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false }));
+      ring.rotateX(-Math.PI / 2); ring.position.y = -0.25; g.add(ring);
+      this._visibilidad();
+      return;
+    }
     const pos = [], nor = [];
     for (const b of datos) {
       const pts = b.c.map(([lat, lon]) => new THREE.Vector2((lon - pr.lon0) * pr.metros_por_grado_lon, (lat - pr.lat0) * pr.metros_por_grado_lat));
@@ -588,6 +722,7 @@ export class Visor3D {
       this.grpBus.traverse(o => { if (o.isCSS2DObject) { const on = vb && this.opts.etiquetas; o.visible = on; o.element.style.display = on ? '' : 'none'; } });
     }
     this.transito.group.visible = this.opts.transito && calleVisible;
+    this.foto.grupo.visible = this.opts.paisaje === 'foto' && !!this.est.proyeccion && calleVisible;
     if (this.grpCrit) {
       this.grpCrit.visible = this.opts.criticos;
       this.grpCrit.traverse(o => { if (o.isCSS2DObject) o.element.style.display = this.opts.criticos ? '' : 'none'; });
@@ -838,6 +973,7 @@ export class Visor3D {
       this.walker.position.copy(this.walkPath.getPointAt(Math.min(this.walkT, 1)));
     }
     if (this.transito.group.visible) this.transito.update(dt);
+    if (this.foto.grupo.visible) { this.foto.update(); if ((this._tAtrib = (this._tAtrib || 0) + dt) > 1.5) { this._tAtrib = 0; this._atribucion(); } }
     this.renderer.render(this.scene, this.camera);
     this.labels.render(this.scene, this.camera);
   }

@@ -65,8 +65,11 @@ web/                 sitio estático, JS modular sin compilación
   js/grafo.js        Dijkstra de rutas
   js/estilos.js      catálogo semántico (colores y nombres de categorías y modos)
   js/edificios.js · js/calles.js · js/iconos.js (Lucide local)
+  js/paisaje.js      paisaje 3D: realista (fachadas, árboles, sombras por hora, satélite) y fotorrealista (Google 3D Tiles)
+  js/config.js       claves opcionales (Google Maps Platform, satélite)
+  vendor/tiles3d/    3d-tiles-renderer 0.5.5 empaquetado (three externo) + decodificador Draco
   vendor/            three.js, MapLibre, Inter (todo local, sin CDN)
-  data/              generado: red.json, estaciones/, servicio/, od.json, edificios/, calles/, esquemas/
+  data/              generado: red.json, estaciones/, servicio/, od.json, edificios/, arboles/, calles/, esquemas/
 herramientas/        descargas OSM (edificios, calles), esquemas, prueba_flujos.py, vscode-tasks.json, github-pages.yml
 revision/            informe de revisión contra esquemas oficiales (hallazgos)
 simulado/            transfers.txt y detalle (no oficiales)
@@ -114,6 +117,7 @@ Etiquetas de origen: GTFS (oficial) · Modelado · Simulado. Detalle y matriz de
 | 5 dic | Rediseño de interfaz etapa 1 (propuesta UX) y etapas 2–7 (documento maestro v2). |
 | 7 dic | Documento maestro v3: paleta, capítulos con pregunta y cifra, leyenda dinámica, fichas de accesibilidad, Resumen con selector de día y público, categorías de calidad. |
 | 7 dic | Demanda bip!: espacios Explorar (recorrido guiado, hora/día/público, flujos, carga, cuencas) y Accesibilidad (personas por equipo crítico); demanda en Resumen; propuesta de objetivos (`docs/PROPUESTA.md`). |
+| 25–26 dic | Tiempo de entrar y salir de las estaciones y aporte por tipo de elemento (preliminar, en pendientes). Paisaje 3D en tres modos: Esquemático, Realista (fachadas, árboles, sombras según la hora, satélite Esri) y Fotorrealista (Google 3D Tiles con clave). |
 
 ## Cómo trabaja el asistente con esta carpeta (notas técnicas)
 

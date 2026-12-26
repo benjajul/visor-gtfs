@@ -47,7 +47,32 @@ Para actualizar: recalcular, *Commit to main* y *Push origin* en GitHub Desktop.
 - Mapa en superficie del 3D: teselas de **OpenStreetMap** (`tile.openstreetmap.org`).
   Su política permite uso liviano con atribución; si el sitio llegara a tener mucho
   tráfico conviene cambiar a otro proveedor (anotado en `docs/pendientes.md`).
-- Overpass: solo si faltan los archivos de edificios o calles de una estación.
+- Overpass: solo si faltan los archivos de edificios, árboles o calles de una estación.
+- Paisaje «Realista» del 3D: imagen satelital **Esri World Imagery** (atribución obligatoria;
+  para uso público Esri pide una cuenta ArcGIS gratuita; si tienes clave de ArcGIS Location
+  Platform, ponla en `SATELITE.token` de `web/js/config.js`).
+- Paisaje «Fotorrealista» del 3D: **Google Photorealistic 3D Tiles** (ver sección 5).
+
+## 5. Vista fotorrealista (Google), opcional
+
+Sin clave el resto del portal funciona igual; el botón «Fotorrealista» solo pide una clave.
+
+1. Entra a <https://console.cloud.google.com/>, crea un proyecto y asocia una cuenta de facturación
+   (Google da un tramo mensual gratuito por producto; se cobra por sesión de la malla 3D).
+2. En «APIs y servicios → Biblioteca» habilita **Map Tiles API**.
+3. En «Credenciales» crea una **clave de API** y restríngela:
+   - Restricción de aplicación: *Sitios web*, con `https://benjajul.github.io/*` y `http://localhost:8765/*`.
+   - Restricción de API: solo *Map Tiles API*.
+4. Para probar: en el visor, «Paisaje → Fotorrealista», pega la clave (queda solo en ese navegador).
+   Para publicarla para todos: escríbela en `GOOGLE_MAPS_API_KEY` de `web/js/config.js` y publica.
+5. Logo: Google pide mostrar su logo «Google Maps». Descarga los recursos oficiales
+   (<https://developers.google.com/static/maps/documentation/images/Google_Maps_Attribution_Assets.zip>)
+   y copia la versión con contorno como `web/vendor/tiles3d/google-maps-logo.png`.
+   Mientras no exista, el visor muestra el texto «Google Maps», que Google acepta cuando falta espacio.
+
+Condiciones a respetar: no guardar ni descargar las teselas, mostrar el logo y las atribuciones
+que trae cada tesela (el visor las muestra abajo a la izquierda) y dejar claro qué es dato de Google
+y qué es del GTFS. El visor abre una «ventana» en la malla sobre la estación para ver el subterráneo.
 
 ## Alternativa sin Git: Netlify Drop
 

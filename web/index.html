@@ -203,7 +203,25 @@
         <details class="grupo" data-grupo="entorno">
           <summary><i data-ico="entorno"></i> Entorno <span class="muted">radio 300 m</span></summary>
           <div class="cuerpo">
-            <label class="check"><input type="checkbox" id="chk-mapa" checked> Mapa en superficie <span class="fuente">OpenStreetMap</span></label>
+            <div class="paisaje">
+              <span class="etq">Paisaje</span>
+              <div class="seg" id="paisaje" role="group" aria-label="Paisaje">
+                <button data-v="esquema" title="Edificios translúcidos y mapa de calles: prioriza ver la estación">Esquemático</button>
+                <button data-v="realista" title="Fachadas, árboles, sombras según la hora y foto satelital del suelo">Realista</button>
+                <button data-v="foto" title="Modelo fotográfico 3D de Google (requiere clave de Google Maps Platform)">Fotorrealista</button>
+              </div>
+              <div id="paisaje-hora" class="fila-hora" hidden>
+                <label for="sol-hora">Sol</label>
+                <input type="range" id="sol-hora" min="6" max="21" step="0.25" value="11">
+                <output id="sol-hora-o">11:00</output>
+              </div>
+              <div id="paisaje-clave" class="nota-clave" hidden>
+                <p>La vista fotorrealista usa los modelos 3D de Google y necesita una clave de Google Maps Platform con la <b>Map Tiles API</b> habilitada.</p>
+                <form id="form-clave"><input type="password" id="clave-google" placeholder="Pega tu clave (queda solo en este navegador)" autocomplete="off" aria-label="Clave de Google Maps Platform"><button class="btn sm" type="submit">Usar</button></form>
+              </div>
+              <p id="paisaje-msg" class="muted sm" role="status" hidden></p>
+            </div>
+            <label class="check"><input type="checkbox" id="chk-mapa" checked> Mapa en superficie <span class="fuente" id="fuente-mapa">OpenStreetMap</span></label>
             <label class="check"><input type="checkbox" id="chk-edificios" checked> Edificios <span class="fuente">OpenStreetMap</span></label>
             <label class="check"><input type="checkbox" id="chk-buses" checked> Paraderos a 150 m de los accesos <span class="fuente">GTFS</span></label>
             <label class="check" title="Ilustrativo: autos según el sentido de las calles (OpenStreetMap) y micros según el trazado y la frecuencia del GTFS. No es una medición de tráfico."><input type="checkbox" id="chk-transito" checked> Tránsito <span class="tag sim">Simulado</span></label>

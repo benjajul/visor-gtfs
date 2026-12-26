@@ -1,6 +1,7 @@
 """
-Descarga los edificios de OpenStreetMap en un radio de 300 m alrededor de cada
-estación y los guarda en web/data/edificios/<ID>.json para el visor 3D.
+Descarga los edificios y los árboles de OpenStreetMap en un radio de 300 m alrededor
+de cada estación y los guarda en web/data/edificios/<ID>.json y web/data/arboles/<ID>.json
+para el visor 3D (los árboles se usan en el paisaje «Realista»).
 
 Sin este paso el visor igual muestra los edificios, consultándolos en vivo a
 Overpass cada vez que se abre una estación. Con los archivos locales carga más
@@ -10,6 +11,7 @@ Uso (desde la carpeta del proyecto):
     python herramientas/descargar_edificios.py            # todas las estaciones
     python herramientas/descargar_edificios.py BA-BQ LVA  # solo algunas
     python herramientas/descargar_edificios.py --forzar   # volver a descargar
+    python herramientas/descargar_edificios.py --sin-arboles  # solo edificios
 
 Datos © colaboradores de OpenStreetMap (ODbL).
 """
@@ -48,9 +50,9 @@ def minimo(t):
     return n * 3.2 if n > 0 else 0.0
 
 
-def consultar(lat, lon, radio):
-    q = (f'[out:json][timeout:60];(way["building"](around:{radio},{lat},{lon});'
-         f'relation["building"](around:{radio},{lat},{lon}););out geom;')
+def consultar(lat, lon, radio, q=None):
+    q = q or (f'[out:json][timeout:60];(way["building"](around:{radio},{lat},{lon});'
+              f'relation["building"](around:{radio},{lat},{lon}););out geom;')
     data = urllib.parse.urlencode({"data": q}).encode()
     ultimo = None
     for url in OVERPASS:
@@ -80,20 +82,51 @@ def simplificar(js):
     return out
 
 
+def arboles(lat, lon, radio):
+    """Árboles sueltos (natural=tree) e hileras (natural=tree_row, un árbol cada ~9 m): [lat, lon, altura]."""
+    q = (f'[out:json][timeout:60];(node["natural"="tree"](around:{radio},{lat},{lon});'
+         f'way["natural"="tree_row"](around:{radio},{lat},{lon}););out geom;')
+    out = []
+    for el in consultar(lat, lon, radio, q).get("elements", []):
+        if el["type"] == "node":
+            out.append([round(el["lat"], 6), round(el["lon"], 6), round(_num(el.get("tags", {}).get("height")), 1)])
+        elif el["type"] == "way" and el.get("geometry"):
+            g = el["geometry"]
+            for a, b in zip(g, g[1:]):
+                d = ((b["lat"] - a["lat"]) * 111000) ** 2 + ((b["lon"] - a["lon"]) * 93000) ** 2
+                n = max(1, round(d ** 0.5 / 9))
+                for k in range(n):
+                    out.append([round(a["lat"] + (b["lat"] - a["lat"]) * k / n, 6),
+                                round(a["lon"] + (b["lon"] - a["lon"]) * k / n, 6), 0])
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("estaciones", nargs="*")
     ap.add_argument("--radio", type=int, default=300)
     ap.add_argument("--forzar", action="store_true")
+    ap.add_argument("--sin-arboles", action="store_true")
     a = ap.parse_args()
     red = json.loads((RAIZ / "web" / "data" / "red.json").read_text(encoding="utf-8"))
     dest = RAIZ / "web" / "data" / "edificios"
     dest.mkdir(parents=True, exist_ok=True)
+    dest_arb = RAIZ / "web" / "data" / "arboles"
+    dest_arb.mkdir(parents=True, exist_ok=True)
     ests = [e for e in red["estaciones"] if not a.estaciones or e["id"] in a.estaciones]
     for i, e in enumerate(ests, 1):
         f = dest / f"{e['id']}.json"
+        fa = dest_arb / f"{e['id']}.json"
+        if not a.sin_arboles and (not fa.exists() or a.forzar):
+            try:
+                t = arboles(e["geo"][0], e["geo"][1], a.radio)
+                fa.write_text(json.dumps(t, separators=(",", ":")), encoding="utf-8")
+                print(f"[{i:3d}/{len(ests)}] {e['id']:10s} {len(t):4d} árboles")
+            except Exception as ex:  # noqa: BLE001
+                print(f"[{i:3d}/{len(ests)}] {e['id']:10s} ERROR árboles {ex}")
+            time.sleep(1.5)
         if f.exists() and not a.forzar:
-            print(f"[{i:3d}/{len(ests)}] {e['id']:10s} ya existe")
+            print(f"[{i:3d}/{len(ests)}] {e['id']:10s} edificios ya existen")
             continue
         try:
             b = simplificar(consultar(e["geo"][0], e["geo"][1], a.radio))

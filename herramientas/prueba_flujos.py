@@ -181,9 +181,34 @@ async def explorar_y_accesibilidad():
     return res, errs
 
 
+async def paisaje_3d():
+    res, errs = [], []
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        pg = await b.new_page(viewport={'width': 1400, 'height': 860})
+        pg.on('pageerror', lambda e: errs.append(str(e)))
+        await pg.add_init_script("localStorage.removeItem('pw3d.paisaje'); localStorage.removeItem('pw3d.claveGoogle')")
+        def ok(n, c): res.append((n, bool(c)))
+        await pg.goto(URL + '#/estacion/LH-HE'); await pg.wait_for_timeout(4000)
+        await pg.click('.rail-btn[data-tab=capas]'); await pg.wait_for_timeout(800)
+        await pg.evaluate("document.querySelector('details[data-grupo=entorno]').open = true")
+        ok('esquemático por defecto', await pg.evaluate("visor3d.opts.paisaje") == 'esquema' and await pg.locator('#paisaje-hora').is_hidden())
+        await pg.click('#paisaje button[data-v=realista]'); await pg.wait_for_timeout(1500)
+        ok('realista: control del sol', await pg.locator('#paisaje-hora').is_visible() and 'Esri' in await pg.inner_text('.atrib-3d'))
+        await pg.evaluate("visor3d.setHora(8)"); y1 = await pg.evaluate("visor3d.sun.position.x")
+        await pg.evaluate("visor3d.setHora(18)"); y2 = await pg.evaluate("visor3d.sun.position.x")
+        ok('el sol se mueve con la hora', y1 > 0 > y2)
+        await pg.click('#paisaje button[data-v=foto]'); await pg.wait_for_timeout(800)
+        ok('fotorrealista sin clave pide clave', await pg.locator('#paisaje-clave').is_visible() and 'Google' in await pg.inner_text('.atrib-3d'))
+        await pg.click('#paisaje button[data-v=esquema]'); await pg.wait_for_timeout(800)
+        ok('vuelve a esquemático', await pg.locator('#paisaje-clave').is_hidden() and 'OpenStreetMap' in await pg.inner_text('.atrib-3d'))
+        await b.close()
+    return res, errs
+
+
 async def main():
     todo_ok = True
-    for titulo, f in (('Flujos críticos', flujos_criticos), ('Criterios de aceptación', criterios_aceptacion), ('Explorar y Accesibilidad', explorar_y_accesibilidad)):
+    for titulo, f in (('Flujos críticos', flujos_criticos), ('Criterios de aceptación', criterios_aceptacion), ('Explorar y Accesibilidad', explorar_y_accesibilidad), ('Paisaje 3D', paisaje_3d)):
         res, errs = await f()
         print(f'\n== {titulo} ==')
         for n, v in res:
