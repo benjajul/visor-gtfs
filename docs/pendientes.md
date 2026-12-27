@@ -160,3 +160,27 @@ Implementado: selector «Paisaje» en Modelo 3D → Entorno con tres modos (Esqu
 | 🟡 | Descargar árboles | Correr `edificios.bat` (ahora también baja árboles a `web/data/arboles/`). Sin archivo se consultan en vivo a Overpass. |
 | 🟡 | Alturas de edificios | Muchos edificios de OSM no tienen pisos y quedan en 7 m; se podría completar con otra fuente (catastro SII, Microsoft/Google Open Buildings). |
 | 🟡 | Calibración fina con Google | La altura se ajusta sola con los accesos; si alguna estación queda desfasada en planta, agregar un corrimiento por estación. |
+
+
+## Informe estratégico de reconfiguración (27 dic)
+
+Incorporado: fases 0 a 4 (ver `docs/AUDITORIA.md`). Queda en espera, sin empezar hasta confirmar:
+
+| Estado | Idea | Detalle |
+|---|---|---|
+| 🟡 | Microsimulación piloto (P3) | Agentes, demanda, capacidad, colas, réplicas y semillas en una estación; requiere aforos y elegir la estación (candidatas: Los Héroes, Baquedano). Conecta con Legion, JuPedSim y Vadere (recomendaciones externas del 11 dic). |
+| 🟡 | Perfiles de movilidad configurables | Velocidad de caminata por perfil, con respaldo técnico y análisis de sensibilidad. Hoy: general y sin escaleras. |
+| 🟡 | Etiquetas de confianza (§8.6) | Alta, media o exploratoria por reglas publicadas (cobertura, calibración, antigüedad). |
+| 🟡 | Centralidad temporal | Importancia de cada estación según su efecto sobre los costos de la red. |
+| 🟡 | Validador de MobilityData | Correr el validador canónico de GTFS y sumar sus hallazgos al registro de calidad. |
+| 🟡 | Flujo de revisión del registro de calidad | Estados nueva / en revisión / confirmada / descartada / resuelta, con responsable y comentario. Hoy todo queda en «nueva». |
+| 🟡 | Matriz de red para punta tarde y noche | Hoy se usa la más cercana (punta mañana o valle). |
+| 🟡 | Ponderar accesos por uso | En el costo de entrar y salir, con la cuenca a pie o en bus. |
+| 🟡 | Exportar GeoJSON y ficha PDF | Hoy se exporta CSV con metadatos y JSON de escenario. |
+| 🟡 | Oportunidades externas | Empleo, educación o salud como destinos en la accesibilidad acumulada. |
+
+Decisiones que siguen abiertas (§13.2 del informe):
+
+- Si el modelo será solo Metro o multimodal desde el inicio.
+- Si se monetiza el tiempo o se mantiene en minutos.
+- Qué estaciones serán piloto de calibración y con qué aforos.

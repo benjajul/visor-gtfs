@@ -1,0 +1,82 @@
+[
+ {
+  "variable": "traversal_time",
+  "descripcion": "Tiempo para recorrer un arco del pathway",
+  "unidad": "s",
+  "fuente": "GTFS pathways.txt",
+  "evidencia": "PUBLICADO",
+  "metodo": "Declarado por el feed; velocidades supuestas"
+ },
+ {
+  "variable": "cota",
+  "descripcion": "Altura estimada de cada nodo",
+  "unidad": "m",
+  "fuente": "levels.txt + stair_count",
+  "evidencia": "ESTIMADO",
+  "metodo": "Mínimos cuadrados sobre peldaños y level_index"
+ },
+ {
+  "variable": "accesibilidad",
+  "descripcion": "Ruta sin escaleras calle ↔ andén",
+  "unidad": "completa / parcial / sin ruta",
+  "fuente": "Grafo de la estación",
+  "evidencia": "MODELADO",
+  "metodo": "Camino más corto excluyendo modos 2 y 4"
+ },
+ {
+  "variable": "espera_media",
+  "descripcion": "Espera media en el andén",
+  "unidad": "s",
+  "fuente": "stop_times.txt, frequencies.txt",
+  "evidencia": "MODELADO",
+  "metodo": "E[g²] / 2E[g] sobre los intervalos programados (supone llegada aleatoria)"
+ },
+ {
+  "variable": "tiempo_puerta_a_puerta",
+  "descripcion": "Acceso de origen → acceso de destino",
+  "unidad": "s",
+  "fuente": "GTFS + pathways",
+  "evidencia": "MODELADO",
+  "metodo": "Dijkstra con líneas comunes; componentes: acceso, espera, viaje, transbordo, salida"
+ },
+ {
+  "variable": "entradas",
+  "descripcion": "Validaciones de entrada por media hora",
+  "unidad": "personas",
+  "fuente": "Tablas de viajes DTPM, abril 2026",
+  "evidencia": "OBSERVADO",
+  "metodo": "Agregado; día laboral = promedio de 5 días"
+ },
+ {
+  "variable": "carga_tramo",
+  "descripcion": "Pasajeros por tramo entre estaciones",
+  "unidad": "personas/h",
+  "fuente": "bip! + asignación",
+  "evidencia": "ESTIMADO",
+  "metodo": "Ruta más corta en el grafo (estación, línea); 120 s por tramo, 300 s por combinación"
+ },
+ {
+  "variable": "personas_expuestas",
+  "descripcion": "Personas que usan andenes que dependen de un equipo crítico",
+  "unidad": "personas/día",
+  "fuente": "bip! + accesibilidad",
+  "evidencia": "ESTIMADO",
+  "metodo": "Primer embarque y último desembarque por andén"
+ },
+ {
+  "variable": "transito_3d",
+  "descripcion": "Autos y buses animados en el 3D",
+  "unidad": "—",
+  "fuente": "OSM + shapes de buses",
+  "evidencia": "SIMULADO",
+  "metodo": "Ilustrativo; no representa flujos reales"
+ },
+ {
+  "variable": "costo_entrar_salir",
+  "descripcion": "Tiempo acceso → andén y horas-persona diarias",
+  "unidad": "s · horas-persona/día",
+  "fuente": "Pathways + bip!",
+  "evidencia": "MODELADO",
+  "metodo": "Ver costos.json"
+ }
+]

@@ -6,7 +6,9 @@ No hay servidor ni base de datos, así que se puede publicar gratis en GitHub Pa
 
 ## 0. Antes de publicar
 
-1. Recalcular los datos: `python -m pipeline.build` (o la tarea de VS Code).
+1. Recalcular los datos: `python -m pipeline.build` (o la tarea de VS Code). Al final genera el
+   catálogo (`pipeline.catalogo`): versiones, control del grafo, costo de entrar y salir y diccionario.
+   Si solo cambió la demanda, `bip.bat` también lo regenera.
 2. Descargar edificios y calles una sola vez: `edificios.bat` y `calles.bat`.
    Sin esos archivos el visor los pide en vivo a Overpass por cada visitante:
    funciona, pero es más lento y carga un servicio público y gratuito.

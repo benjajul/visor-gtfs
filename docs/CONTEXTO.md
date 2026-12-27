@@ -1,11 +1,17 @@
-# Contexto del proyecto · Pathways 3D Metro de Santiago
+# Contexto del proyecto · Cururo (ex Pathways 3D) · Metro de Santiago
 
 Documento para retomar el trabajo en cualquier sesión. Resume qué es el proyecto, dónde está,
-cómo se trabaja, qué se decidió y qué falta. Actualizado: 7 de diciembre de 2026.
+cómo se trabaja, qué se decidió y qué falta. Actualizado: 27 de diciembre de 2026.
 
 ## Qué es
 
-Visor web que convierte los *pathways* del GTFS del Metro de Santiago (`pathways.txt`, `stops.txt`,
+**Cururo** (Redes · Accesibilidad · Simulación) es la plataforma; **Pathways 3D** queda como nombre
+del visor 3D de estaciones. Nombre elegido el 27-dic por el usuario: el cururo es un roedor endémico
+de Chile central que vive en colonias con galerías subterráneas conectadas. Propósito (informe
+estratégico, 27-dic): explicar cómo la infraestructura y la operación determinan el tiempo, la
+accesibilidad y el movimiento de las personas en el Metro.
+
+Plataforma web que convierte los *pathways* del GTFS del Metro de Santiago (`pathways.txt`, `stops.txt`,
 `levels.txt`) en un **modelo 3D navegable de cada estación** y un **mapa de red**, con análisis de
 rutas, accesibilidad sin escaleras, equipos críticos, calidad del feed, servicio (horarios, buses,
 combinaciones) y tiempos de viaje puerta a puerta entre estaciones.
@@ -53,6 +59,7 @@ pipeline/            Python (numpy, pymupdf) — GTFS → JSON por estación
   build.py           orquesta, accesibilidad, equipos críticos, calidad (QA) → web/data
   servicio.py        horarios (LJ/L), esperas, buses a 150 m, trazados de bus, transfers simulados, matriz OD
   bip.py             transacciones bip! → demanda, flujos, carga por tramo, cuencas, exposición de equipos (solo agregados)
+  catalogo.py        versiones (sha256), reglas del grafo (qa_grafo.json), costo de entrar y salir (costos.json), diccionario
   ejes_manuales.csv  orientación manual de andenes
 web/                 sitio estático, JS modular sin compilación
   js/app.js          orquestación de interfaz y estado (fuente de verdad única)
@@ -60,7 +67,10 @@ web/                 sitio estático, JS modular sin compilación
   js/estacion3d.js   three.js: modelo, capas, selección, cámara, PNG, tema
   js/transito.js     autos (OSM oneway) y micros (shapes + frequencies) simulados
   js/explorar.js     espacio Explorar: recorrido guiado y capas de demanda (bip!)
-  js/accesibilidad.js espacio Accesibilidad: equipos críticos por personas expuestas
+  js/accesibilidad.js Analizar · fallas de equipos por personas expuestas
+  js/analizar.js     Analizar: tiempos desglosados, accesibilidad acumulada, costo de entrar y salir, matriz OD, CSV trazable
+  js/simular.js      Simular: laboratorio de escenarios (fallas y cierres) base vs escenario
+  js/recursos.js     Inicio (estado de datos) y Recursos (versiones, evidencia, diccionario, métodos, calidad)
   js/graficos.js     curvas SVG por media hora
   js/grafo.js        Dijkstra de rutas
   js/estilos.js      catálogo semántico (colores y nombres de categorías y modos)
@@ -98,13 +108,20 @@ Comandos clave:
   `frequencies.txt`. Espera media = E[g²] / 2E[g]. Matriz OD con modelo de líneas comunes
   (Ruta Roja/Verde) y tiempos de viaje con detención.
 
-## Interfaz (después del rediseño del 5 dic)
+## Interfaz (reconfiguración Cururo, 27 dic)
 
-Rail de espacios: **Red** · **Explorar** · **Accesibilidad** · **Resumen** · **Modelo 3D** · **Rutas** · **Servicio** · **Calidad** ·
-**Esquema**; panel contextual a la izquierda, lienzo al centro, inspector a la derecha, barra de
-estado abajo. Tema oscuro por defecto (paleta del documento maestro v3), claro opcional.
-Etiquetas de origen: GTFS (oficial) · Modelado · Simulado. Detalle y matriz de preservación en
-`docs/rediseno.md`.
+Rail: **Inicio** (`#/`) · **Explorar** (`#/explorar`, `#/explorar/demanda`) · **Analizar**
+(`#/analizar/tiempos|acumulada|costos|fallas|matriz`) · **Simular** (`#/simular?est=&quitar=&cerrar=`) ·
+**Recursos** (`#/recursos`). Ficha de estación (`#/estacion/ID`): Resumen · Infraestructura (Pathways 3D) ·
+Conectividad · Accesibilidad · Servicio · Calidad (incluye reglas del grafo y esquema oficial) · Escenarios.
+Las rutas antiguas (`#/accesibilidad`, `#/explorar?est=`) siguen funcionando.
+
+Barra de contexto compartida: período, perfil (general / sin escaleras), escenario y versión de datos.
+Evidencia en cinco categorías: Observado · Publicado · Modelado · Estimado · Simulado. Tema oscuro por
+defecto con la paleta v3; tema claro con la paleta del informe (#142B3B, #147D78, #55B8B0, #E3A43B,
+#F3F6F5, #24343D, #60727B, #B95752). En el 3D, «Capas avanzadas» y «Visualización técnica» parten
+plegadas. Simular es un laboratorio determinístico (no microsimulación). Auditoría técnica en
+`docs/AUDITORIA.md`; rediseños anteriores en `docs/rediseno.md`.
 
 ## Historia resumida
 
@@ -117,6 +134,7 @@ Etiquetas de origen: GTFS (oficial) · Modelado · Simulado. Detalle y matriz de
 | 5 dic | Rediseño de interfaz etapa 1 (propuesta UX) y etapas 2–7 (documento maestro v2). |
 | 7 dic | Documento maestro v3: paleta, capítulos con pregunta y cifra, leyenda dinámica, fichas de accesibilidad, Resumen con selector de día y público, categorías de calidad. |
 | 7 dic | Demanda bip!: espacios Explorar (recorrido guiado, hora/día/público, flujos, carga, cuencas) y Accesibilidad (personas por equipo crítico); demanda en Resumen; propuesta de objetivos (`docs/PROPUESTA.md`). |
+| 27 dic | Informe estratégico incorporado (fases 0–4): marca Cururo; Inicio, Explorar, Analizar, Simular y Recursos; ficha unificada; contexto compartido; evidencia en 5 categorías; matriz OD con componentes (`od_componentes.json`); `pipeline/catalogo.py` (versiones, QA del grafo, costos, diccionario); accesibilidad acumulada y brechas; costo de entrar y salir; laboratorio de escenarios; exportaciones CSV trazables; regla única para arcos sin tiempo; 53 pruebas. |
 | 25–26 dic | Tiempo de entrar y salir de las estaciones y aporte por tipo de elemento (preliminar, en pendientes). Paisaje 3D en tres modos: Esquemático, Realista (fachadas, árboles, sombras según la hora, satélite Esri) y Fotorrealista (Google 3D Tiles con clave). |
 
 ## Cómo trabaja el asistente con esta carpeta (notas técnicas)

@@ -21,6 +21,12 @@
       "problemMatcher": []
     },
     {
+      "label": "1c · Catálogo: versiones, control del grafo y costos",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\python -m pipeline.catalogo",
+      "problemMatcher": []
+    },
+    {
       "label": "2 · Abrir visor",
       "type": "shell",
       "command": ".\\.venv\\Scripts\\python serve.py",

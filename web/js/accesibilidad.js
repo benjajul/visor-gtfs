@@ -54,7 +54,7 @@ export function crearAccesibilidad(ctx) {
         <div class="kpi"><b>${estCrit.size}</b><span>Estaciones con alguno</span></div>
         <div class="kpi"><b>${A.sin_ruta.length}</b><span>Sin ruta completa</span></div>
       </section>
-      <p class="ayuda">Un equipo es <b>crítico</b> cuando, si falla, algún andén queda sin ruta sin escaleras (entrada, salida o ambas). Aquí se cruza con cuántas ${PUB_TXT[st.publico]} usan esos andenes en un día ${DIAS[st.dia].toLowerCase()}: entran por ellos en el sentido afectado o bajan ahí. <span class="tag mod">Análisis</span> <span class="tag of">Observado bip!</span></p>
+      <p class="ayuda">Un equipo es <b>crítico</b> cuando, si falla, algún andén queda sin ruta sin escaleras (entrada, salida o ambas). Aquí se cruza con cuántas ${PUB_TXT[st.publico]} usan esos andenes en un día ${DIAS[st.dia].toLowerCase()}: entran por ellos en el sentido afectado o bajan ahí. <span class="ev ev-est">Estimado</span> <span class="ev ev-obs">Observado</span></p>
       ${top ? `<div class="destacado">${icono('alerta', 18)}<div>Mayor exposición: <b>${esc(top.equipo)}</b> (${esc(top.tipo)}) en <b>${esc(E(top.est)?.nombre)}</b>: ${miles(personas(top))} ${PUB_TXT[st.publico]} al día (estimación) usan andenes que dependen solo de él.</div></div>` : ''}
       <div class="filtros">
         <label class="field inline">Tipo <select id="acc-tipo"><option value="">Todos</option>${tipos.map(t => `<option ${t === st.tipo ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
@@ -99,7 +99,7 @@ export function crearAccesibilidad(ctx) {
     el.innerHTML = `<div class="ficha-eq">
       <ul>${eq.afecta.map(x => `<li>${esc(nombres[x.anden] || x.anden)} · <b>${sentido(x.sentido)}</b></li>`).join('')}</ul>
       <p class="ayuda">${miles(personas(eq))} personas expuestas (estimadas)${pct(eq) != null ? `, el ${pct(eq)} % de quienes entran o salen de la estación a la calle` : ''}. Si el equipo falla, esos andenes pierden la ruta sin escaleras en el sentido indicado. Es una estimación por asignación de viajes, no el estado operacional del equipo.</p>
-      <div class="btnrow"><button class="btn sm primary" data-ver3d="${esc(eq.est)}|${esc(eq.arco)}">${icono('capas', 13)} Abrir en Modelo 3D</button><button class="btn sm" data-abrir-est="${esc(eq.est)}">${icono('info', 13)} Resumen de la estación</button></div></div>`;
+      <div class="btnrow"><button class="btn sm primary" data-ver3d="${esc(eq.est)}|${esc(eq.arco)}">${icono('capas', 13)} Ver en 3D</button><button class="btn sm" data-abrir-est="${esc(eq.est)}">${icono('info', 13)} Ficha de la estación</button><button class="btn sm ghost" data-simular="est=${encodeURIComponent(eq.est)}&amp;quitar=${encodeURIComponent(eq.arco)}">Evaluar falla →</button></div></div>`;
   }
 
   function init() {
@@ -108,7 +108,7 @@ export function crearAccesibilidad(ctx) {
       const ae = e.target.closest('[data-abrir-est]');
       if (ae) { estado.tab = 'resumen'; irA(ae.dataset.abrirEst); return; }
       const v3 = e.target.closest('[data-ver3d]');
-      if (v3) { const [est, arco] = v3.dataset.ver3d.split('|'); estado.pendiente = { tab: 'ruta', kind: 'arco', id: arco }; irA(est); return; }
+      if (v3) { const [est, arco] = v3.dataset.ver3d.split('|'); estado.pendiente = { tab: 'acceso', kind: 'arco', id: arco }; irA(est); return; }
       const d = e.target.closest('#acc-dia button'); if (d) { st.dia = d.dataset.v; pintar(); return; }
       const p = e.target.closest('#acc-pub .chip'); if (p) { st.publico = p.dataset.v; pintar(); return; }
       const li = e.target.closest('[data-eq]');

@@ -276,6 +276,21 @@ export async function crearMapa(contenedor, red, { onSelect, tiempoDe, popupExtr
       });
       if (mover && tiempos && origen) { const e = byId[origen]; map.easeTo({ center: [e.geo[1], e.geo[0]], zoom: Math.min(map.getZoom(), 11.2), pitch: 0 }); }
     },
+    /** Colorea estaciones por un indicador cualquiera con la escala secuencial verde → rojo.
+     *  valores: { id: número | null } (null = sin dato o sin ruta). altoEsBueno invierte la escala. */
+    colorear(valores, { min = 0, max = 1, altoEsBueno = false } = {}) {
+      if (!valores) { api.isocronas(null, null, false); return; }
+      const t = {};
+      for (const e of red.estaciones) {
+        const v = valores[e.id];
+        if (v === undefined) continue;
+        if (v === null) { t[e.id] = null; continue; }
+        let r = Math.min(1, Math.max(0, (v - min) / ((max - min) || 1)));
+        if (altoEsBueno) r = 1 - r;
+        t[e.id] = r * 3600;
+      }
+      api.isocronas(t, null, false);
+    },
     filtrar(ids) {
       ultimoFiltro = ids;
       const f = ids ? ['in', ['get', 'id'], ['literal', [...ids]]] : null;

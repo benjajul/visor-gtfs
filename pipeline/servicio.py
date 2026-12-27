@@ -429,37 +429,59 @@ def matriz_od(estaciones, tiempos, esperas, esperas_patron, patrones, periodo, s
         if not info or t == math.inf:
             continue
         e = min(info["espera_s"] * info["trenes"] / n, 1800)
-        adj[("P", p)].append((("B", q), e + t))
+        adj[("P", p)].append((("B", q), e + t, e, t))
     ids = [e["id"] for e in estaciones]
     res = {}
+    comp = {}
+    # componentes por nodo: [acceso, espera inicial, viaje, transbordo (caminata + espera), salida, n_transbordos]
     for o in ids:
         dist = {}
+        lab = {}
         pq = []
         for p, t in entrada.get(o, {}).items():
             dist[("P", p)] = t
+            lab[("P", p)] = (t, 0, 0, 0, 0, 0)
             pq.append((t, ("P", p)))
         heapq.heapify(pq)
         while pq:
             d, u = heapq.heappop(pq)
             if d > dist.get(u, math.inf):
                 continue
-            for v, c in adj.get(u, ()):
+            for arco in adj.get(u, ()):
+                v, c = arco[0], arco[1]
                 if d + c < dist.get(v, math.inf):
                     dist[v] = d + c
+                    a_, e_, vj, tr, sa, n = lab[u]
+                    if len(arco) == 4:          # tramo en tren: espera + viaje
+                        if n:                   # espera después de un transbordo
+                            tr += arco[2]
+                        else:
+                            e_ += arco[2]
+                        vj += arco[3]
+                    else:                       # caminata de transbordo entre andenes
+                        tr += c
+                        n += 1
+                    lab[v] = (a_, e_, vj, tr, sa, n)
                     heapq.heappush(pq, (d + c, v))
         fila = []
+        fc = []
         for dd in ids:
             if dd == o:
                 fila.append(0)
+                fc.append([0, 0, 0, 0, 0, 0])
                 continue
-            best = math.inf
+            best, bl = math.inf, None
             for p, ts in salida.get(dd, {}).items():
                 v = dist.get(("B", p))
-                if v is not None:
-                    best = min(best, v + ts)
+                if v is not None and v + ts < best:
+                    best = v + ts
+                    a_, e_, vj, tr, sa, n = lab[("B", p)]
+                    bl = [round(a_), round(e_), round(vj), round(tr), round(ts), n]
             fila.append(None if best == math.inf else round(best))
+            fc.append(bl)
         res[o] = fila
-    return ids, res
+        comp[o] = fc
+    return ids, res, comp
 
 
 # --------------------------------------------------------------------- main
@@ -549,12 +571,18 @@ def main(gtfs: Path | None = None, web: Path | None = None):
 
     # ---- matriz OD ----
     od = {"periodos": {k: v[0] for k, v in PERIODOS.items() if k in ("punta_manana", "valle")}, "matrices": {}}
+    odc = {"componentes": ["acceso", "espera", "viaje", "transbordo", "salida", "n_transbordos"],
+           "unidad": "segundos (n_transbordos: cantidad)", "evidencia": "MODELADO", "matrices": {}}
     for per in ("punta_manana", "valle"):
         for se in (False, True):
-            ids, m = matriz_od(estaciones, tiempos, esperas, esperas_patron, patrones, per, se)
+            ids, m, c = matriz_od(estaciones, tiempos, esperas, esperas_patron, patrones, per, se)
             od["ids"] = ids
-            od["matrices"][f"{per}|{'sin_escaleras' if se else 'normal'}"] = [m[i] for i in ids]
+            odc["ids"] = ids
+            clave = f"{per}|{'sin_escaleras' if se else 'normal'}"
+            od["matrices"][clave] = [m[i] for i in ids]
+            odc["matrices"][clave] = [c[i] for i in ids]
     (WEB / "od.json").write_text(json.dumps(od, separators=(",", ":")), encoding="utf-8")
+    (WEB / "od_componentes.json").write_text(json.dumps(odc, separators=(",", ":")), encoding="utf-8")
     m_n = od["matrices"]["punta_manana|normal"]; m_a = od["matrices"]["punta_manana|sin_escaleras"]
     tot = sum(1 for i, f in enumerate(m_n) for j, v in enumerate(f) if i != j and v is not None)
     acc = sum(1 for i, f in enumerate(m_a) for j, v in enumerate(f) if i != j and v is not None)

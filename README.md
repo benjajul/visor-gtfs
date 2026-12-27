@@ -1,6 +1,11 @@
-# Pathways 3D · Metro de Santiago
+# Cururo · Metro de Santiago
 
-Visor local que convierte el archivo `pathways.txt` del GTFS de Santiago en un
+**Cururo** (Redes · Accesibilidad · Simulación) es una plataforma para entender cómo la infraestructura
+y la operación del Metro determinan el tiempo, la accesibilidad y el movimiento de las personas.
+Espacios: Inicio · Explorar · Analizar · Simular · Recursos. **Pathways 3D** es su visor de estaciones.
+Contexto completo en `docs/CONTEXTO.md` y auditoría técnica en `docs/AUDITORIA.md`.
+
+Sitio local que convierte el archivo `pathways.txt` del GTFS de Santiago en un
 **modelo 3D navegable de cada estación** (pasillos, escaleras fijas y mecánicas,
 ascensores, torniquetes, niveles y andenes) y un **mapa de red** desde el que se
 abre cada estación.

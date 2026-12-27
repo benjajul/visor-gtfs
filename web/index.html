@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230b0f14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%279%27 fill=%27none%27 stroke=%27%234fc3f7%27 stroke-width=%274%27/%3E%3C/svg%3E">
-  <title>Metro de Santiago · Pathways 3D</title>
+  <title>Cururo · Redes, accesibilidad y simulación · Metro de Santiago</title>
+  <meta name="description" content="Cururo: plataforma de análisis del Metro de Santiago a partir del GTFS y sus pathways. Explorar la red, analizar tiempos y accesibilidad, y evaluar escenarios.">
   <script>
     // Tema antes de pintar (evita parpadeo). Oscuro por defecto (documento maestro v2); el claro queda disponible.
     try { document.documentElement.dataset.tema = localStorage.getItem('tema') || 'oscuro'; } catch (e) { document.documentElement.dataset.tema = 'oscuro'; }
@@ -27,20 +28,30 @@
 
   <!-- ===================== BARRA SUPERIOR ===================== -->
   <header class="topbar">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true"></span>
+    <a class="brand" href="#/" aria-label="Cururo, ir al inicio">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M6 21h6l3-6h6l3 6h2" fill="none" stroke="var(--brand-fg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="15" r="2.2" fill="var(--brand-fg)"/><circle cx="21" cy="15" r="2.2" fill="var(--brand-fg)"/><path d="M12 21v4M24 21v4" stroke="var(--brand-fg)" stroke-width="2" stroke-linecap="round"/></svg>
       <div>
-        <h1>Pathways 3D</h1>
-        <p id="feed-info">Metro de Santiago · GTFS</p>
+        <h1>Cururo</h1>
+        <p id="feed-info">Redes · Accesibilidad · Simulación</p>
       </div>
-    </div>
+    </a>
     <div class="search" role="combobox" aria-haspopup="listbox" aria-owns="buscar-res" aria-expanded="false">
       <i data-ico="buscar"></i>
       <input id="buscar" type="search" placeholder="Buscar estación por nombre o ID…" autocomplete="off" aria-label="Buscar estación por nombre o ID" aria-autocomplete="list" aria-controls="buscar-res">
       <ul id="buscar-res" class="search-res" role="listbox" aria-label="Resultados" hidden></ul>
       <span class="sr" id="buscar-anuncio" aria-live="polite"></span>
     </div>
-    <nav class="crumbs" id="crumbs" aria-label="Ubicación"></nav>
+    <nav class="contexto" id="contexto" aria-label="Contexto de análisis">
+      <span class="crumbs" id="crumbs"></span>
+      <label class="ctx-campo" title="Período de análisis compartido por todos los espacios">Período
+        <select id="ctx-periodo">
+          <option value="punta_manana">Punta mañana</option><option value="valle">Valle</option><option value="punta_tarde">Punta tarde</option><option value="noche">Noche</option>
+        </select></label>
+      <label class="ctx-campo" title="Perfil de movilidad: sin escaleras excluye escaleras fijas y mecánicas">Perfil
+        <select id="ctx-perfil"><option value="general">General</option><option value="sin_escaleras">Sin escaleras</option></select></label>
+      <span class="ctx-campo ctx-esc" id="ctx-escenario" title="Escenario activo">Escenario: <b>Base</b></span>
+      <a class="ctx-datos" id="ctx-datos" href="#/recursos" title="Versión de los datos usados (ver Recursos)">Datos</a>
+    </nav>
     <div class="top-acc">
       <button class="icon-btn" id="btn-panel" title="Ocultar o mostrar el panel lateral (vista limpia)" aria-label="Ocultar o mostrar el panel lateral"><i data-ico="panel"></i></button>
       <button class="icon-btn" id="btn-tema" title="Cambiar tema" aria-label="Cambiar tema claro u oscuro"><i data-ico="sol"></i></button>
@@ -50,26 +61,88 @@
 
   <!-- ===================== RAIL DE ESPACIOS ===================== -->
   <nav class="rail" id="rail" aria-label="Espacios de trabajo">
-    <button class="rail-btn" data-espacio="red" title="Red: mapa, estaciones y tiempos de viaje"><i data-ico="esquema" data-tam="20"></i><span>Red</span></button>
-    <button class="rail-btn" data-espacio="explorar" title="Explorar la demanda: recorrido guiado, mapas por hora, públicos, flujos y cuencas"><i data-ico="movimiento" data-tam="20"></i><span>Explorar</span></button>
-    <button class="rail-btn" data-espacio="accesibilidad" title="Accesibilidad de la red: equipos críticos y personas expuestas"><i data-ico="accesible" data-tam="20"></i><span class="largo">Accesibilidad</span></button>
+    <button class="rail-btn" data-grupo="inicio" data-ir="#/" title="Inicio: qué permite hacer Cururo y estado de los datos"><i data-ico="inicio" data-tam="20"></i><span>Inicio</span></button>
+    <button class="rail-btn" data-grupo="explorar" data-ir="#/explorar" title="Explorar: comprender la red, las estaciones y la demanda"><i data-ico="esquema" data-tam="20"></i><span>Explorar</span></button>
+    <button class="rail-btn" data-grupo="analizar" data-ir="#/analizar" title="Analizar: medir el costo del desplazamiento y la accesibilidad"><i data-ico="analizar" data-tam="20"></i><span>Analizar</span></button>
+    <button class="rail-btn" data-grupo="simular" data-ir="#/simular" title="Simular: laboratorio de escenarios (resultados modelados)"><i data-ico="simular" data-tam="20"></i><span>Simular</span></button>
+    <button class="rail-btn" data-grupo="recursos" data-ir="#/recursos" title="Recursos: datos, versiones, metodología y calidad"><i data-ico="libro" data-tam="20"></i><span>Recursos</span></button>
     <div class="rail-sep" role="separator"></div>
-    <div class="rail-est" id="rail-est" role="tablist" aria-label="Espacios de la estación">
-      <button class="rail-btn tab" data-tab="resumen" role="tab" title="Resumen de la estación"><i data-ico="info" data-tam="20"></i><span>Resumen</span></button>
-      <button class="rail-btn tab" data-tab="capas" role="tab" title="Modelo 3D: capas, niveles y elementos"><i data-ico="capas" data-tam="20"></i><span>Modelo 3D</span></button>
-      <button class="rail-btn tab" data-tab="ruta" role="tab" title="Rutas y accesibilidad"><i data-ico="ruta" data-tam="20"></i><span>Rutas</span></button>
-      <button class="rail-btn tab" data-tab="viaje" role="tab" title="Servicio: tiempos, combinaciones y buses"><i data-ico="viaje" data-tam="20"></i><span>Servicio</span></button>
-      <button class="rail-btn tab" data-tab="calidad" role="tab" title="Calidad GTFS"><i data-ico="calidad" data-tam="20"></i><span>Calidad</span><span id="qa-badge" class="badge" title="Errores y avisos (sin contar información)"></span></button>
-      <button class="rail-btn tab" data-tab="esquema" role="tab" title="Esquema oficial de Metro"><i data-ico="mapa_pliegue" data-tam="20"></i><span>Esquema</span></button>
+    <div class="rail-est" id="rail-est" role="tablist" aria-label="Ficha de la estación">
+      <button class="rail-btn tab" data-tab="resumen" role="tab" title="Resumen: indicadores clave de la estación"><i data-ico="info" data-tam="20"></i><span>Resumen</span></button>
+      <button class="rail-btn tab" data-tab="capas" role="tab" title="Infraestructura · Pathways 3D: niveles, accesos, andenes y equipos"><i data-ico="capas" data-tam="20"></i><span class="largo">Infraestructura</span></button>
+      <button class="rail-btn tab" data-tab="ruta" role="tab" title="Conectividad: rutas internas y combinaciones"><i data-ico="ruta" data-tam="20"></i><span class="largo">Conectividad</span></button>
+      <button class="rail-btn tab" data-tab="acceso" role="tab" title="Accesibilidad: continuidad sin escaleras y equipos críticos"><i data-ico="accesible" data-tam="20"></i><span class="largo">Accesibilidad</span></button>
+      <button class="rail-btn tab" data-tab="viaje" role="tab" title="Servicio: tiempo hasta el tren, combinaciones y buses"><i data-ico="viaje" data-tam="20"></i><span>Servicio</span></button>
+      <button class="rail-btn tab" data-tab="calidad" role="tab" title="Calidad: observaciones del feed, del grafo y esquema oficial"><i data-ico="calidad" data-tam="20"></i><span>Calidad</span><span id="qa-badge" class="badge" title="Errores y avisos (sin contar información)"></span></button>
+      <button class="rail-btn tab" data-tab="escenarios" role="tab" title="Escenarios: evaluar fallas y cierres en esta estación"><i data-ico="simular" data-tam="20"></i><span>Escenarios</span></button>
     </div>
   </nav>
 
+  <!-- ===================== INICIO ===================== -->
+  <main id="vista-inicio" class="vista pagina" hidden>
+    <div class="pagina-cuerpo">
+      <section class="inicio-hero">
+        <p class="eyebrow">Metro de Santiago · GTFS y pathways</p>
+        <h2>Comprender la red. Medir el tiempo. Simular el movimiento.</h2>
+        <p class="lead">Cururo explica cómo la infraestructura y la operación determinan el tiempo, la accesibilidad y el movimiento de las personas en el Metro, desde una estación hasta la red completa.</p>
+      </section>
+      <section class="inicio-tarjetas" aria-label="¿Qué quieres hacer?">
+        <a class="tarjeta-tarea" href="#/explorar">
+          <span class="tt-ico"><i data-ico="esquema" data-tam="22"></i></span>
+          <h3>Explorar la red</h3>
+          <p>Busca una estación, revisa su infraestructura y comprende sus conexiones y su demanda.</p>
+          <span class="tt-accion">Abrir explorador →</span>
+        </a>
+        <a class="tarjeta-tarea" href="#/analizar">
+          <span class="tt-ico"><i data-ico="analizar" data-tam="22"></i></span>
+          <h3>Analizar tiempos y accesibilidad</h3>
+          <p>Mide cuánto cuesta desplazarse y dónde se concentran las desventajas.</p>
+          <span class="tt-accion">Crear análisis →</span>
+        </a>
+        <a class="tarjeta-tarea" href="#/simular">
+          <span class="tt-ico"><i data-ico="simular" data-tam="22"></i></span>
+          <h3>Evaluar escenarios</h3>
+          <p>Compara la situación base con fallas de equipos o cierres de accesos. Laboratorio con resultados modelados.</p>
+          <span class="tt-accion">Crear escenario →</span>
+        </a>
+      </section>
+      <section class="inicio-estado" aria-labelledby="inicio-estado-h">
+        <h3 id="inicio-estado-h">Conjunto de datos activo</h3>
+        <div id="inicio-datos" class="estado-datos"><p class="muted">Cargando…</p></div>
+        <p class="ayuda">Los tiempos son <b>modelados</b> a partir del feed; la demanda son agregados <b>observados</b> de bip!; el tránsito del 3D es <b>simulado</b> e ilustrativo. Cada cifra indica su origen. <a href="#/recursos">Ver datos y metodología →</a></p>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================== RECURSOS ===================== -->
+  <main id="vista-recursos" class="vista pagina" hidden>
+    <div class="pagina-cuerpo" id="recursos-cuerpo"><p class="muted">Cargando…</p></div>
+  </main>
+
   <!-- ===================== VISTA RED ===================== -->
   <main id="vista-red" class="vista">
-    <aside class="panel panel-left" aria-label="Panel de la red">
-      <!-- ===== Explorar ===== -->
+    <aside class="panel panel-left" aria-label="Panel de trabajo">
+      <!-- Contexto en pantallas chicas (la barra superior se oculta) -->
+      <div class="ctx-movil" aria-label="Contexto de análisis">
+        <label>Período <select id="ctxm-periodo"><option value="punta_manana">Punta mañana</option><option value="valle">Valle</option><option value="punta_tarde">Punta tarde</option><option value="noche">Noche</option></select></label>
+        <label>Perfil <select id="ctxm-perfil"><option value="general">General</option><option value="sin_escaleras">Sin escaleras</option></select></label>
+      </div>
+      <!-- Subnavegación del espacio activo -->
+      <div class="subnav" id="subnav-explorar" role="group" aria-label="Explorar">
+        <a class="subnav-btn" data-sub="red" href="#/explorar"><i data-ico="estructura" data-tam="15"></i> Red y estaciones</a>
+        <a class="subnav-btn" data-sub="explorar" href="#/explorar/demanda"><i data-ico="movimiento" data-tam="15"></i> Demanda en el tiempo</a>
+      </div>
+      <div class="subnav col" id="subnav-analizar" role="group" aria-label="Herramientas de análisis" hidden>
+        <a class="subnav-btn" data-sub="tiempos" href="#/analizar/tiempos"><i data-ico="viaje" data-tam="15"></i> Analizar tiempos desde una estación</a>
+        <a class="subnav-btn" data-sub="acumulada" href="#/analizar/acumulada"><i data-ico="alcance" data-tam="15"></i> Accesibilidad acumulada y brechas</a>
+        <a class="subnav-btn" data-sub="costos" href="#/analizar/costos"><i data-ico="escalera" data-tam="15"></i> Costo de entrar y salir</a>
+        <a class="subnav-btn" data-sub="fallas" href="#/analizar/fallas"><i data-ico="alerta" data-tam="15"></i> Evaluar fallas de equipos</a>
+        <a class="subnav-btn" data-sub="matriz" href="#/analizar/matriz"><i data-ico="tabla" data-tam="15"></i> Matriz origen–destino</a>
+      </div>
+
+      <!-- ===== Explorar · demanda ===== -->
       <div class="espacio-panel" data-espacio-panel="explorar" hidden>
-        <div class="block-h"><h2><i data-ico="movimiento"></i> Explorar la demanda <span class="tag of" title="Transacciones bip! de abril 2026 (DTPM)">Observado</span></h2></div>
+        <div class="block-h"><h2><i data-ico="movimiento"></i> Demanda en el tiempo <span class="ev ev-obs" title="Agregados de transacciones bip! de abril 2026 (DTPM)">Observado</span></h2></div>
         <p class="ayuda">Cómo se mueve la gente en Metro según la hora, el día y el público. Recorre la historia o explora libremente.</p>
         <div class="seg" id="exp-modo" role="group" aria-label="Modo">
           <button data-v="historia" class="on" aria-pressed="true">Recorrido guiado</button>
@@ -80,23 +153,21 @@
         <p class="ayuda pie" id="exp-pie"></p>
       </div>
 
-      <!-- ===== Accesibilidad ===== -->
+      <!-- ===== Analizar · fallas de equipos ===== -->
       <div class="espacio-panel" data-espacio-panel="accesibilidad" hidden>
-        <div class="block-h"><h2><i data-ico="accesible"></i> Accesibilidad de la red</h2></div>
+        <div class="block-h"><h2><i data-ico="alerta"></i> Evaluar fallas de equipos</h2></div>
+        <p class="ayuda">Qué ascensores, puertas o plataformas dejan andenes sin ruta sin escaleras si fallan, y cuántas personas usan esos andenes.</p>
         <div id="acc-panel"><p class="muted">Cargando…</p></div>
       </div>
 
-      <!-- ===== Red ===== -->
-      <div class="espacio-panel" data-espacio-panel="red">
-      <section class="kpis" id="kpis-red" aria-label="Indicadores de la red"></section>
-
-      <section class="block" id="bloque-od">
-        <div class="block-h">
-          <h2><i data-ico="viaje"></i> Tiempos de viaje <span class="tag mod" title="Calculado a partir de pathways y horarios del GTFS">Modelado</span></h2>
-        </div>
-        <p class="muted">Tiempo puerta a puerta hacia todas las estaciones: caminata en estación + espera + viaje + combinaciones. No es solo el tiempo en tren.</p>
-        <button class="btn" id="od-activar"><i data-ico="viaje" data-tam="14"></i> Analizar tiempos</button>
-        <div id="od-ctrl" hidden>
+      <!-- ===== Analizar · herramientas ===== -->
+      <div class="espacio-panel" data-espacio-panel="analizar" hidden>
+        <div id="an-tiempos" class="an-herr" data-herr="tiempos">
+          <div class="block-h"><h2><i data-ico="viaje"></i> Analizar tiempos <span class="ev ev-mod" title="Calculado a partir de pathways y horarios del GTFS">Modelado</span></h2></div>
+          <p class="ayuda">Tiempo puerta a puerta desde una estación hacia todas las demás: acceso + espera + viaje + transbordo + salida. Período y perfil se eligen arriba, en la barra de contexto.</p>
+                <section id="bloque-od">
+        <button class="btn" id="od-activar" hidden><i data-ico="viaje" data-tam="14"></i> Analizar tiempos</button>
+        <div id="od-ctrl">
           <label class="field">Estación de origen
             <select id="od-origen"><option value="">Elige una estación…</option></select></label>
           <div class="viaje-ctrl">
@@ -107,6 +178,24 @@
           <button class="btn ghost" id="od-limpiar"><i data-ico="cerrar" data-tam="14"></i> Quitar análisis</button>
         </div>
       </section>
+        </div>
+        <div id="an-acumulada" class="an-herr" data-herr="acumulada" hidden></div>
+        <div id="an-costos" class="an-herr" data-herr="costos" hidden></div>
+        <div id="an-matriz" class="an-herr" data-herr="matriz" hidden></div>
+      </div>
+
+      <!-- ===== Simular ===== -->
+      <div class="espacio-panel" data-espacio-panel="simular" hidden>
+        <div class="block-h"><h2><i data-ico="simular"></i> Laboratorio de escenarios <span class="ev ev-mod">Modelado</span></h2></div>
+        <p class="nota">Compara la situación base con un escenario: fallas de equipos o cierres de accesos en una estación. Recalcula rutas y tiempos en el grafo. <b>No es una microsimulación</b>: no modela agentes, congestión ni colas.</p>
+        <div id="sim-panel"></div>
+      </div>
+
+      <!-- ===== Red ===== -->
+      <div class="espacio-panel" data-espacio-panel="red">
+      <section class="kpis" id="kpis-red" aria-label="Indicadores de la red"></section>
+
+
 
       <section class="block">
         <div class="block-h">
@@ -133,7 +222,8 @@
         </div>
         <ul class="lista" id="lista-est"></ul>
         <div class="vacio" id="lista-vacia" hidden>
-          <p>Ninguna estación cumple los filtros activos.</p>
+          <p><b>Ninguna estación cumple los filtros activos.</b></p>
+          <p class="ayuda" id="lista-vacia-filtros"></p>
           <button class="btn" id="vacio-limpiar">Limpiar filtros</button>
         </div>
       </section>
@@ -183,25 +273,23 @@
           <div class="cuerpo">
             <ul class="niveles" id="niveles"></ul>
             <p class="ayuda">Clic: mostrar u ocultar · Doble clic: aislar un nivel</p>
-            <label class="check"><input type="checkbox" id="chk-losas" checked> Losas de nivel</label>
           </div>
         </details>
         <details class="grupo" data-grupo="elementos" open>
           <summary><i data-ico="circulacion"></i> Elementos GTFS <span class="muted">tipos de arco</span></summary>
           <div class="cuerpo">
             <div class="toggles" id="toggles-modo"></div>
-            <label class="check"><input type="checkbox" id="chk-etiquetas" checked> Etiquetas de accesos y andenes</label>
           </div>
         </details>
         <details class="grupo" data-grupo="accesibilidad">
           <summary><i data-ico="accesible"></i> Accesibilidad</summary>
           <div class="cuerpo">
             <label class="check" title="Ascensores, puertas PMR, plataformas y rampas sin respaldo en la ruta sin escaleras"><input type="checkbox" id="chk-criticos"> Resaltar equipos críticos</label>
-            <button class="btn ghost sm" data-ir-tab="ruta">Ver análisis en Rutas →</button>
+            <button class="btn ghost sm" data-ir-tab="acceso">Ver análisis de accesibilidad →</button>
           </div>
         </details>
         <details class="grupo" data-grupo="entorno">
-          <summary><i data-ico="entorno"></i> Entorno <span class="muted">radio 300 m</span></summary>
+          <summary><i data-ico="entorno"></i> Capas avanzadas <span class="muted">entorno 300 m</span></summary>
           <div class="cuerpo">
             <div class="paisaje">
               <span class="etq">Paisaje</span>
@@ -223,30 +311,27 @@
             </div>
             <label class="check"><input type="checkbox" id="chk-mapa" checked> Mapa en superficie <span class="fuente" id="fuente-mapa">OpenStreetMap</span></label>
             <label class="check"><input type="checkbox" id="chk-edificios" checked> Edificios <span class="fuente">OpenStreetMap</span></label>
-            <label class="check"><input type="checkbox" id="chk-buses" checked> Paraderos a 150 m de los accesos <span class="fuente">GTFS</span></label>
-            <label class="check" title="Ilustrativo: autos según el sentido de las calles (OpenStreetMap) y micros según el trazado y la frecuencia del GTFS. No es una medición de tráfico."><input type="checkbox" id="chk-transito" checked> Tránsito <span class="tag sim">Simulado</span></label>
+            <label class="check"><input type="checkbox" id="chk-buses" checked> Paraderos a 150 m de los accesos <span class="ev ev-pub">Publicado</span></label>
+            <label class="check" title="Ilustrativo: autos según el sentido de las calles (OpenStreetMap) y micros según el trazado y la frecuencia del GTFS. No es una medición de tráfico."><input type="checkbox" id="chk-transito" checked> Tránsito <span class="ev ev-sim">Simulado</span></label>
           </div>
         </details>
-        <details class="grupo" data-grupo="movimiento">
-          <summary><i data-ico="movimiento"></i> Movimiento</summary>
+        <details class="grupo" data-grupo="tecnica">
+          <summary><i data-ico="corte"></i> Visualización técnica <span class="muted">para especialistas</span></summary>
           <div class="cuerpo">
+            <label class="check"><input type="checkbox" id="chk-losas" checked> Losas de nivel</label>
+            <label class="check"><input type="checkbox" id="chk-etiquetas" checked> Etiquetas de accesos y andenes</label>
             <label class="check"><input type="checkbox" id="chk-flujo"> Animar sentido de circulación en los arcos</label>
-          </div>
-        </details>
-        <details class="grupo" data-grupo="geometria">
-          <summary><i data-ico="corte"></i> Geometría <span class="muted">avanzado</span></summary>
-          <div class="cuerpo">
             <label class="slider">Separación vertical <input type="range" id="vexag" min="1" max="8" step="0.5" value="4" aria-describedby="vexag-ayuda"><output id="vexag-o">4×</output></label>
             <button class="btn ghost sm" id="vexag-reset">Restablecer 4×</button>
-            <p class="ayuda" id="vexag-ayuda">Solo cambia la separación <b>visual</b> entre niveles; no altera las cotas ni los cálculos. Las cotas se estiman con <code>level_index</code> y <code>stair_count</code>; la posición en planta es una reconstrucción a partir de distancias (<code>length</code>) y puntos con coordenada.</p>
+            <p class="ayuda" id="vexag-ayuda">Solo cambia la separación <b>visual</b> entre niveles; no altera las cotas ni los cálculos. Las cotas son <b>estimadas</b> con <code>level_index</code> y <code>stair_count</code>; la posición en planta es una reconstrucción a partir de distancias (<code>length</code>) y puntos con coordenada.</p>
           </div>
         </details>
       </section>
 
       <!-- Rutas y accesibilidad -->
       <section class="tabpane" data-pane="ruta" role="tabpanel" hidden>
-        <h3 class="sec"><i data-ico="ruta" data-tam="14"></i> Recorrido</h3>
-        <p class="ayuda">Camino más rápido según <code>traversal_time</code>, respetando el sentido de cada arco (<code>is_bidirectional</code>).</p>
+        <h3 class="sec"><i data-ico="ruta" data-tam="14"></i> Ver ruta interna <span class="ev ev-mod">Modelado</span></h3>
+        <p class="ayuda">Camino más rápido según <code>traversal_time</code>, respetando el sentido de cada arco (<code>is_bidirectional</code>). Si un arco no tiene tiempo, se estima con su largo a 1,2 m/s.</p>
         <label class="field">Origen <select id="ruta-o"></select></label>
         <label class="field">Destino <select id="ruta-d"></select></label>
         <label class="check"><input type="checkbox" id="ruta-acc"> Ruta sin escaleras fijas ni mecánicas <i data-ico="accesible" data-tam="14"></i></label>
@@ -257,13 +342,19 @@
         </div>
         <div id="ruta-res" class="ruta-res" aria-live="polite"></div>
 
-        <h3 class="sec"><i data-ico="accesible" data-tam="14"></i> Matriz de accesibilidad</h3>
+        <p class="ayuda">Combinaciones y tiempos entre andenes: ver <button class="linklike" data-ir-tab="viaje">Servicio</button>.</p>
+      </section>
+
+      <!-- Accesibilidad -->
+      <section class="tabpane" data-pane="acceso" role="tabpanel" hidden>
+        <h3 class="sec"><i data-ico="accesible" data-tam="14"></i> Continuidad sin escaleras <span class="ev ev-mod">Modelado</span></h3>
         <p class="ayuda">Por zona de embarque, si se puede entrar y salir desde la calle, con y sin escaleras. Entrada y salida se evalúan por separado.</p>
         <div class="tabla-scroll" id="acc-matriz"></div>
 
-        <h3 class="sec"><i data-ico="alerta" data-tam="14"></i> Equipos críticos <span class="tag mod">Análisis</span></h3>
+        <h3 class="sec"><i data-ico="alerta" data-tam="14"></i> Evaluar falla de equipos <span class="ev ev-mod">Modelado</span></h3>
         <p class="ayuda">Se retira virtualmente cada ascensor, puerta PMR, plataforma o rampa y se comprueba si algún andén pierde su ruta sin escaleras. <b>No es el estado operacional en tiempo real.</b></p>
         <ul class="crit" id="acc-criticos"></ul>
+        <button class="btn" data-ir-tab="escenarios"><i data-ico="simular" data-tam="14"></i> Evaluar un escenario en esta estación →</button>
       </section>
 
       <!-- Servicio -->
@@ -272,15 +363,15 @@
           <label class="field inline">Período <select id="v-periodo"></select></label>
           <label class="check"><input type="checkbox" id="v-acc"> Sin escaleras <i data-ico="accesible" data-tam="14"></i></label>
         </div>
-        <h3 class="sec">Tiempo hasta el tren <span class="tag mod">Modelado</span></h3>
+        <h3 class="sec">Tiempo hasta el tren <span class="ev ev-mod">Modelado</span></h3>
         <p class="ayuda">Caminata acceso → andén (<code>traversal_time</code>) + espera media del tren en el período (horario del GTFS, día laboral). Supone llegada aleatoria al andén.</p>
         <div class="tabla-scroll" id="v-puerta"></div>
-        <h3 class="sec">Combinaciones <span class="tag sim">Simulado</span></h3>
+        <h3 class="sec">Combinaciones <span class="ev ev-sim" title="transfers.txt generado por el proyecto, no oficial">Simulado</span></h3>
         <div class="tabla-scroll" id="v-transb"></div>
-        <h3 class="sec">Buses a 150 m de los accesos <span class="tag of" title="Paraderos, recorridos y frecuencias del GTFS">GTFS</span></h3>
+        <h3 class="sec">Buses a 150 m de los accesos <span class="ev ev-pub" title="Paraderos, recorridos y frecuencias del GTFS: horario programado, no operación observada">Publicado</span></h3>
         <div id="v-buses"></div>
         <p class="nota">El tránsito que se ve en el modelo es <b>ilustrativo</b>: autos según el sentido de las calles y micros según trazado y frecuencia. No es una observación de tráfico real.</p>
-        <button class="btn" id="v-ver-mapa">Ver en el mapa los tiempos desde esta estación →</button>
+        <button class="btn" id="v-ver-mapa">Analizar tiempos desde esta estación →</button>
       </section>
 
       <!-- Calidad -->
@@ -288,10 +379,9 @@
         <div class="chips" id="qa-filtro" role="group" aria-label="Filtrar por severidad"></div>
         <p class="ayuda">Inconsistencias <b>internas del feed</b>, detectadas al construir el modelo. Las diferencias con el afiche oficial son puntos a verificar (informe de revisión), no errores confirmados.</p>
         <ul class="qa" id="qa-lista"></ul>
-      </section>
-
-      <!-- Esquema -->
-      <section class="tabpane" data-pane="esquema" role="tabpanel" hidden>
+        <h3 class="sec"><i data-ico="estructura" data-tam="14"></i> Reglas del grafo <span class="ev ev-mod">Modelado</span></h3>
+        <div id="qa-grafo"></div>
+        <h3 class="sec"><i data-ico="mapa_pliegue" data-tam="14"></i> Esquema oficial</h3>
         <p class="ayuda">Esquema oficial publicado por Metro (afiche de estación), junto al modelo para comparar. En combinaciones hay uno por línea.</p>
         <div class="chips" id="esq-codigos" role="group" aria-label="Esquema por línea"></div>
         <label class="check"><input type="checkbox" id="chk-esq"> Mostrar junto al modelo</label>
@@ -306,6 +396,12 @@
             <p class="ayuda">Descárgalo con <code>python herramientas/descargar_esquemas.py ID</code> y luego ejecuta <code>python herramientas/preparar_esquemas.py</code>. En el sitio público los esquemas solo aparecen si se activa <code>PUBLICAR_ESQUEMAS</code>.</p>
           </details>
         </div>
+      </section>
+
+      <!-- Escenarios -->
+      <section class="tabpane" data-pane="escenarios" role="tabpanel" hidden>
+        <p class="ayuda">Qué pasa en esta estación si falla un equipo o se cierra un acceso. Se recalculan las rutas en el grafo y se compara con la situación base.</p>
+        <div id="est-escenarios"></div>
       </section>
     </aside>
 
@@ -348,17 +444,19 @@
   <div id="avisos" class="avisos" aria-live="assertive"></div>
 
   <dialog id="dlg-ayuda" class="dlg">
-    <h2>Cómo usar Pathways 3D</h2>
-    <p class="ayuda">Portal para ver cómo funcionan por dentro las estaciones de Metro y cómo las usan las personas.</p>
+    <h2>Cómo usar Cururo</h2>
+    <p class="ayuda">Plataforma para entender cómo la infraestructura y la operación del Metro determinan el tiempo, la accesibilidad y el movimiento de las personas. <b>Pathways 3D</b> es su visor de estaciones.</p>
     <h3>Espacios</h3>
     <ul>
-      <li><b>Red:</b> busca o filtra estaciones; <i>Analizar tiempos</i> colorea el mapa por tiempo puerta a puerta desde un origen.</li>
-      <li><b>Explorar:</b> demanda por media hora, día y público; líneas de deseo, carga por tramo y cuencas. Empieza con el recorrido guiado.</li>
-      <li><b>Accesibilidad:</b> equipos críticos ordenados por personas expuestas (estimadas); <i>Abrir en Modelo 3D</i> lleva al equipo.</li>
-      <li><b>Estación:</b> Resumen, Modelo 3D, Rutas, Servicio, Calidad y Esquema.</li>
+      <li><b>Explorar:</b> la red y sus estaciones (búsqueda, filtros, ficha) y la demanda por hora, día y público.</li>
+      <li><b>Analizar:</b> tiempos puerta a puerta desglosados, accesibilidad acumulada y brechas, costo de entrar y salir, fallas de equipos y matriz origen–destino exportable.</li>
+      <li><b>Simular:</b> laboratorio que compara la situación base con fallas o cierres en una estación. Resultados modelados; no es una microsimulación.</li>
+      <li><b>Recursos:</b> versiones de datos, diccionario, metodología, reglas de calidad y limitaciones.</li>
+      <li><b>Ficha de estación:</b> Resumen, Infraestructura (Pathways 3D), Conectividad, Accesibilidad, Servicio, Calidad y Escenarios.</li>
     </ul>
+    <p class="ayuda">El <b>período</b> y el <b>perfil</b> de la barra superior se comparten entre espacios.</p>
     <h3>De dónde viene cada dato</h3>
-    <p class="ayuda"><span class="tag of">GTFS</span> dato del feed oficial · <span class="tag mod">Modelado</span> calculado a partir del feed (rutas, accesibilidad, tiempos, geometría) · <span class="tag of">Observado</span> agregados de transacciones bip! (DTPM, abril 2026) · <span class="tag sim">Simulado</span> ilustrativo, no oficial (tránsito en superficie, combinaciones).</p>
+    <p class="ayuda"><span class="ev ev-obs">Observado</span> medición o registro (agregados bip!, DTPM abril 2026) · <span class="ev ev-pub">Publicado</span> horario o infraestructura del feed GTFS: programado, no operación real · <span class="ev ev-mod">Modelado</span> calculado con un método declarado (rutas, tiempos, accesibilidad) · <span class="ev ev-est">Estimado</span> aproximación ante falta de medición (cotas, carga por tramo) · <span class="ev ev-sim">Simulado</span> ilustrativo o generado por el proyecto (tránsito, combinaciones).</p>
     <h3>Qué es real y qué es reconstruido en el 3D</h3>
     <ul>
       <li><b>Con coordenada del GTFS:</b> accesos y algunos nodos; se dibujan en su lugar.</li>

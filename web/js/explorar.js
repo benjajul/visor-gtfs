@@ -108,14 +108,14 @@ export function crearExplorar(ctx) {
       const m = maxDe(`c|${st.dia}|${st.publico}`, () => 1);
       cuerpo = `<div class="ley-t">Personas por hora y sentido en cada tramo</div>
         <div class="ley-anchos">${[0.15, 0.5, 1].map(r => `<span><i style="height:${0.6 + r * 13.4}px;background:var(--muted)"></i>${miles(m * r)}</span>`).join('')}</div>
-        <p class="ley-n">Color de la línea de Metro. Cada sentido se dibuja a su derecha. <span class="tag mod">Asignación modelada</span></p>`;
+        <p class="ley-n">Color de la línea de Metro. Cada sentido se dibuja a su derecha. <span class="ev ev-est" title="Asignación por ruta más corta: estimación">Estimado</span></p>`;
     } else if (st.capa === 'cuencas') {
       cuerpo = `<div class="ley-t">Entradas a la estación según zona 777 de origen</div>
         <div class="ley-rampa" style="background:linear-gradient(90deg,rgba(254,196,79,.35),#fb8c00,#e53935,#8e0000)"></div>
         <div class="ley-esc"><span>pocas</span><span>muchas</span></div>
         <p class="ley-n">Promedio de un día laboral. Solo zonas con 3 o más entradas. Clic en una zona para ver su valor.</p>`;
     }
-    el.innerHTML = `<div class="ley-ctx">${ctx}</div>${cuerpo}<div class="ley-f"><span class="tag of">Observado bip!</span> DTPM, abril 2026</div>`;
+    el.innerHTML = `<div class="ley-ctx">${ctx}</div>${cuerpo}<div class="ley-f"><span class="ev ev-obs">Observado</span> DTPM, abril 2026</div>`;
     el.hidden = false;
   }
 
@@ -174,7 +174,7 @@ export function crearExplorar(ctx) {
       <h3 class="cap-t">${esc(c.titulo)}</h3>
       ${c.cifra ? `<div class="cap-cifra"><b>${esc(c.cifra)}</b><span>${esc(c.unidad || '')}</span></div>` : ''}
       <p class="cap-x">${esc(c.texto)}</p>
-      <p class="cap-ctx">${DIAS[c.dia] || ''} · ${PUBLICOS[c.publico || 'todos']}${c.capa === 'cuencas' ? '' : ` · ${hhmm(c.t)}`} <span class="tag of">Observado</span>${c.capa === 'carga' || c.capa === 'flujos' ? ' <span class="tag mod">Asignación modelada</span>' : ''}</p>
+      <p class="cap-ctx">${DIAS[c.dia] || ''} · ${PUBLICOS[c.publico || 'todos']}${c.capa === 'cuencas' ? '' : ` · ${hhmm(c.t)}`} <span class="ev ev-obs">Observado</span>${c.capa === 'carga' || c.capa === 'flujos' ? ' <span class="ev ev-est" title="Asignación por ruta más corta: estimación">Estimado</span>' : ''}</p>
       <div class="btnrow">
         <button class="btn" data-cap="-1" ${st.cap === 0 ? 'disabled' : ''}>← Anterior</button>
         ${st.cap < caps.length - 1 ? '<button class="btn primary" data-cap="1">Siguiente →</button>' : ''}

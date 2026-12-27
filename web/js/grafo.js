@@ -1,11 +1,12 @@
 // Grafo dirigido de pathways y búsqueda de rutas (Dijkstra).
 
-const VEL = 1.4; // m/s
+// Regla única (igual que pipeline/servicio.py y pipeline/catalogo.py): si falta traversal_time,
+// se estima con el largo a 1,2 m/s (8 m si tampoco hay largo) y nunca menos de 1 s. Es un valor ESTIMADO.
+const VEL = 1.2; // m/s
 
 export function costoArco(a) {
-  if (a.tiempo != null) return a.tiempo;
-  if (a.largo != null) return a.largo / VEL;
-  return 5;
+  const t = a.tiempo != null ? a.tiempo : (a.largo ?? 8) / VEL;
+  return Math.max(t, 1);
 }
 
 export function construirGrafo(est) {

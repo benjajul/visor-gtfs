@@ -1,0 +1,46 @@
+{
+ "generado": "2026-12-27T19:20:23-0300",
+ "feed": {
+  "id": "gtfs-V171.20261114",
+  "version": "V171.20261114",
+  "publicador": "Red Metropolitana",
+  "vigencia": [
+   "20261114",
+   "20261231"
+  ],
+  "sha256": "3440c3b08d9435f8",
+  "evidencia": "PUBLICADO"
+ },
+ "grafo": {
+  "id": "grafo-cf9020b7b2da8315",
+  "estaciones": 126,
+  "evidencia": "MODELADO"
+ },
+ "servicio": {
+  "id": "servicio-b92203ccfc662860",
+  "evidencia": "MODELADO"
+ },
+ "demanda": {
+  "id": "bip-b4150135d5bb91e9",
+  "fechas": {
+   "laboral": [
+    "2026-04-13",
+    "2026-04-14",
+    "2026-04-15",
+    "2026-04-16",
+    "2026-04-17"
+   ],
+   "sabado": [
+    "2026-04-11"
+   ],
+   "domingo": [
+    "2026-04-12"
+   ]
+  },
+  "fuente": "Tablas de viajes DTPM (agregadas)",
+  "evidencia": "OBSERVADO"
+ },
+ "codigo": {
+  "id": "codigo-31c1634df1296a44"
+ }
+}

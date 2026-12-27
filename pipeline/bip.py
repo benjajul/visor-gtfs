@@ -485,3 +485,5 @@ if __name__ == "__main__":
     ap.add_argument("--cache", action="store_true", help="reutilizar bip_cache.pkl de una corrida anterior")
     a = ap.parse_args()
     main(a.viajes, a.zonas, a.cache)
+    from pipeline import catalogo   # costos.json usa la demanda: se regenera con la nueva
+    catalogo.main()

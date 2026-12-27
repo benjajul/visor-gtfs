@@ -738,6 +738,11 @@ def main(argv=None):
         print("Calculando capa de servicio…")
         from pipeline import servicio
         servicio.main(gtfs=gtfs.resolve(), web=out.resolve())
+    # Catálogo: versiones, control del grafo, costo de entrar y salir y diccionario
+    if not args.solo:
+        print("Generando catálogo de datos (versiones, QA del grafo, costos)…")
+        from pipeline import catalogo
+        catalogo.main()
 
 
 if __name__ == "__main__":

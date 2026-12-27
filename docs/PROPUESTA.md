@@ -2,6 +2,15 @@
 
 Pathways 3D · Metro de Santiago — 7 de diciembre de 2026
 
+> **Actualización 27-dic-2026:** el proyecto se reconfiguró como **Cururo** según el *Informe estratégico
+> de reconfiguración*. Propósito: transformar datos de transporte e infraestructura en evidencia
+> reproducible sobre conectividad, accesibilidad, desempeño temporal y comportamiento de pasajeros.
+> Cuatro preguntas: cómo está conectada la red; cuánto tarda realmente un desplazamiento; qué pasa
+> cuando cambian la operación, la demanda o la infraestructura; qué intervenciones reducen más las
+> fricciones. Menú: Inicio · Explorar · Analizar · Simular · Recursos (ver `docs/CONTEXTO.md`).
+> Qué no es: planificador de viajes, gemelo digital operacional ni microsimulación. Lo que sigue es
+> la propuesta del 7-dic, que se conserva como antecedente.
+
 ## Objetivo del visor
 
 **Hacer visible cómo funcionan por dentro las estaciones de Metro y cómo las usan las personas**,
