@@ -259,6 +259,26 @@ DICCIONARIO = [
 ]
 
 
+def sellar_version(sello: str):
+    """Evita que el navegador mezcle archivos de versiones distintas (caché de GitHub Pages: 10 min).
+    Agrega ?v=<sello> a la hoja de estilos y al punto de entrada, y un mapa de importación que
+    redirige cada módulo de web/js a su URL sellada (las importaciones relativas se reescriben solas)."""
+    import re
+    idx = RAIZ / "web" / "index.html"
+    s = idx.read_text(encoding="utf-8")
+    s = re.sub(r'href="css/app\.css(\?v=[^"]*)?"', f'href="css/app.css?v={sello}"', s)
+    s = re.sub(r'src="js/app\.js(\?v=[^"]*)?"', f'src="js/app.js?v={sello}"', s)
+    mods = sorted(f.name for f in (RAIZ / "web" / "js").glob("*.js"))
+    entradas = ',\n'.join(f'      "./js/{m}": "./js/{m}?v={sello}"' for m in mods if m != "app.js")
+    bloque = ('  <script type="importmap">\n  {\n    "imports": {\n'
+              '      "three": "./vendor/three/three.module.js",\n'
+              '      "three/addons/": "./vendor/three/addons/",\n'
+              '      "maplibre-gl": "./vendor/maplibre/maplibre-gl.mjs",\n'
+              f'{entradas}\n    }}\n  }}\n  </script>')
+    s = re.sub(r'  <script type="importmap">.*?</script>', lambda m: bloque, s, count=1, flags=re.S)
+    idx.write_text(s, encoding="utf-8")
+
+
 def main():
     red = json.loads((WEB / "red.json").read_text(encoding="utf-8"))
     ests = {e["id"]: json.loads((WEB / "estaciones" / f"{e['id']}.json").read_text(encoding="utf-8")) for e in red["estaciones"]}
@@ -273,6 +293,7 @@ def main():
     c["versiones"] = {k: v[k]["id"] for k in ("feed", "grafo", "demanda")}
     (WEB / "costos.json").write_text(json.dumps(c, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (WEB / "diccionario.json").write_text(json.dumps(DICCIONARIO, ensure_ascii=False, indent=1), encoding="utf-8")
+    sellar_version(v["codigo"]["id"].replace("codigo-", "")[:10])
     print(f"versiones: feed {v['feed']['id']} · {v['grafo']['id']}")
     print(f"QA del grafo: {len(hall)} hallazgos · {dict(resumen)}")
     print(f"costos: {len(c['estaciones'])} estaciones · referencia {c['referencia_s']} s · correlación con profundidad {c['correlacion_profundidad']}")

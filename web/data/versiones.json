@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-27T19:20:23-0300",
+ "generado": "2026-12-27T19:35:25-0300",
  "feed": {
   "id": "gtfs-V171.20261114",
   "version": "V171.20261114",
@@ -41,6 +41,6 @@
   "evidencia": "OBSERVADO"
  },
  "codigo": {
-  "id": "codigo-31c1634df1296a44"
+  "id": "codigo-16e5fd348976862b"
  }
 }
